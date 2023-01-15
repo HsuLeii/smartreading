@@ -118,7 +118,8 @@
                     </div>
                     <div class="card_step_button">
                         <a href=""
-                            class="card_button card_button_main_color card_step_button_item card_step_button_item_summarize">
+                            class="card_button card_button_main_color card_step_button_item card_step_button_item_summarize"
+                            data-bs-toggle="modal" data-bs-target="#firstStopSummarize">
                             <p class="svg_icon">
                                 <i class="fa-regular fa-star"></i>
                             </p>
@@ -148,7 +149,7 @@
                 <div class="card_main_button card_main_button_new">
                     <a href=""
                         class="card_button card_button_main_color card_main_button_item card_main_button_item_new"
-                        data-bs-toggle="modal" data-bs-target="#exampleModalScrollable">
+                        data-bs-toggle="modal" data-bs-target="#AddCardModal">
                         <p class="svg_icon">
                             <i class="fa-solid fa-plus"></i>
                         </p>
@@ -574,8 +575,8 @@
             </div>
 
         </div>
-
-        <div class="modal modal_slide" id="exampleModalScrollable" data-bs-backdrop="static" data-bs-keyboard="false"
+        <!-- 新增卡片modal開始 -->
+        <div class="modal modal_slide" id="AddCardModal" data-bs-backdrop="static" data-bs-keyboard="false"
             tabindex="-1" aria-labelledby="staticBackdropLiveLabel" aria-modal="true" role="dialog"
             style="display: block;">
             <div class="modal-dialog modal-dialog-scrollable">
@@ -782,7 +783,7 @@
                                 <div class="additional_materials_item_left additional_materials_firstStop">
                                     <p>繪畫</p>
                                 </div>
-                                <div class="additional_materials_item_right">
+                                <div class="additional_materials_item_right additional_materials_item_firstStop">
                                     <div class="additional_materials_item_right_content_area">
 
                                     </div>
@@ -801,7 +802,7 @@
                                 <div class="additional_materials_item_left additional_materials_firstStop">
                                     <p>圖片</p>
                                 </div>
-                                <div class="additional_materials_item_right">
+                                <div class="additional_materials_item_right additional_materials_item_firstStop">
                                     <div class="additional_materials_item_right_content_area">
                                         <div class="photo_area">
 
@@ -816,6 +817,10 @@
                                             </p>
                                             <input type="file" multiple="" name="上傳圖檔" id="additional_materials_photo" class="additional_materials_photo">
                                         </label>
+
+                                        <p class="alertText">
+                                            最多可上傳六張圖檔
+                                        </p>
                                     </div>
                                 </div>
                             </div>
@@ -852,11 +857,16 @@
                         <div class="modal_body_item choose_color_area">
                             <div class="modal_content_title">
                                 <h5>
-                                    補充資料
+                                    選取卡片顏色
                                 </h5>
                             </div>
-                            <div class="choose_color_item">
-                                
+                            <div class="choose_color_content">
+                                <div class="choose_color_content_item choose_color_content_item_colorOne">
+                                </div>
+                                <div class="choose_color_content_item choose_color_content_item_colorTwo">
+                                </div>
+                                <div class="choose_color_content_item choose_color_content_item_colorThree">
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -867,6 +877,134 @@
                 </div>
             </div>
         </div>
+        <!-- 新增卡片modal開始 -->
+
+        
+
+        <!-- 新增總結modal開始 -->
+        <div class="modal modal_slide" id="firstStopSummarize" data-bs-backdrop="static" data-bs-keyboard="false"
+            tabindex="-1" aria-labelledby="staticBackdropLiveLabel" aria-modal="true" role="dialog">
+            <div class="modal-dialog modal-dialog-scrollable">
+                <div class="modal-content">
+                    <div class="modal_header modal_header_first_step">
+                        <h4>總結卡片</h4>
+                        <button type="button" class="btn_close" data-bs-dismiss="modal" aria-label="Close">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                    <div class="modal_body">
+
+                        <div class="modal_body_item read_content_area">
+                            <div class="modal_content_title">
+                                <h5>
+                                    探究結論
+                                </h5>
+                            </div>
+
+                            <div class="read_content_area_text">
+                                <div class="input_group">
+                                    <p>重點摘要</p>
+                                    <textarea name="textarea" class="jqte_placeholder firstStop_add_text"></textarea>
+                                </div>
+
+                                <div class="input_group star_rating">
+                                    <p>想解決的問題</p>
+                                    <textarea name="textarea" class="" placeholder="探究後決定能解決甚麼樣的問題？這個問題將是小組要在【創造站】中提案解決的問題。"></textarea>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="modal_body_item additional_materials_area">
+                            <div class="modal_content_title">
+                                <h5>
+                                    補充資料
+                                </h5>
+                            </div>
+                            <div class="additional_materials_item additional_materials_item_firstStop">
+                                <div class="additional_materials_item_left additional_materials_firstStop">
+                                    <p>繪畫</p>
+                                </div>
+                                <div class="additional_materials_item_right additional_materials_item_firstStop">
+                                    <div class="additional_materials_item_right_content_area">
+
+                                    </div>
+                                </div>
+                                <div class="additional_materials_item_btn_area">
+                                    <div class="input_group">
+                                        <button class="input_group_btn" type="button">
+                                            <p>
+                                            繪製
+                                        </p>
+                                    </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="additional_materials_item additional_materials_item_firstStop">
+                                <div class="additional_materials_item_left additional_materials_firstStop">
+                                    <p>圖片</p>
+                                </div>
+                                <div class="additional_materials_item_right additional_materials_item_firstStop">
+                                    <div class="additional_materials_item_right_content_area">
+                                        <div class="photo_area">
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="additional_materials_item_btn_area">
+                                    <div class="input_group">
+                                        <label for="additional_materials_photo" class="input_group_btn">
+                                            <p>
+                                                上傳圖檔
+                                            </p>
+                                            <input type="file" multiple="" name="上傳圖檔" id="additional_materials_photo" class="additional_materials_photo">
+                                        </label>
+
+                                        <p class="alertText">
+                                            最多可上傳六張圖檔
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="additional_materials_item additional_materials_item_firstStop">
+                                <div class="additional_materials_item_left additional_materials_firstStop">
+                                    <p>影片</p>
+                                </div>
+                                <div class="additional_materials_item_right additional_materials_item_firstStop">
+                                    <div class="additional_materials_item_right_content_area">
+                                        <div class="iframe_area">
+                                            <iframe src="" class="additional_materials_video_iframe" frameborder="0"
+                                                id="video" title="YouTube video player" frameborder="0"
+                                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                                allowfullscreen></iframe>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="additional_materials_item_btn_area">
+                                    <div class="input_group">
+                                        <input type="text" id="videoInput" class="input_block"
+                                            placeholder="輸入影片連結 https://" aria-label="輸入影片連結">
+                                        <button class="input_group_btn" type="button" id="additional_materials_video"
+                                            onclick="processFormData();">
+                                        <p>
+                                            瀏覽
+                                        </p>
+                                        </button>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary">Save changes</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- 新增總結modal開始 -->
 
     </main>
     <!-- ------- ------- ------- ------- ------- ------- ------- -->
