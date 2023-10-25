@@ -336,10 +336,9 @@
                 <i class="fa-solid fa-play"></i>
             </div>
 
-            <div class="modal_text" style="display: flex; flex-direction: column;">
-                <p>播放句子</p>
-                <p>Play sentence audio</p>
-    
+            <div class="modal_text">
+                <p class="modal_text_play_tw">播放句子</p>
+                <p class="modal_text_play_en">Play sentence audio</p>
             </div>
 
         </button>
@@ -363,12 +362,15 @@
         </div>
 
         <div class="record_play_area">
-            <button id="Btn_record" atWork="0" class="recording_modal_icon_area record_play_area_item record_area_item">
+            <button id="Btn_record" class="recording_modal_icon_area record_play_area_item record_area_item">
                 <div class="recording_modal_icon">
                     <i class="fa-solid fa-microphone-lines"></i>
                 </div>
 
-                <p>錄製聲音<br>Voice recording</p>
+                <div class="modal_text">
+                    <p>錄製聲音</p>
+                    <p>Voice recording</p>
+                </div>
             </button>
 
             <button id="Btn_playRec" disabled="disabled" class="recording_modal_icon_area record_play_area_item play_area_item">
@@ -376,7 +378,10 @@
                     <i class="fa-solid fa-play"></i>
                 </div>
 
-                <p>播放錄音<br>Play recording</p>
+                <div class="modal_text">
+                    <p>播放錄音</p>
+                    <p>Play recording</p>
+                </div>
             </button>
         </div>
 
@@ -392,7 +397,7 @@
                     class="recording_modal_button_item recording_modal_close">關閉 Close
                 </a>
 
-                <a id="Btn_send" href="#recording_result_modal" class="recording_modal_button_item">送出 send</a>
+                <a id="Btn_send" href="#recording_result_modal" class="recording_modal_button_item recording_modal_close">送出 send</a>
             </div>
         </div>
     </div>
@@ -407,25 +412,30 @@
             <h4>Your sentence reading performance</h4>
         </div>
 
-        <div class="results_comments">
-            <h4>評語 Evaluation</h4>
+        <div class="results_comments results_comments_evaluation">
+            <h4>評語</h4>
+            <h4>Evaluation</h4>
 
-            <div id="div_comment" class="results_comments_item">
-                <h4 style="color:darkred">你沒有錄音成功，可以再錄一次。</h4>
-                <h4 style="color:darkred">Your voice wasn't successfully recorded. You may re-record your voice one more time.</h4>
-            </div>
-        
-            <div id="div_comment" class="results_comments_item results_comments_perfect">
-                <h4>Perfect</h4>
+            <!-- 錄音失敗加入class show -->
+            <div id="div_comment" class="results_comments_item results_comments_fail show">
+                <h4>你沒有錄音成功，可以再錄一次。</h4>
+                <h4>Your voice wasn't successfully recorded. You may re-record your voice one more time.</h4>
             </div>
 
-             <div class="results_comments_item results_comments_good">
-                <h4>Good</h4>
+            <div class="results_comments_mark">
+                <div id="div_comment" class="results_comments_item results_comments_perfect">
+                    <h4>Perfect</h4>
+                </div>
+    
+                 <div class="results_comments_item results_comments_good">
+                    <h4>Good</h4>
+                </div>
+    
+                <div class="results_comments_item results_comments_bad">
+                    <h4>Fair</h4>
+                </div>
             </div>
 
-            <div class="results_comments_item results_comments_bad">
-                <h4>Fair</h4>
-            </div>
         </div>
 
         <div class="results_presented_area">
@@ -435,19 +445,23 @@
             <div id="recordingResult" class="recording_modal_text">
                 <h4>One <span>monkey</span> says, "Give me five!"</h4>
             </div>
-        </div><br />            
+        </div>
+        <br />      
+
         <div class="results_comments">
             <h4>發音：</h4>
-            <div class="results_comments_item results_comments_perfect">
-                <p>Perfect</p>
-            </div>
-
-            <div class="results_comments_item results_comments_good">
-                <p>Good</p>
-            </div>
-
-            <div class="results_comments_item results_comments_bad">
-                <p>Fair</p>
+            <div class="results_comments_mark">
+                <div id="div_comment" class="results_comments_item results_comments_perfect">
+                    <h4>Perfect</h4>
+                </div>
+    
+                 <div class="results_comments_item results_comments_good">
+                    <h4>Good</h4>
+                </div>
+    
+                <div class="results_comments_item results_comments_bad">
+                    <h4>Fair</h4>
+                </div>
             </div>
         </div>
 
@@ -471,7 +485,10 @@
                     <i class="fa-solid fa-play"></i>
                 </div>
 
-                <p id="recordText">你的聲音<br>Your recording</p>
+                <div id="recordText" class="modal_text">
+                    <p>你的聲音</p>
+                    <p>Your recording</p>
+                </div>
             </button>
 
             <button id="Btn_listen2" class="recording_modal_icon_area record_play_area_item teacher_voice_item">
@@ -479,7 +496,10 @@
                     <i class="fa-solid fa-play"></i>
                 </div>
 
-                <p id="playText">老師的聲音<br>Instructor's recording</p>
+                <div id="playText" class="modal_text">
+                    <p>老師的聲音</p>
+                    <p>Instructor's recording</p>
+                </div>
             </button>
 
             <a id="Btn_reRecord" href="#recording_modal" rel="modal:open"
@@ -487,16 +507,13 @@
                 <div class="recording_modal_icon">
                     <i class="fa-solid fa-arrow-rotate-right"></i>
                 </div>
-                <p>重錄<br>Record again</p>
+
+                <div class="modal_text">
+                    <p>重錄</p>
+                    <p>Record again</p>
+                </div>
             </a>
 
-            <!-- <button onclick="#recording_result_modal" >
-            <div class="recording_modal_icon">
-                <i class="fa-solid fa-arrow-rotate-right"></i>
-            </div>
-
-            <p id="playText">重錄</p>
-        </button> -->
         </div>
 
         <div class="recording_modal_medal_area">
@@ -1548,7 +1565,7 @@
         });
 
         //功能點選，打開或關閉選單
-        $(".button-menu ul li button").click(function() {
+        $(".btn-speak").click(function() {
             $(this).toggleClass("open");
             // $(this).siblings().toggleClass("open");
             // $(this).parent().siblings().children().siblings().removeClass("open");
@@ -1839,6 +1856,9 @@
         }
     }
 </script>
+
+<!--串流相關-->
+<script src="ReadAloud.js"></script>
 
 
 </body>
