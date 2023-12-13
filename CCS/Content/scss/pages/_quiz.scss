@@ -140,6 +140,119 @@ main {
                     display: flex;
                     flex-wrap: wrap;
 
+                    .quiz_answer_item{
+                        display: flex;
+                        align-items: center;
+                        margin: 20px auto 0;
+                        
+                        .quiz_answer_btn {
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+    
+                            .quiz_answer_btn_icon {
+                                position: relative;
+                                margin: 0 10px;
+                                display: flex;
+    
+                                i {
+                                    font-size: 21px;
+                                }
+                            }
+    
+                            &.play_answer {
+                                background-color: $orange;
+                                color: $white;
+                                border: 2px solid $orange;
+                            }
+    
+                            &.play_answer {
+                                .quiz_answer_btn_icon {
+                                    .fa-volume-high {
+                                        &::before {
+                                            opacity: 0;
+                                        }
+    
+                                        &::after {
+                                            content: "";
+                                            width: 27.75px;
+                                            height: 21px;
+                                            position: absolute;
+                                            top: 50%;
+                                            left: 0;
+                                            transform: translate(0%, -50%);
+                                            background-size: 100% 100%;
+                                            background-repeat: no-repeat;
+                                            animation: volume 1s infinite;
+                                            background-image: url(../image/svg/volume-high-solid-1.svg);
+                                        }
+                                    }
+                                }
+                            }
+    
+                            &.recording {
+                                .quiz_answer_btn_icon {
+                                    animation: recording 1500ms infinite;
+                                }
+    
+                                &.answer_check {
+                                    background-color: $red;
+                                    color: $white;
+    
+                                    &:hover {
+                                        color: $white;
+                                        background-color: $bright_green;
+                                    }
+    
+                                    &~.next_question_btn {
+                                        display: none;
+                                    }
+                                }
+                                    
+                            }
+    
+                            &.play_btn {
+                                background-color: $light_yellow;
+                                color: darken($main_color, 15%);
+    
+                                &:hover{
+                                    background-color: $yellow;
+                                    color: darken($main_color, 20%);
+                                    border: 2px solid $yellow;
+                                }
+    
+                                &.answer_check {
+    
+                                    &:hover {
+                                        background-color: $yellow;
+                                    color: darken($main_color, 15%);
+                                }
+                                }
+                            }
+    
+                            &.recording_btn {
+                                border: 2px solid $bright_green;
+                            }
+    
+                            &:hover {
+                                background-color: $bright_green;
+                                color: $white;
+                                border: 2px solid $bright_green;
+                            }
+    
+                            &.answer_check {
+                                background-color: darken($main_color, 20%);
+                                color: $white;
+                                box-shadow: 5px 5px 5px rgba(darken($main_color, 20%), .5);
+    
+                                &:hover {
+                                    background-color: $bright_green;
+                                    color: $white;
+                                }
+                            }
+                        }
+                    }
+
                     .quiz_answer_btn {
                         width: 45%;
                         display: flex;
