@@ -77,7 +77,7 @@
                     <!-- 第二頁 行事曆 -->
                     <div class="swiper-slide page">
                         <div class="collectionBook_content calendar_content">
-                            
+
                             <div id="calendar" class="calendar">
                                 <section class="task task_one task_red" style="grid-column: 2 / span 3; grid-row: 3;">
                                     <p>red</p>
@@ -85,7 +85,8 @@
                                 <section class="task task_two task_blue" style="grid-column: 2 / span 3; grid-row: 3;">
                                     <p>blue</p>
                                 </section>
-                                <section class="task task_three task_green" style="grid-column: 2 / span 3; grid-row: 3;">
+                                <section class="task task_three task_green"
+                                    style="grid-column: 2 / span 3; grid-row: 3;">
                                     <p>green</p>
                                 </section>
 
@@ -100,7 +101,6 @@
                                     <p>red</p>
                                 </section>
                             </div>
-                            <input type="button" id="btnSave" value="Save PNG"/>
                             <div id="img-out"></div>
                             <!-- 轉PDF用的copyright_area -->
                             <div class="copyright_area">
@@ -111,7 +111,7 @@
                             </div>
                         </div>
                     </div>
-                    
+
                     <!-- 第三頁 統計圖表 -->
                     <div class="swiper-slide page">
                         <div class="collectionBook_content">
@@ -1239,7 +1239,8 @@
                             <div class="collectionBook_top">
                                 <div class="collectionBook_top_left">
                                     <div class="listImg">
-                                        <img src="Content/images/recommendedArticle/book.png" class="chartbook_list_img">
+                                        <img src="Content/images/recommendedArticle/book.png"
+                                            class="chartbook_list_img">
                                     </div>
                                     <p>
                                         分類：生態/生命科學
@@ -1324,7 +1325,7 @@
             <div class="swiper_wrapper_pagination">
                 <div class="swiper-pagination"></div>
             </div>
-    
+
             <a href="" class="downloadPDF_area" download="">
                 <div class="download_icon">
                     <i class="fa-solid fa-download"></i>
@@ -1632,46 +1633,49 @@
     </script>
 
     <!-- datepicker -->
-<script>
-    $(document).ready(function () {
-        $('.datetimepicker').datepicker({
-            timepicker: true,
-            language: 'en',
-            range: true,
-            multipleDates: true,
-            multipleDatesSeparator: " - "
+    <script>
+        $(document).ready(function () {
+            $('.datetimepicker').datepicker({
+                timepicker: true,
+                language: 'en',
+                range: true,
+                multipleDates: true,
+                multipleDatesSeparator: " - "
+            });
+
+            $('#calendar').fullCalendar({
+                themeSystem: 'bootstrap4',
+                // emphasizes business hours
+                businessHours: false,
+                defaultView: 'month',
+                // event dragging & resizing
+                editable: true,
+                // header
+                header: {
+                    left: 'title',
+                    center: 'month,agendaWeek,agendaDay',
+                    right: 'today prev,next'
+                },
+                events: [
+
+                ],
+                eventRender: function (event, element) {
+                    if (event.icon) {
+                        element.find(".fc-title").prepend("<i class='fa fa-" + event.icon +
+                            "'></i>");
+                    }
+                },
+            });
         });
-
-        $('#calendar').fullCalendar({
-            themeSystem: 'bootstrap4',
-            // emphasizes business hours
-            businessHours: false,
-            defaultView: 'month',
-            // event dragging & resizing
-            editable: true,
-            // header
-            header: {
-                left: 'title',
-                center: 'month,agendaWeek,agendaDay',
-                right: 'today prev,next'
-            },
-            events: [
-
-            ],
-            eventRender: function (event, element) {
-                if (event.icon) {
-                    element.find(".fc-title").prepend("<i class='fa fa-" + event.icon +
-                        "'></i>");
-                }
-            },
-        });
-
+    </script>
+    
+    <script>
+$(function() { 
         html2canvas(document.querySelector("#calendar")).then(canvas => {
-        $("#img-out").append(canvas);
-});
-
+            $("#img-out").append(canvas);
+        });
     });
-</script>
+    </script>
 </body>
 
 </html>
