@@ -77,6 +77,7 @@
                     <!-- 第二頁 行事曆 -->
                     <div class="swiper-slide page">
                         <div class="collectionBook_content calendar_content">
+                            
                             <div id="calendar" class="calendar">
                                 <section class="task task_one task_red" style="grid-column: 2 / span 3; grid-row: 3;">
                                     <p>red</p>
@@ -99,6 +100,8 @@
                                     <p>red</p>
                                 </section>
                             </div>
+                            <input type="button" id="btnSave" value="Save PNG"/>
+                            <div id="img-out"></div>
                             <!-- 轉PDF用的copyright_area -->
                             <div class="copyright_area">
                                 <img src="Content/images/logo-SR.png" alt="">
@@ -1355,6 +1358,8 @@
     <script src='https://cdnjs.cloudflare.com/ajax/libs/air-datepicker/2.2.3/js/datepicker.js'></script>
 
 
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+
     <!-- Swiper -->
     <script>
         var swiper = new Swiper(".mySwiper", {
@@ -1535,10 +1540,10 @@
                         "next": "<i class='fa fa-angle-right' aria-hidden='true'></i>",
                         "last": "最後一頁"
                     },
-                    "aria": {
-                        "sortAscending": ": 升冪排列",
-                        "sortDescending": ": 降冪排列"
-                    }
+                    // "aria": {
+                    //     "sortAscending": ": 升冪排列",
+                    //     "sortDescending": ": 降冪排列"
+                    // }
                 },
             });
 
@@ -1660,6 +1665,11 @@
                 }
             },
         });
+
+        html2canvas(document.querySelector("#calendar")).then(canvas => {
+        $("#img-out").append(canvas);
+});
+
     });
 </script>
 </body>
