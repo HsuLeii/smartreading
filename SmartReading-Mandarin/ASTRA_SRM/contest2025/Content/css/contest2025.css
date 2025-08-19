@@ -99,7 +99,7 @@ a {
 }
 a:hover {
   text-decoration: none;
-  color: #5B3716;
+  color: #00a7e5;
 }
 
 ruby {
@@ -152,7 +152,7 @@ body {
 }
 
 body {
-  background-color: #EFE8E0;
+  background-color: #f8f8f8;
 }
 body.fixed {
   position: relative;
@@ -160,7 +160,7 @@ body.fixed {
 }
 
 ::selection {
-  background: #ff6464;
+  background: #00a7e5;
   color: #fff;
 }
 
@@ -208,9 +208,6 @@ body.fixed {
   }
   h4 {
     font-size: 23px;
-  }
-  h5 {
-    font-size: 21px;
   }
   p,
   svg {
@@ -312,7 +309,7 @@ body.fixed {
   top: var(--swiper-navigation-top-offset, 50%);
   z-index: 10;
   margin-top: calc(0px - var(--swiper-navigation-size) / 2);
-  color: #5B3716;
+  color: #262626;
 }
 .main_content_item_content .swiper .swiper_btn_next::after,
 .main_content_item_content .swiper .swiper_btn_prev::after {
@@ -322,7 +319,7 @@ body.fixed {
 }
 .main_content_item_content .swiper .swiper_btn_next:hover,
 .main_content_item_content .swiper .swiper_btn_prev:hover {
-  color: #ff6464;
+  color: #00a7e5;
 }
 .main_content_item_content .swiper .swiper_btn_next {
   right: 0px;
@@ -342,7 +339,7 @@ body.fixed {
   bottom: 0px;
 }
 .main_content_item_content .swiper .swiper_pagination .swiper-pagination-bullet {
-  background: #5B3716;
+  background: #262626;
   width: var(--swiper-pagination-bullet-width, var(--swiper-pagination-bullet-size, 40px));
   height: var(--swiper-pagination-bullet-height, var(--swiper-pagination-bullet-size, 5px));
   border-radius: 50px;
@@ -375,7 +372,7 @@ body.fixed {
   position: relative;
   width: 100%;
   border-radius: 5px;
-  background-color: #EFE8E0;
+  background-color: #f8f8f8;
 }
 .modal .modal-dialog .modal_content .modal_content_close {
   position: absolute;
@@ -389,7 +386,7 @@ body.fixed {
 .modal .modal-dialog .modal_content .modal_content_close .modal_close p i {
   position: relative;
   font-size: 20px;
-  color: #5B3716;
+  color: #262626;
 }
 .modal .modal-dialog .modal_content .modal_content_close .modal_close p i::before {
   position: relative;
@@ -408,13 +405,13 @@ body.fixed {
   border-radius: 50%;
 }
 .modal .modal-dialog .modal_content .modal_content_close:hover .modal_close p i {
-  color: #ff6464;
+  color: #00a7e5;
 }
 .modal .modal-dialog .modal_content .modal_news_date {
   display: inline-block;
   padding: 3px 20px;
   border-radius: 50px;
-  background-color: #ff6464;
+  background-color: #00a7e5;
   transform: translate(-25px, -50%);
 }
 .modal .modal-dialog .modal_content .modal_news_date p {
@@ -426,14 +423,14 @@ body.fixed {
   align-items: flex-start;
   flex-wrap: wrap;
   padding: 0 20px 10px;
-  border-bottom: 1px solid #5B3716;
+  border-bottom: 1px solid #262626;
 }
 .modal .modal-dialog .modal_content .modal_content_header .modal_content_tittle {
   width: 100%;
   order: 2;
 }
 .modal .modal-dialog .modal_content .modal_content_header .modal_content_tittle h4 {
-  color: #5B3716;
+  color: #262626;
 }
 .modal .modal-dialog .modal_content .modal_content_header .modal_news_category {
   display: flex;
@@ -443,7 +440,7 @@ body.fixed {
 }
 .modal .modal-dialog .modal_content .modal_content_header .modal_news_category p {
   display: inline-block;
-  background-color: #5B3716;
+  background-color: #262626;
   color: #fff;
   padding: 3px 20px;
   border-radius: 50px;
@@ -454,23 +451,38 @@ body.fixed {
   border-radius: 0 0 5px 5px;
 }
 .modal .modal-dialog .modal_content .modal_content_body span {
-  color: #ff6464;
+  color: #00a7e5;
 }
 .modal .modal-dialog .modal_content .modal_content_body a {
+  position: relative;
   display: inline-block;
   margin: 0px 0 5px;
-  color: #5B3716;
-  background: linear-gradient(#5B3716, #5B3716) 100% calc(100% + 1px)/0% 1px no-repeat;
-  transition: background-size var(--transition-duration) var(--transition-timing-function);
-  border-bottom: 1px solid #5B3716;
+  color: #00a7e5;
   padding: 0 3px 1px;
   word-break: break-all;
 }
-.modal .modal-dialog .modal_content .modal_content_body a:hover {
-  color: #ff6464;
-  background-position: 100% 100%;
-  background: linear-gradient(#ff6464, #ff6464) 0% calc(100% + 1px)/100% 1px no-repeat;
-  border-bottom: 1px solid transparent;
+.modal .modal-dialog .modal_content .modal_content_body a::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  border-bottom: 1px solid #262626;
+}
+.modal .modal-dialog .modal_content .modal_content_body a::after {
+  content: "";
+  border-top: 1px solid #00a7e5;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: 100% 0;
+  transition: transform var(--transition-duration) var(--transition-easing);
+}
+.modal .modal-dialog .modal_content .modal_content_body a:hover::after {
+  transform: scaleX(1);
+  transform-origin: 0 0;
 }
 .modal .modal-dialog .modal_content .modal_content_body .SREname {
   display: flex;
@@ -524,14 +536,14 @@ header {
   flex-wrap: wrap;
   background-color: #F2F2F2;
   z-index: 3;
-  border-bottom: 1px solid #ff6464;
+  border-bottom: 1px solid #00a7e5;
 }
 header .header_logo {
   display: flex;
   align-items: center;
-  width: 260px;
+  width: 230px;
   z-index: 1;
-  padding: 30px 0 30px 5%;
+  padding: 20px 0 20px 5%;
   background-color: #F2F2F2;
 }
 header .header_logo a {
@@ -553,7 +565,7 @@ header .toggle .menu_trigger {
 header .toggle .menu_trigger span {
   display: block;
   height: 5px;
-  background-color: #ff6464;
+  background-color: #00a7e5;
   border-radius: 50px;
   transition: var(--transition-duration);
 }
@@ -585,7 +597,7 @@ header nav .menu .menu_pagination li.li_login a {
   display: inline-flex;
   width: auto;
   padding: 10px 40px;
-  background-color: #ff6464;
+  background-color: #00a7e5;
   border-radius: 50px;
 }
 header nav .menu .menu_pagination li.li_login a span {
@@ -595,7 +607,7 @@ header nav .menu .menu_pagination li.li_login::before, header nav .menu .menu_pa
   display: none;
 }
 header nav .menu .menu_pagination li.li_login:hover a {
-  background-color: #5B3716;
+  background-color: #262626;
 }
 header nav .menu .menu_pagination li.li_login:hover a span {
   color: #fff;
@@ -605,11 +617,11 @@ header nav .menu .menu_pagination li::before {
   position: absolute;
   bottom: 0;
   width: 100%;
-  border-bottom: 1px solid #5B3716;
+  border-bottom: 1px solid #262626;
 }
 header nav .menu .menu_pagination li::after {
   content: "";
-  border-top: 1px solid #ff6464;
+  border-top: 1px solid #00a7e5;
   position: absolute;
   bottom: 0;
   width: 100%;
@@ -625,10 +637,10 @@ header nav .menu .menu_pagination li a {
   justify-content: space-between;
 }
 header nav .menu .menu_pagination li a.nowPage span {
-  color: #ff6464;
+  color: #00a7e5;
 }
 header nav .menu .menu_pagination li a span {
-  color: #5B3716;
+  color: #262626;
 }
 header nav .menu .menu_pagination li a .menu_icon {
   font-size: 20px;
@@ -639,22 +651,22 @@ header nav .menu .menu_pagination li:hover::after {
   transform-origin: 0 0;
 }
 header nav .menu .menu_pagination li:hover a span {
-  color: #ff6464;
+  color: #00a7e5;
 }
 header nav .menu .menu_pagination li:hover a .menu_icon {
-  color: #ff6464;
+  color: #00a7e5;
 }
 header nav .menu .menu_pagination li.li_dropdown.open .li_dropdown_text span {
-  color: #ff6464;
+  color: #00a7e5;
 }
 header nav .menu .menu_pagination li.li_dropdown.open .li_dropdown_text span.menu_icon {
   transform: rotate(-90deg);
 }
 header nav .menu .menu_pagination li.li_dropdown:hover .dropdown_content li a span {
-  color: #5B3716;
+  color: #262626;
 }
 header nav .menu .menu_pagination li.li_dropdown:hover .dropdown_content li:hover a span {
-  color: #ff6464;
+  color: #00a7e5;
 }
 header nav .menu .menu_pagination li.li_dropdown .dropdown_content {
   width: 100%;
@@ -668,7 +680,7 @@ header nav .menu .menu_pagination li.li_dropdown .dropdown_content li a {
   word-break: keep-all;
 }
 header nav .menu .menu_pagination li.li_dropdown .dropdown_content li.active a span {
-  color: #ff6464;
+  color: #00a7e5;
 }
 header nav .menu .menu_pagination li.li_dropdown .dropdown_content.open {
   display: block;
@@ -700,7 +712,7 @@ header.open nav::after {
   left: 0;
   z-index: -1;
   width: 100%;
-  height: 100vh;
+  height: 100%;
   background-color: #F2F2F2;
 }
 
@@ -710,20 +722,15 @@ header.open nav::after {
   --transition-timing-function: cubic-bezier(.3, 1, .3, 1);
 }
 
-@media screen and (min-width: 576px) {
-  header .header_logo {
-    width: 350px;
-  }
-}
 @media screen and (min-width: 768px) {
   header nav .menu .menu_pagination li a .menu_icon {
     font-size: 25px;
   }
 }
-@media screen and (min-width: 1200px) {
+@media screen and (min-width: 992px) {
   header {
     align-items: center;
-    padding: 15px 25px;
+    padding: 0 2.5%;
   }
   header .header_logo {
     width: 23%;
@@ -766,17 +773,8 @@ header.open nav::after {
     justify-content: flex-end;
     align-items: center;
   }
-  header nav .menu .menu_pagination li.li_login {
-    margin: 0 auto 0 10px;
-  }
-  header nav .menu .menu_pagination li.li_login a {
-    padding: 10px 25px;
-  }
   header nav .menu .menu_pagination li::before {
     display: none;
-  }
-  header nav .menu .menu_pagination li a {
-    padding: 15px 10px;
   }
   header nav .menu .menu_pagination li a .menu_icon {
     display: none;
@@ -802,11 +800,6 @@ header.open nav::after {
     display: none;
   }
 }
-@media screen and (min-width: 1600px) {
-  header .header_logo {
-    max-width: 350px;
-  }
-}
 footer {
   background-color: #F2F2F2;
   padding: 20px 0px;
@@ -814,14 +807,14 @@ footer {
 footer .scroll_top {
   position: fixed;
   z-index: 2;
-  right: 15px;
+  right: 8px;
   bottom: 20px;
 }
 footer .scroll_top i {
   font-size: 25px;
 }
 footer .scroll_top:hover i {
-  color: #ff6464;
+  color: #00a7e5;
 }
 footer .footer_logo {
   width: 80%;
@@ -861,6 +854,7 @@ footer .footer_information .products .products_logo a {
   margin: 5px 10px 5px 0;
 }
 footer .footer_information .products .products_logo a img {
+  width: auto;
   height: 30px;
 }
 footer .footer_copyright {
@@ -893,7 +887,7 @@ footer .footer_copyright p {
 }
 @media screen and (min-width: 768px) {
   footer .scroll_top {
-    right: 20px;
+    right: 15px;
   }
   footer .scroll_top i {
     font-size: 30px;
@@ -902,7 +896,7 @@ footer .footer_copyright p {
     margin: 10px 20px 10px 0;
   }
   footer .footer_information .products .products_logo a img {
-    height: 50px;
+    height: 60px;
   }
 }
 @media screen and (min-width: 1200px) {
@@ -933,22 +927,25 @@ footer .footer_copyright p {
 body .main .swiper .swiper-wrapper .swiper-slide {
   position: relative;
 }
-body .main .swiper .swiper-wrapper .swiper-slide .slide_airplane {
-  position: absolute;
-  right: 0;
-  top: 0;
-  width: 100%;
-}
-body .main .swiper .swiper-wrapper .swiper-slide .slide_airplane svg {
-  fill: transparent;
-}
-body .main .swiper .swiper-wrapper .swiper-slide .slide_airplane .slide_airplane_img {
-  width: 13%;
-}
-body .main .swiper .swiper-wrapper .swiper-slide .slide_text {
+body .main .swiper .swiper-wrapper .swiper-slide .swiper-slide_content {
   position: absolute;
   left: 0;
   top: 0;
+  width: 100%;
+  height: 100%;
+}
+body .main .swiper .swiper-wrapper .swiper-slide .swiper-slide_content .swiper-slide_content_bookman {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+body .main .swiper .swiper-wrapper .swiper-slide .swiper-slide_content .swiper-slide_content_earth {
+  position: absolute;
+  right: -0.9375%;
+  bottom: -21.853%;
+  width: 41.788%;
+  animation: earthRotate 30s infinite;
+  animation-timing-function: linear;
 }
 body .main .main_content {
   width: 80%;
@@ -964,9 +961,6 @@ body .main .main_content .main_content_item .main_content_tittle {
   margin: 0 0 20px;
   order: 1;
 }
-body .main .main_content .main_content_item .main_content_tittle h3 {
-  color: #5B3716;
-}
 body .main .main_content .main_content_item .main_content_item_link {
   position: relative;
   display: flex;
@@ -975,16 +969,16 @@ body .main .main_content .main_content_item .main_content_item_link {
   order: 3;
   width: 100%;
   padding: 15px 20px;
-  border: 1px solid #5B3716;
+  border: 1px solid #262626;
   border-radius: 50px;
   margin: 30px auto;
-  background: linear-gradient(#ff6464, #ff6464) 100% 100%/0% 100% no-repeat;
+  background: linear-gradient(#00a7e5, #00a7e5) 100% 100%/0% 100% no-repeat;
   transition: background-size var(--transition-duration) var(--transition-timing-function);
   background-color: #fff;
 }
 body .main .main_content .main_content_item .main_content_item_link:hover {
-  border: 1px solid #ff6464;
-  background: linear-gradient(#ff6464, #ff6464) 0% 100%/100% 100% no-repeat;
+  border: 1px solid #00a7e5;
+  background: linear-gradient(#00a7e5, #00a7e5) 0% 100%/100% 100% no-repeat;
 }
 body .main .main_content .main_content_item .main_content_item_link:hover .main_content_item_link_text p {
   color: #fff;
@@ -996,7 +990,7 @@ body .main .main_content .main_content_item .main_content_item_link .main_conten
   margin: 0 20px 0 0;
 }
 body .main .main_content .main_content_item .main_content_item_link .main_content_item_link_text p {
-  color: #5B3716;
+  color: #262626;
 }
 body .main .main_content .main_content_item .main_content_item_link .main_content_item_link_icon {
   position: absolute;
@@ -1004,7 +998,7 @@ body .main .main_content .main_content_item .main_content_item_link .main_conten
   line-height: 1;
 }
 body .main .main_content .main_content_item .main_content_item_link .main_content_item_link_icon i {
-  color: #5B3716;
+  color: #262626;
   font-size: 20px;
 }
 body .main .main_content .main_content_item .main_content_item_content {
@@ -1012,30 +1006,44 @@ body .main .main_content .main_content_item .main_content_item_content {
   order: 2;
 }
 body .main .main_content .main_content_item .main_content_item_content.news_content .news_content_item {
+  position: relative;
   display: flex;
   align-items: center;
   padding: 20px 10px;
-  background: linear-gradient(#ff6464, #ff6464) 100% 100%/0% 100% no-repeat;
   transition: background-size var(--transition-duration) var(--transition-timing-function);
-  border-bottom: 1px solid #5B3716;
 }
-body .main .main_content .main_content_item .main_content_item_content.news_content .news_content_item.link:hover {
-  background: linear-gradient(#ff6464, #ff6464) 0% 100%/100% 100% no-repeat;
+body .main .main_content .main_content_item .main_content_item_content.news_content .news_content_item::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  border-bottom: 1px solid #262626;
 }
-body .main .main_content .main_content_item .main_content_item_content.news_content .news_content_item.link:hover .news_date .news_date_year h4 {
-  color: #fff;
+body .main .main_content .main_content_item .main_content_item_content.news_content .news_content_item::after {
+  content: "";
+  border-top: 1px solid #00a7e5;
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: 100% 0;
+  transition: transform var(--transition-duration) var(--transition-easing);
 }
-body .main .main_content .main_content_item .main_content_item_content.news_content .news_content_item.link:hover .news_date .news_date_day p {
-  color: #fff;
+body .main .main_content .main_content_item .main_content_item_content.news_content .news_content_item:hover::after {
+  transform: scaleX(1);
+  transform-origin: 0 0;
 }
-body .main .main_content .main_content_item .main_content_item_content.news_content .news_content_item.link:hover .news_text {
-  width: calc(100% - 66.05px - 51.5px);
+body .main .main_content .main_content_item .main_content_item_content.news_content .news_content_item:hover .news_date p {
+  color: #00a7e5;
 }
-body .main .main_content .main_content_item .main_content_item_content.news_content .news_content_item.link:hover .news_text .news_tittle p {
-  color: #fff;
+body .main .main_content .main_content_item .main_content_item_content.news_content .news_content_item:hover .news_text {
+  width: calc(100% - 86.58px);
 }
-body .main .main_content .main_content_item .main_content_item_content.news_content .news_content_item.link:hover .news_arrow p i {
-  color: #fff;
+body .main .main_content .main_content_item .main_content_item_content.news_content .news_content_item:hover .news_text .news_tittle p {
+  color: #00a7e5;
+}
+body .main .main_content .main_content_item .main_content_item_content.news_content .news_content_item:hover .news_arrow p i {
+  color: #00a7e5;
 }
 body .main .main_content .main_content_item .main_content_item_content.news_content .news_content_item:nth-last-child(1) {
   border-bottom: 0px;
@@ -1044,58 +1052,96 @@ body .main .main_content .main_content_item .main_content_item_content.news_cont
   margin: 0 20px 0 0;
 }
 body .main .main_content .main_content_item .main_content_item_content.news_content .news_content_item .news_date .news_date_year h4 {
-  color: #ff6464;
+  color: #00a7e5;
 }
 body .main .main_content .main_content_item .main_content_item_content.news_content .news_content_item .news_date .news_date_day {
   display: flex;
   justify-content: center;
 }
 body .main .main_content .main_content_item .main_content_item_content.news_content .news_content_item .news_date .news_date_day p {
-  color: #ff6464;
+  color: #00a7e5;
 }
 body .main .main_content .main_content_item .main_content_item_content.news_content .news_content_item .news_text {
-  width: calc(100% - 66.05px - 51.5px);
+  padding: 0 20px 0 0;
 }
 body .main .main_content .main_content_item .main_content_item_content.news_content .news_content_item .news_text .news_category {
   display: inline-block;
   margin: 0 0 10px;
 }
 body .main .main_content .main_content_item .main_content_item_content.news_content .news_content_item .news_text .news_category p {
-  background-color: #5B3716;
+  background-color: #262626;
   color: #fff;
   padding: 3px 20px;
   border-radius: 50px;
 }
+body .main .main_content .main_content_item .main_content_item_content.news_content .news_content_item .news_text .news_tittle p {
+  overflow: hidden;
+  display: -webkit-box;
+  text-overflow: ellipsis;
+  -webkit-line-clamp: 1;
+  /*!autoprefixer:off*/
+  -webkit-box-orient: vertical;
+  /*!autoprefixer:on*/
+}
 body .main .main_content .main_content_item .main_content_item_content.news_content .news_content_item .news_arrow {
-  margin: 0 0 0 20px;
+  margin: 0 0 0 auto;
 }
 body .main .main_content .main_content_item .main_content_item_content.news_content .news_content_item .news_arrow p i {
-  color: #5B3716;
+  color: #262626;
   font-size: 20px;
 }
-body .main .main_content .main_content_item .main_content_item_content.swiper_activities_area .swiper .swiper-wrapper .swiper-slide {
-  border-radius: 5px;
+body .main .main_content .main_content_item .main_content_item_content.feature_content .feature_content_item {
+  position: relative;
+  width: 80%;
+  margin: 20px auto;
 }
-body .main .main_content .main_content_item .main_content_item_content.swiper_activities_area .swiper .swiper-wrapper .swiper-slide .swiper_text {
-  margin: 10px auto 0;
+body .main .main_content .main_content_item .main_content_item_content.feature_content .feature_content_item::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  font-size: 85px;
+  font-weight: bold;
+  right: -30px;
+  bottom: 80px;
+  color: transparent;
+  -webkit-text-stroke: 2px #00a7e5;
+}
+body .main .main_content .main_content_item .main_content_item_content.feature_content .feature_content_item:nth-child(1)::before {
+  content: "01";
+}
+body .main .main_content .main_content_item .main_content_item_content.feature_content .feature_content_item:nth-child(2)::before {
+  content: "02";
+}
+body .main .main_content .main_content_item .main_content_item_content.feature_content .feature_content_item:nth-child(3)::before {
+  content: "03";
+}
+body .main .main_content .main_content_item .main_content_item_content.feature_content .feature_content_item:nth-child(4)::before {
+  content: "04";
+}
+body .main .main_content .main_content_item .main_content_item_content.feature_content .feature_content_item .feature_content_item_img {
+  width: 60%;
+  margin: 0 auto 20px;
+}
+body .main .main_content .main_content_item .main_content_item_content.feature_content .feature_content_item .feature_content_item_text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+body .main .main_content .main_content_item .main_content_item_content.feature_content .feature_content_item .feature_content_item_text h4 {
+  color: #00a7e5;
+  margin: 0 auto 20px;
 }
 body .main .main_content .main_content_item .main_content_item_content.swiper_recommended_area .swiper .swiper-wrapper .swiper-slide {
   background-color: #fff;
   border-radius: 5px;
   width: 80%;
-  border: 1.5px solid transparent;
-}
-body .main .main_content .main_content_item .main_content_item_content.swiper_recommended_area .swiper .swiper-wrapper .swiper-slide:hover {
-  border: 1.5px solid #ff6464;
-}
-body .main .main_content .main_content_item .main_content_item_content.swiper_recommended_area .swiper .swiper-wrapper .swiper-slide:hover .book_content h4 {
-  color: #ff6464;
+  border: 1px solid transparent;
 }
 body .main .main_content .main_content_item .main_content_item_content.swiper_recommended_area .swiper .swiper-wrapper .swiper-slide img {
   border-radius: 5px;
 }
 body .main .main_content .main_content_item .main_content_item_content.swiper_recommended_area .swiper .swiper-wrapper .swiper-slide .audio_icon {
-  background-color: #ff6464;
+  background-color: #00a7e5;
   padding: 5px;
   position: absolute;
   z-index: 1;
@@ -1112,8 +1158,7 @@ body .main .main_content .main_content_item .main_content_item_content.swiper_re
   padding: 15px 0px;
 }
 body .main .main_content .main_content_item .main_content_item_content.swiper_recommended_area .swiper .swiper-wrapper .swiper-slide .book_content h4 {
-  font-size: 22px;
-  color: #5B3716;
+  color: #262626;
   margin: 0 0 8px;
   overflow: hidden;
   display: -webkit-box;
@@ -1122,6 +1167,12 @@ body .main .main_content .main_content_item .main_content_item_content.swiper_re
   /*!autoprefixer:off*/
   -webkit-box-orient: vertical;
   /*!autoprefixer:on*/
+}
+body .main .main_content .main_content_item .main_content_item_content.swiper_recommended_area .swiper .swiper-wrapper .swiper-slide:hover {
+  border: 1px solid #00a7e5;
+}
+body .main .main_content .main_content_item .main_content_item_content.swiper_recommended_area .swiper .swiper-wrapper .swiper-slide:hover .book_content h5 {
+  color: #00a7e5;
 }
 body body,
 body div,
@@ -1151,9 +1202,26 @@ body blockquote,
 body th,
 body td,
 body figure {
-  color: #333333;
+  color: #262626;
 }
 
+@keyframes earthRotate {
+  0% {
+    rotate: 0deg;
+  }
+  25% {
+    rotate: 90deg;
+  }
+  50% {
+    rotate: 180deg;
+  }
+  75% {
+    rotate: 270deg;
+  }
+  100% {
+    rotate: 360deg;
+  }
+}
 @media screen and (min-width: 768px) {
   body .main .main_content .main_content_item {
     margin: 100px auto;
@@ -1192,6 +1260,21 @@ body figure {
   }
   body .main .main_content .main_content_item .main_content_item_content.news_content .news_content_item .news_arrow p i {
     font-size: 25px;
+  }
+  body .main .main_content .main_content_item .main_content_item_content.feature_content {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  body .main .main_content .main_content_item .main_content_item_content.feature_content .feature_content_item {
+    width: 45%;
+    margin: 40px auto;
+  }
+  body .main .main_content .main_content_item .main_content_item_content.feature_content .feature_content_item::before {
+    font-size: 100px;
+    bottom: 80%;
+  }
+  body .main .main_content .main_content_item .main_content_item_content.feature_content .feature_content_item .feature_content_item_img {
+    margin: 0 auto 40px;
   }
 }
 body .main .main_content .main_content_item.category_content {
@@ -1248,7 +1331,7 @@ body .main .main_content .main_content_item.category_content .category_content_m
 }
 body .main .main_content .main_content_item.category_content .category_content_menu .category_content_nav .category_content_nav_inner .category_content_nav_inner_list li a::after {
   content: "";
-  border-top: 1px solid #ff6464;
+  border-top: 1px solid #00a7e5;
   position: absolute;
   bottom: 0;
   left: 0;
@@ -1261,17 +1344,17 @@ body .main .main_content .main_content_item.category_content .category_content_m
   transform: rotate(90deg);
 }
 body .main .main_content .main_content_item.category_content .category_content_menu .category_content_nav .category_content_nav_inner .category_content_nav_inner_list li a.active span {
-  color: #ff6464;
+  color: #00a7e5;
 }
 body .main .main_content .main_content_item.category_content .category_content_menu .category_content_nav .category_content_nav_inner .category_content_nav_inner_list li:hover a::after {
   transform: scaleX(1);
   transform-origin: 0 0;
 }
 body .main .main_content .main_content_item.category_content .category_content_menu .category_content_nav .category_content_nav_inner .category_content_nav_inner_list li:hover a span {
-  color: #ff6464;
+  color: #00a7e5;
 }
 body .main .main_content .main_content_item.category_content .category_content_menu .category_content_nav .category_content_nav_inner .category_content_nav_inner_list li:hover a .menu_icon {
-  color: #ff6464;
+  color: #00a7e5;
 }
 body .main .main_content .main_content_item.category_content .category_content_item_area {
   width: 100%;
@@ -1282,7 +1365,7 @@ body .main .main_content .main_content_item.category_content .category_content_i
 }
 body .main .main_content .main_content_item.category_content .category_content_item_area .category_content_item .category_content_item_project {
   width: 100%;
-  background-color: #5B3716;
+  background-color: #00a7e5;
   padding: 15px 20px;
   margin: 0 0 20px;
   border-radius: 5px;
@@ -1295,10 +1378,10 @@ body .main .main_content .main_content_item.category_content .category_content_i
   padding: 20px;
   background-color: #fff;
   border-radius: 5px;
-  border: 1px solid #5B3716;
+  border: 1px solid #262626;
 }
 body .main .main_content .main_content_item.category_content .category_content_item_area .category_content_item .category_content_item_project_information .project_information_tittle h5 {
-  color: #5B3716;
+  color: #00a7e5;
 }
 body .main .main_content .main_content_item.category_content .category_content_item_area .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list {
   display: flex;
@@ -1309,7 +1392,7 @@ body .main .main_content .main_content_item.category_content .category_content_i
   position: relative;
   display: inline-block;
   margin: 5px 0 5px;
-  color: #ff6464;
+  color: #00a7e5;
   padding: 0 3px 1px;
   word-break: break-all;
 }
@@ -1319,28 +1402,28 @@ body .main .main_content .main_content_item.category_content .category_content_i
 body .main .main_content .main_content_item.category_content .category_content_item_area .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list p a::before {
   content: "";
   position: absolute;
-  bottom: 0px;
-  left: 0px;
+  bottom: 0;
+  left: 0;
   width: 100%;
-  border-bottom: 1px solid #5B3716;
+  border-bottom: 1px solid #262626;
 }
 body .main .main_content .main_content_item.category_content .category_content_item_area .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list p a::after {
   content: "";
+  border-top: 1px solid #00a7e5;
   position: absolute;
-  bottom: 0px;
-  left: 0px;
+  bottom: 0;
+  left: 0;
   width: 100%;
   transform: scaleX(0);
-  transform-origin: 100% 0px;
-  border-top: 1px solid #ff6464;
+  transform-origin: 100% 0;
   transition: transform var(--transition-duration) var(--transition-easing);
 }
 body .main .main_content .main_content_item.category_content .category_content_item_area .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list p a:hover::after {
   transform: scaleX(1);
-  transform-origin: 0px 0px;
+  transform-origin: 0 0;
 }
 body .main .main_content .main_content_item.category_content .category_content_item_area .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list p span.annotation {
-  color: #ff6464;
+  color: #00a7e5;
 }
 body .main .main_content .main_content_item.category_content .category_content_item_area .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_schedule {
   width: 100%;
@@ -1361,7 +1444,7 @@ body .main .main_content .main_content_item.category_content .category_content_i
   margin: 0 0 0 48px;
 }
 body .main .main_content .main_content_item.category_content .category_content_item_area .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_schedule .project_information_schedule_item .project_information_schedule_content .project_information_schedule_content_inner .project_information_schedule_content_inner_text h5 {
-  color: #5B3716;
+  color: #262626;
 }
 body .main .main_content .main_content_item.category_content .category_content_item_area .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_schedule .project_information_schedule_item .project_information_schedule_marker {
   position: absolute;
@@ -1378,10 +1461,10 @@ body .main .main_content .main_content_item.category_content .category_content_i
   top: 0;
   transform: translate(-50%, 0%);
   background-color: #fff;
-  border: 3px solid #5B3716;
+  border: 3px solid #262626;
   border-radius: 50%;
   width: 33px;
-  color: #5B3716;
+  color: #262626;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1392,7 +1475,7 @@ body .main .main_content .main_content_item.category_content .category_content_i
   top: 10px;
   width: 100%;
   height: calc(100% + 40px);
-  background-color: #5B3716;
+  background-color: #262626;
 }
 body .main .main_content .main_content_item.category_content .category_content_item_area .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_text_list_content {
   width: 100%;
@@ -1404,7 +1487,7 @@ body .main .main_content .main_content_item.category_content .category_content_i
   margin: 0 auto 10px;
 }
 body .main .main_content .main_content_item.category_content .category_content_item_area .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_text_list_content .list_content_flex span:nth-child(1) {
-  color: #5B3716;
+  color: #00a7e5;
 }
 body .main .main_content .main_content_item.category_content .category_content_item_area .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_text_list_content .list_content_num {
   display: flex;
@@ -1507,34 +1590,29 @@ body .main .main_content .main_content_item.category_content.category_faq .categ
   cursor: pointer;
 }
 body .main .main_content .main_content_item.category_content.category_faq .category_content_item .category_content_item_project_question .item_project_question_area.open {
-  border: 1px solid #ff6464;
+  border: 1px solid #00a7e5;
 }
 body .main .main_content .main_content_item.category_content.category_faq .category_content_item .category_content_item_project_question .item_project_question_area.open .faq_question h5,
 body .main .main_content .main_content_item.category_content.category_faq .category_content_item .category_content_item_project_question .item_project_question_area.open .faq_question i {
-  color: #ff6464;
-}
-body .main .main_content .main_content_item.category_content.category_faq .category_content_item .category_content_item_project_question .item_project_question_area.open .faq_question i {
-  transform: translate(0, -50%) rotate(90deg);
+  color: #00a7e5;
 }
 body .main .main_content .main_content_item.category_content.category_faq .category_content_item .category_content_item_project_question .item_project_question_area .faq_question {
   position: relative;
   display: flex;
   width: calc(100% - 20px);
-  padding: 20px 30px 20px 20px;
+  padding: 20px;
 }
 body .main .main_content .main_content_item.category_content.category_faq .category_content_item .category_content_item_project_question .item_project_question_area .faq_question:hover h5,
 body .main .main_content .main_content_item.category_content.category_faq .category_content_item .category_content_item_project_question .item_project_question_area .faq_question:hover i {
-  color: #ff6464;
+  color: #00a7e5;
 }
 body .main .main_content .main_content_item.category_content.category_faq .category_content_item .category_content_item_project_question .item_project_question_area .faq_question i {
   position: absolute;
   right: 0px;
   top: 50%;
   transform: translate(0, -50%);
-  transition: var(--transition-duration) var(--transition-easing);
 }
 body .main .main_content .main_content_item.category_content.category_faq .category_content_item .category_content_item_project_question .item_project_question_area .faq_answer {
-  display: flex;
   border-top: 1px solid;
   padding: 20px;
   cursor: auto;
@@ -1552,9 +1630,9 @@ body .main .main_content .main_content_item.category_content.category_faq .categ
   word-break: break-all;
 }
 body .main .main_content .main_content_item.category_content.category_faq .category_content_item .category_content_item_project_question .item_project_question_area .faq_answer p a:hover {
-  color: #ff6464;
+  color: #00a7e5;
   background-position: 100% 100%;
-  background: linear-gradient(#ff6464, #ff6464) 0% calc(100% + 1px)/100% 1px no-repeat;
+  background: linear-gradient(#00a7e5, #00a7e5) 0% calc(100% + 1px)/100% 1px no-repeat;
   border-bottom: 1px solid transparent;
 }
 
@@ -1564,7 +1642,6 @@ body .main .main_content .main_content_item.category_content {
 }
 body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .read_rule {
   position: relative;
-  margin: 20px auto;
 }
 body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .read_rule .read_rule_progress {
   display: flex;
@@ -1597,82 +1674,32 @@ body .main .main_content .main_content_item.category_content .category_content_i
   height: 2px;
   background-color: #5B3716;
 }
-body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .read_rule .read_rule_area {
-  width: 100%;
-  height: 70px;
-  border: 1.5px solid #5B3716;
-  display: flex;
-  margin: 10px auto;
-}
-body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .read_rule .read_rule_area .read_rule_area_item {
-  width: 10%;
-}
-body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .read_rule .read_rule_area .read_rule_area_item:nth-last-child(1) .read_rule_line::after {
-  display: none;
-}
-body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .read_rule .read_rule_area .read_rule_area_item .read_rule_line {
-  position: relative;
-  height: 15px;
-}
-body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .read_rule .read_rule_area .read_rule_area_item .read_rule_line::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  transform: translate(-50%, 0);
-  width: 1px;
-  height: 100%;
-  background-color: #5B3716;
-}
-body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .read_rule .read_rule_area .read_rule_area_item .read_rule_line::after {
-  content: "";
-  position: absolute;
-  left: 100%;
-  transform: translate(-50%, 0);
-  width: 1px;
-  height: 70%;
-  background-color: #5B3716;
-}
-body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .read_rule .read_rule_area .read_rule_area_item .read_rule_num p {
-  color: #5B3716;
-  text-align: center;
-}
 body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .read_rule .read_rule_text_area {
-  width: 100%;
+  position: absolute;
+  bottom: 0;
+  left: 30%;
+  width: 40%;
   display: flex;
   justify-content: center;
-  align-items: center;
   flex-wrap: wrap;
 }
-body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .read_rule .read_rule_text_area .read_rule_text_area_img {
-  width: 15%;
-}
-body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .read_rule .read_rule_text_area .read_rule_text_area_img.read_rule_text_area_img_one {
-  margin: 0 35% 0 0;
+body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .read_rule .read_rule_text_area .read_rule_text p {
+  color: #5B3716;
 }
 body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .read_rule .read_rule_text_area .read_rule_line_area {
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  order: 3;
-  width: 70%;
-  margin: 5px auto 0;
-}
-body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .read_rule .read_rule_text_area .read_rule_line_area .read_rule_text p {
-  color: #5B3716;
-}
-body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .read_rule .read_rule_text_area .read_rule_line_area .read_rule_line_area_item {
-  display: flex;
-  width: 90%;
-  align-items: center;
-}
-body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .read_rule .read_rule_text_area .read_rule_line_area .read_rule_line_area_item .read_rule_line {
+  position: relative;
   width: 100%;
-  height: 1.5px;
+  display: flex;
+  align-items: center;
+}
+body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .read_rule .read_rule_text_area .read_rule_line {
+  width: 100%;
+  height: 2px;
   background-color: #5B3716;
 }
-body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .read_rule .read_rule_text_area .read_rule_line_area .read_rule_line_area_item i {
+body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .read_rule .read_rule_text_area i {
   color: #5B3716;
-  font-size: 15px;
+  font-size: 10px;
   transform: translate(-50%, 0);
 }
 body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row {
@@ -1696,7 +1723,7 @@ body .main .main_content .main_content_item.category_content .category_content_i
   position: absolute;
 }
 body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_first_row .rewards_chart_row_item_arrow .rewards_chart_row_item_arrow_icon i {
-  color: #95bdf6;
+  color: #5B3716;
   font-size: 25px;
 }
 body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_first_row .rewards_chart_row_item_arrow::before {
@@ -1705,7 +1732,7 @@ body .main .main_content .main_content_item.category_content .category_content_i
   top: 50%;
   width: 50%;
   height: 5px;
-  background-color: #95bdf6;
+  background-color: #5B3716;
   border-radius: 5px;
 }
 body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_first_row .rewards_chart_row_item_arrow::after {
@@ -1714,7 +1741,7 @@ body .main .main_content .main_content_item.category_content .category_content_i
   bottom: 0;
   width: 5px;
   height: 50%;
-  background-color: #95bdf6;
+  background-color: #5B3716;
   border-radius: 5px;
 }
 body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_first_row .rewards_chart_row_item_arrow.rewards_chart_row_item_arrow_left .rewards_chart_row_item_arrow_icon {
@@ -1722,14 +1749,8 @@ body .main .main_content .main_content_item.category_content .category_content_i
   right: 0;
   transform: translate(50%, -50%);
 }
-body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_first_row .rewards_chart_row_item_arrow.rewards_chart_row_item_arrow_left .rewards_chart_row_item_arrow_icon i {
-  color: #ff7c80;
-}
 body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_first_row .rewards_chart_row_item_arrow.rewards_chart_row_item_arrow_left::before {
   right: 0;
-}
-body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_first_row .rewards_chart_row_item_arrow.rewards_chart_row_item_arrow_left::before, body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_first_row .rewards_chart_row_item_arrow.rewards_chart_row_item_arrow_left::after {
-  background-color: #ff7c80;
 }
 body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_first_row .rewards_chart_row_item_arrow.rewards_chart_row_item_arrow_right .rewards_chart_row_item_arrow_icon {
   bottom: 0;
@@ -1767,7 +1788,7 @@ body .main .main_content .main_content_item.category_content .category_content_i
 body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_left .rewards_chart_row_item.rewards_chart_row_item_arrow .rewards_chart_row_item_line {
   width: 5px;
   height: 100%;
-  background-color: #ff7c80;
+  background-color: #5B3716;
 }
 body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_right .rewards_chart_row_item.rewards_chart_row_item_arrow .rewards_chart_row_item_arrow_icon,
 body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_left .rewards_chart_row_item.rewards_chart_row_item_arrow .rewards_chart_row_item_arrow_icon {
@@ -1778,20 +1799,8 @@ body .main .main_content .main_content_item.category_content .category_content_i
 }
 body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_right .rewards_chart_row_item.rewards_chart_row_item_arrow .rewards_chart_row_item_arrow_icon i,
 body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_left .rewards_chart_row_item.rewards_chart_row_item_arrow .rewards_chart_row_item_arrow_icon i {
-  color: #ff7c80;
+  color: #5B3716;
   font-size: 25px;
-}
-body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_right .rewards_chart_row_item.rewards_chart_row_item_arrow .rewards_chart_row_item_arrow_icon {
-  bottom: auto;
-  top: 0;
-  left: 50%;
-  transform: translate(-50%, -50%) rotate(180deg);
-}
-body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_left .rewards_chart_row_item.rewards_chart_row_item_arrow .rewards_chart_row_item_line {
-  background-color: #95bdf6;
-}
-body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_left .rewards_chart_row_item.rewards_chart_row_item_arrow .rewards_chart_row_item_arrow_icon i {
-  color: #95bdf6;
 }
 body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_center {
   position: relative;
@@ -1801,7 +1810,7 @@ body .main .main_content .main_content_item.category_content .category_content_i
 }
 body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_center .rewards_chart_second_row_straight,
 body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_center .rewards_chart_second_row_horizontal {
-  background-color: #ff7c80;
+  background-color: #5B3716;
   border-radius: 5px;
 }
 body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_center .rewards_chart_second_row_straight {
@@ -1822,7 +1831,7 @@ body .main .main_content .main_content_item.category_content .category_content_i
   transform: translate(0px, -50%);
 }
 body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_center .rewards_chart_row_item_arrow_icon i {
-  color: #ff7c80;
+  color: #5B3716;
   font-size: 25px;
 }
 body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_third_row .rewards_chart_row_item_arrow {
@@ -1832,7 +1841,7 @@ body .main .main_content .main_content_item.category_content .category_content_i
   position: absolute;
 }
 body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_third_row .rewards_chart_row_item_arrow .rewards_chart_row_item_arrow_icon i {
-  color: #95bdf6;
+  color: #5B3716;
   font-size: 25px;
 }
 body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_third_row .rewards_chart_row_item_arrow::before {
@@ -1841,7 +1850,7 @@ body .main .main_content .main_content_item.category_content .category_content_i
   top: 50%;
   width: 50%;
   height: 5px;
-  background-color: #95bdf6;
+  background-color: #5B3716;
   border-radius: 5px;
   transform: translate(0, -50%);
 }
@@ -1851,7 +1860,7 @@ body .main .main_content .main_content_item.category_content .category_content_i
   top: 0;
   width: 5px;
   height: 50%;
-  background-color: #95bdf6;
+  background-color: #5B3716;
   border-radius: 5px;
 }
 body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_third_row .rewards_chart_row_item_arrow.rewards_chart_row_item_arrow_left .rewards_chart_row_item_arrow_icon {
@@ -1870,12 +1879,12 @@ body .main .main_content .main_content_item.category_content .category_content_i
 body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_third_row .rewards_chart_row_item_arrow.rewards_chart_row_item_arrow_right::before {
   left: 0;
 }
-body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_img .project_information_img_item {
-  margin: 20px auto;
-  width: 100%;
-  max-width: 450px;
-}
 
+@media screen and (min-width: 500px) {
+  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .read_rule .read_rule_text_area i {
+    font-size: 15px;
+  }
+}
 @media screen and (min-width: 768px) {
   body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .read_rule .read_rule_progress .read_rule_item .read_rule_item_progress {
     margin: 15px auto;
@@ -1888,34 +1897,10 @@ body .main .main_content .main_content_item.category_content .category_content_i
   body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .read_rule .read_rule_progress .read_rule_item .read_rule_item_progress .read_rule_item_line {
     height: 5px;
   }
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .read_rule .read_rule_area {
-    border: 3px solid #5B3716;
+  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .read_rule .read_rule_text_area .read_rule_line {
+    height: 5px;
   }
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .read_rule .read_rule_area .read_rule_area_item .read_rule_line {
-    height: 20px;
-  }
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .read_rule .read_rule_area .read_rule_area_item .read_rule_line::before {
-    width: 3px;
-  }
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .read_rule .read_rule_area .read_rule_area_item .read_rule_line::after {
-    width: 3px;
-  }
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .read_rule .read_rule_text_area .read_rule_text_area_img {
-    order: 3;
-  }
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .read_rule .read_rule_text_area .read_rule_text_area_img.read_rule_text_area_img_one {
-    margin: 0;
-    order: 1;
-  }
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .read_rule .read_rule_text_area .read_rule_line_area {
-    order: 2;
-    width: 35%;
-    margin: 0;
-  }
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .read_rule .read_rule_text_area .read_rule_line_area .read_rule_line_area_item .read_rule_line {
-    height: 3px;
-  }
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .read_rule .read_rule_text_area .read_rule_line_area .read_rule_line_area_item i {
+  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .read_rule .read_rule_text_area i {
     font-size: 25px;
   }
   body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart {
@@ -1938,21 +1923,9 @@ body .main .main_content .main_content_item.category_content .category_content_i
     position: absolute;
     height: 25%;
   }
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_first_row .rewards_chart_row_item_arrow .rewards_chart_row_item_arrow_icon i {
-    color: #ff7c80;
-  }
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_first_row .rewards_chart_row_item_arrow::before, body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_first_row .rewards_chart_row_item_arrow::after {
-    background-color: #ff7c80;
-  }
   body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_first_row .rewards_chart_row_item_arrow.rewards_chart_row_item_arrow_left {
     top: 0;
     transform: translate(0px, -100%);
-  }
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_first_row .rewards_chart_row_item_arrow.rewards_chart_row_item_arrow_left .rewards_chart_row_item_arrow_icon i {
-    color: #95bdf6;
-  }
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_first_row .rewards_chart_row_item_arrow.rewards_chart_row_item_arrow_left::before, body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_first_row .rewards_chart_row_item_arrow.rewards_chart_row_item_arrow_left::after {
-    background-color: #95bdf6;
   }
   body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_first_row .rewards_chart_row_item_arrow.rewards_chart_row_item_arrow_right {
     top: 100%;
@@ -1973,39 +1946,22 @@ body .main .main_content .main_content_item.category_content .category_content_i
     width: 50%;
     flex-direction: column;
   }
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_right,
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_left {
-    width: 100%;
-    flex-direction: row;
-  }
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_right .rewards_chart_row_item.rewards_chart_row_item_arrow .rewards_chart_row_item_line,
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_left .rewards_chart_row_item.rewards_chart_row_item_arrow .rewards_chart_row_item_line {
-    background-color: #ff7c80;
-  }
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_right .rewards_chart_row_item.rewards_chart_row_item_arrow .rewards_chart_row_item_arrow_icon i,
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_left .rewards_chart_row_item.rewards_chart_row_item_arrow .rewards_chart_row_item_arrow_icon i {
-    color: #ff7c80;
-  }
   body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_left {
     order: 1;
   }
   body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_left .rewards_chart_row_item.rewards_chart_row_item_arrow {
     transform: rotate(-90deg);
   }
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_left .rewards_chart_row_item.rewards_chart_row_item_arrow .rewards_chart_row_item_line {
-    background-color: #95bdf6;
-  }
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_left .rewards_chart_row_item.rewards_chart_row_item_arrow .rewards_chart_row_item_arrow_icon i {
-    color: #95bdf6;
-  }
   body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_right {
     order: 3;
   }
   body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_right .rewards_chart_row_item.rewards_chart_row_item_arrow {
-    transform: rotate(-90deg);
+    transform: rotate(90deg);
   }
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_right .rewards_chart_row_item.rewards_chart_row_item_arrow .rewards_chart_row_item_arrow_icon {
-    transform: translate(calc(-50% - 1px), -50%) rotate(180deg);
+  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_right,
+  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_left {
+    width: 100%;
+    flex-direction: row;
   }
   body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_center {
     order: 2;
@@ -2024,15 +1980,9 @@ body .main .main_content .main_content_item.category_content .category_content_i
     left: calc(100% - 1px);
     transform: translate(-50%, -50%) rotate(-90deg);
   }
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_center .rewards_chart_row_item_arrow_icon i {
-    color: #ff7c80;
-  }
   body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_third_row .rewards_chart_row_item_arrow {
     position: absolute;
     height: 25%;
-  }
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_third_row .rewards_chart_row_item_arrow::before, body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_third_row .rewards_chart_row_item_arrow::after {
-    background-color: #95bdf6;
   }
   body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_third_row .rewards_chart_row_item_arrow.rewards_chart_row_item_arrow_left {
     top: 0;
@@ -2062,14 +2012,6 @@ body .main .main_content .main_content_item.category_content .category_content_i
   body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_third_row .rewards_chart_row_item_arrow.rewards_chart_row_item_arrow_right::after {
     top: 0;
   }
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_img {
-    display: flex;
-    flex-wrap: wrap;
-  }
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_img .project_information_img_item {
-    width: 47.5%;
-    margin: 40px auto;
-  }
 }
 @media screen and (min-width: 992px) {
   body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart {
@@ -2087,20 +2029,8 @@ body .main .main_content .main_content_item.category_content .category_content_i
     position: relative;
     height: auto;
   }
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_first_row .rewards_chart_row_item_arrow .rewards_chart_row_item_arrow_icon i {
-    color: #95bdf6;
-  }
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_first_row .rewards_chart_row_item_arrow::before, body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_first_row .rewards_chart_row_item_arrow::after {
-    background-color: #95bdf6;
-  }
   body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_first_row .rewards_chart_row_item_arrow.rewards_chart_row_item_arrow_left {
     transform: translate(0px, 0%);
-  }
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_first_row .rewards_chart_row_item_arrow.rewards_chart_row_item_arrow_left .rewards_chart_row_item_arrow_icon i {
-    color: #ff7c80;
-  }
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_first_row .rewards_chart_row_item_arrow.rewards_chart_row_item_arrow_left::before, body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_first_row .rewards_chart_row_item_arrow.rewards_chart_row_item_arrow_left::after {
-    background-color: #ff7c80;
   }
   body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_first_row .rewards_chart_row_item_arrow.rewards_chart_row_item_arrow_right {
     top: auto;
@@ -2121,36 +2051,22 @@ body .main .main_content .main_content_item.category_content .category_content_i
     width: 100%;
     flex-direction: row;
   }
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_right,
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_left {
-    width: 30%;
-    flex-direction: column;
-  }
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_right .rewards_chart_row_item.rewards_chart_row_item_arrow .rewards_chart_row_item_line,
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_left .rewards_chart_row_item.rewards_chart_row_item_arrow .rewards_chart_row_item_line {
-    background-color: #ff7c80;
-  }
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_right .rewards_chart_row_item.rewards_chart_row_item_arrow .rewards_chart_row_item_arrow_icon i,
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_left .rewards_chart_row_item.rewards_chart_row_item_arrow .rewards_chart_row_item_arrow_icon i {
-    color: #ff7c80;
-  }
   body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_left {
     order: 3;
   }
   body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_left .rewards_chart_row_item.rewards_chart_row_item_arrow {
     transform: rotate(0deg);
   }
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_left .rewards_chart_row_item.rewards_chart_row_item_arrow .rewards_chart_row_item_line {
-    background-color: #95bdf6;
-  }
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_left .rewards_chart_row_item.rewards_chart_row_item_arrow .rewards_chart_row_item_arrow_icon i {
-    color: #95bdf6;
-  }
   body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_right {
     order: 1;
   }
   body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_right .rewards_chart_row_item.rewards_chart_row_item_arrow {
     transform: rotate(0deg);
+  }
+  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_right,
+  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_left {
+    width: 30%;
+    flex-direction: column;
   }
   body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_center {
     width: 30%;
@@ -2168,18 +2084,9 @@ body .main .main_content .main_content_item.category_content .category_content_i
     left: 0;
     transform: translate(0px, -50%);
   }
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_center .rewards_chart_row_item_arrow_icon i {
-    color: #ff7c80;
-  }
   body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_third_row .rewards_chart_row_item_arrow {
     position: relative;
     height: auto;
-  }
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_third_row .rewards_chart_row_item_arrow .rewards_chart_row_item_arrow_icon i {
-    color: #95bdf6;
-  }
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_third_row .rewards_chart_row_item_arrow::before, body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_third_row .rewards_chart_row_item_arrow::after {
-    background-color: #95bdf6;
   }
   body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_third_row .rewards_chart_row_item_arrow.rewards_chart_row_item_arrow_left {
     top: auto;
@@ -2198,13 +2105,10 @@ body .main .main_content .main_content_item.category_content .category_content_i
   body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_third_row .rewards_chart_row_item_arrow.rewards_chart_row_item_arrow_right {
     top: auto;
   }
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_img .project_information_img_item {
-    width: 100%;
-  }
 }
 @media screen and (min-width: 1200px) {
   body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .read_rule .read_rule_progress .read_rule_item .read_rule_item_progress {
-    margin: 25px auto;
+    margin: 25 px auto;
   }
   body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart {
     display: flex;
@@ -2221,27 +2125,15 @@ body .main .main_content .main_content_item.category_content .category_content_i
     position: absolute;
     height: 25%;
   }
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_first_row .rewards_chart_row_item_arrow .rewards_chart_row_item_arrow_icon i {
-    color: #ff7c80;
-  }
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_first_row .rewards_chart_row_item_arrow::before, body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_first_row .rewards_chart_row_item_arrow::after {
-    background-color: #ff7c80;
-  }
   body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_first_row .rewards_chart_row_item_arrow.rewards_chart_row_item_arrow_left {
     transform: translate(0px, -100%);
-  }
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_first_row .rewards_chart_row_item_arrow.rewards_chart_row_item_arrow_left .rewards_chart_row_item_arrow_icon i {
-    color: #95bdf6;
-  }
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_first_row .rewards_chart_row_item_arrow.rewards_chart_row_item_arrow_left::before, body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_first_row .rewards_chart_row_item_arrow.rewards_chart_row_item_arrow_left::after {
-    background-color: #95bdf6;
   }
   body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_first_row .rewards_chart_row_item_arrow.rewards_chart_row_item_arrow_right {
     top: 100%;
   }
   body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_first_row .rewards_chart_row_item_arrow.rewards_chart_row_item_arrow_right .rewards_chart_row_item_arrow_icon {
     bottom: 100%;
-    left: 50%;
+    left: calc(50% - 1px);
     transform: translate(-50%, 50%) rotate(180deg);
   }
   body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_first_row .rewards_chart_row_item_arrow.rewards_chart_row_item_arrow_right::before {
@@ -2255,39 +2147,22 @@ body .main .main_content .main_content_item.category_content .category_content_i
     width: 50%;
     flex-direction: column;
   }
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_right,
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_left {
-    width: 100%;
-    flex-direction: row;
-  }
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_right .rewards_chart_row_item.rewards_chart_row_item_arrow .rewards_chart_row_item_line,
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_left .rewards_chart_row_item.rewards_chart_row_item_arrow .rewards_chart_row_item_line {
-    background-color: #ff7c80;
-  }
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_right .rewards_chart_row_item.rewards_chart_row_item_arrow .rewards_chart_row_item_arrow_icon i,
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_left .rewards_chart_row_item.rewards_chart_row_item_arrow .rewards_chart_row_item_arrow_icon i {
-    color: #ff7c80;
-  }
   body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_left {
     order: 1;
   }
   body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_left .rewards_chart_row_item.rewards_chart_row_item_arrow {
     transform: rotate(-90deg);
   }
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_left .rewards_chart_row_item.rewards_chart_row_item_arrow .rewards_chart_row_item_line {
-    background-color: #95bdf6;
-  }
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_left .rewards_chart_row_item.rewards_chart_row_item_arrow .rewards_chart_row_item_arrow_icon i {
-    color: #95bdf6;
-  }
   body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_right {
     order: 3;
   }
   body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_right .rewards_chart_row_item.rewards_chart_row_item_arrow {
-    transform: rotate(-90deg);
+    transform: rotate(90deg);
   }
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_right .rewards_chart_row_item.rewards_chart_row_item_arrow .rewards_chart_row_item_arrow_icon {
-    transform: translate(calc(-50% - 1px), -50%) rotate(180deg);
+  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_right,
+  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_left {
+    width: 100%;
+    flex-direction: row;
   }
   body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_center {
     order: 2;
@@ -2306,15 +2181,9 @@ body .main .main_content .main_content_item.category_content .category_content_i
     left: calc(100% - 1px);
     transform: translate(-50%, -50%) rotate(-90deg);
   }
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_second_row .rewards_chart_second_row_center .rewards_chart_row_item_arrow_icon i {
-    color: #ff7c80;
-  }
   body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_third_row .rewards_chart_row_item_arrow {
     position: absolute;
     height: 25%;
-  }
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_third_row .rewards_chart_row_item_arrow::before, body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_third_row .rewards_chart_row_item_arrow::after {
-    background-color: #95bdf6;
   }
   body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_third_row .rewards_chart_row_item_arrow.rewards_chart_row_item_arrow_left {
     top: 0;
@@ -2322,7 +2191,7 @@ body .main .main_content .main_content_item.category_content .category_content_i
   }
   body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_third_row .rewards_chart_row_item_arrow.rewards_chart_row_item_arrow_left .rewards_chart_row_item_arrow_icon {
     top: 100%;
-    transform: translate(calc(-50% - 2px), -50%) rotate(180deg);
+    transform: translate(-50%, -50%) rotate(180deg);
   }
   body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_third_row .rewards_chart_row_item_arrow.rewards_chart_row_item_arrow_left::before {
     right: 50%;
@@ -2332,8 +2201,5 @@ body .main .main_content .main_content_item.category_content .category_content_i
   }
   body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_content .rewards_chart .rewards_chart_row.rewards_chart_third_row .rewards_chart_row_item_arrow.rewards_chart_row_item_arrow_right {
     top: 100%;
-  }
-  body .main .main_content .main_content_item.category_content .category_content_item .category_content_item_project_information .project_information_img .project_information_img_item {
-    width: 47.5%;
   }
 }/*# sourceMappingURL=contest2025.css.map */
