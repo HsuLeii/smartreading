@@ -1,5 +1,6 @@
 @use "sass:color";
 @use "../base/color"as c;
+@use "../base/reset";
 
 body {
     .main {
@@ -646,7 +647,8 @@ body {
                                                         border-style: none;
 
                                                         tr {
-                                                            background-color: lighten(c.$main_color, 30%);
+                                                            // background-color: lighten(c.$main_color, 30%);
+                                                            background-color: color.adjust(c.$main_color, $lightness: 30%);
                                                         }
                                                     }
 
@@ -654,7 +656,8 @@ body {
                                                         tr {
 
                                                             &:nth-child(odd) {
-                                                                background-color: lighten(c.$main_color, 50%);
+                                                                // background-color: lighten(c.$main_color, 50%);
+                                                                background-color: color.adjust(c.$main_color, $lightness: 50%);
                                                             }
 
                                                             td {
