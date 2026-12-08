@@ -147,7 +147,7 @@ body {
                     top: 20px;
                     width: 24px;
 
-                    &:hover{
+                    &:hover {
                         transform: scale(1.1);
                     }
                 }
@@ -177,8 +177,11 @@ body {
                         padding: 30px 20px;
                         background-color: #014063;
 
-                        .task_area_one_top,
-                        .task_area_one_bottom {
+
+                        display: none;
+
+                        .task_area_border_top,
+                        .task_area_border_bottom {
                             position: absolute;
                             left: 0;
                             width: 100%;
@@ -201,7 +204,7 @@ body {
                             }
                         }
 
-                        .task_area_one_top {
+                        .task_area_border_top {
                             top: 0;
 
                             &::before,
@@ -219,7 +222,7 @@ body {
                             }
                         }
 
-                        .task_area_one_bottom {
+                        .task_area_border_bottom {
                             bottom: 0;
 
                             &::before,
@@ -415,7 +418,7 @@ body {
                                                     width: 100%;
                                                     margin: 0 auto 5px;
 
-                                                    img{
+                                                    img {
                                                         display: block;
                                                         margin: 0 auto;
                                                         width: 30px;
@@ -434,8 +437,8 @@ body {
                                                     justify-content: flex-start;
                                                     order: 2;
 
-                                                    .task_area_one_taskProgress_area_bottom_progress_top_text_item_img{
-                                                        img{
+                                                    .task_area_one_taskProgress_area_bottom_progress_top_text_item_img {
+                                                        img {
                                                             margin: 0 auto 0 0;
                                                         }
                                                     }
@@ -462,13 +465,13 @@ body {
                                                         }
                                                     }
                                                 }
-                                                
+
                                                 &:nth-child(3) {
                                                     justify-content: flex-end;
                                                     order: 3;
 
-                                                    .task_area_one_taskProgress_area_bottom_progress_top_text_item_img{
-                                                        img{
+                                                    .task_area_one_taskProgress_area_bottom_progress_top_text_item_img {
+                                                        img {
                                                             margin: 0 0 0 auto;
                                                         }
                                                     }
@@ -593,87 +596,180 @@ body {
                         }
                     }
 
-                    .task_area_two{
-                        .task_area_two_item{
+                    .task_area_two {
+
+                        .task_area_two_item {
                             position: relative;
                             background-color: #FBEBE2;
                             padding: 20px 40px;
+                            margin: 60px auto;
 
-                            &.task_area_two_item_one{
+                            .task_area_border_top,
+                            .task_area_border_bottom {
+                                position: absolute;
+                                left: 0;
+                                width: 100%;
+
+                                &::before,
+                                &::after {
+                                    content: "";
+                                    position: absolute;
+                                    width: 20px;
+                                    height: 20px;
+                                    background-color: #BE581E;
+                                }
+
+                                &::before {
+                                    left: 0;
+                                }
+
+                                &::after {
+                                    right: 0;
+                                }
+                            }
+
+                            .task_area_border_top {
+                                top: 0;
+
+                                &::before,
+                                &::after {
+                                    top: 0;
+                                }
+
+                                &::before {
+                                    transform: translate(-50%, -50%) rotate(-45deg);
+                                }
+
+                                &::after {
+                                    transform: translate(50%, -50%) rotate(45deg);
+                                }
+                            }
+
+                            .task_area_border_bottom {
+                                bottom: 0;
+
+                                &::before,
+                                &::after {
+                                    bottom: 0;
+                                }
+
+                                &::before {
+                                    transform: translate(-50%, 50%) rotate(45deg);
+                                }
+
+                                &::after {
+                                    transform: translate(50%, 50%) rotate(-45deg);
+                                }
+                            }
+
+                            &.task_area_two_item_one {
                                 border: 3px solid #014063;
 
-                                .task_area_two_item_top{
-                                    .task_area_two_item_tittle{
-                                        .task_area_two_item_tittle_text{
-                                            p{
+                                .task_area_border_top {
+
+                                &::before,
+                                &::after {
+                                    border-bottom: 3px solid #014063;
+                                }
+                            }
+
+                            .task_area_border_bottom {
+
+                                &::before,
+                                &::after {
+                                    border-top: 3px solid #014063;
+                                }
+                            }
+
+                                .task_area_two_item_top {
+                                    .task_area_two_item_tittle {
+                                        .task_area_two_item_tittle_text {
+                                            p {
                                                 color: #014063;
                                             }
                                         }
                                     }
 
-                                    .task_area_two_item_notes{
-                                        p{
+                                    .task_area_two_item_notes {
+                                        p {
                                             background-color: #FA4654;
                                         }
                                     }
                                 }
                             }
 
-                            &.task_area_two_item_two{
+                            &.task_area_two_item_two {
                                 border: 3px solid #DFC44A;
-                                
-                                .task_area_two_item_top{
-                                    .task_area_two_item_tittle{
-                                        .task_area_two_item_tittle_text{
-                                            p{
+
+                                .task_area_border_top {
+
+                                &::before,
+                                &::after {
+                                    border-bottom: 3px solid #DFC44A;
+                                }
+                            }
+
+                            .task_area_border_bottom {
+
+                                &::before,
+                                &::after {
+                                    border-top: 3px solid #DFC44A;
+                                }
+                            }
+
+                                .task_area_two_item_top {
+                                    .task_area_two_item_tittle {
+                                        .task_area_two_item_tittle_text {
+                                            p {
                                                 color: #BE581E;
                                             }
                                         }
                                     }
 
-                                    .task_area_two_item_notes{
-                                        p{
+                                    .task_area_two_item_notes {
+                                        p {
                                             background-color: #F78993;
                                         }
                                     }
                                 }
                             }
 
-                            .task_area_two_item_top{
+                            .task_area_two_item_top {
                                 display: flex;
                                 flex-wrap: wrap;
 
-                                .task_area_two_item_tittle{
+                                .task_area_two_item_tittle {
                                     display: flex;
                                     align-items: center;
                                     flex-wrap: wrap;
                                     margin: 0 0 15px 0;
 
-                                    .task_area_two_item_tittle_img{
+                                    .task_area_two_item_tittle_img {
                                         width: 85px;
                                         width: 50px;
                                         margin: 0 6px 15px 0;
                                     }
 
-                                    .task_area_two_item_tittle_text{
+                                    .task_area_two_item_tittle_text {
                                         width: 100%;
-                                        h4{
+
+                                        h4 {
                                             color: #014063;
                                         }
                                     }
                                 }
 
-                                .task_area_two_item_notes{
+                                .task_area_two_item_notes {
                                     margin: 0 0 15px 0;
-                                    
-                                    p{
+
+                                    p {
                                         color: #FFF;
                                         padding: 8px 20px;
                                         border-radius: 10px;
                                     }
                                 }
 
-                                .task_area_two_item_qualifications{
+                                .task_area_two_item_qualifications {
                                     display: flex;
                                     align-items: center;
                                     flex-wrap: wrap;
@@ -682,15 +778,15 @@ body {
                                     border-radius: 24px;
                                     width: 100%;
 
-                                    .task_area_two_item_qualifications_img{
+                                    .task_area_two_item_qualifications_img {
                                         width: 24px;
                                         margin: 0 6px 0 0;
                                     }
 
-                                    .task_area_two_item_qualifications_progress{
+                                    .task_area_two_item_qualifications_progress {
                                         display: flex;
-                                        
-                                        .task_area_two_item_qualifications_progress_item{
+
+                                        .task_area_two_item_qualifications_progress_item {
                                             width: 5px;
                                             height: 18px;
                                             background-color: #002034;
@@ -698,49 +794,170 @@ body {
                                         }
                                     }
 
-                                    .task_area_two_item_qualifications_text{
+                                    .task_area_two_item_qualifications_text {
                                         margin: 0 5px;
-                                        p{
+
+                                        p {
                                             color: #FFF;
                                         }
                                     }
                                 }
                             }
 
-                            .mission_area{
-                                margin: 40px auto;
-
+                            .mission_area {
                                 .mission_item {
+                                    position: relative;
+                                    margin: 40px auto;
                                     padding: 16px;
-                                    .mission_item_top{
-                                        .mission_item_top_tittle{
-                                            h4{
-                                                padding: 8px 15px;
-                                                color: #FFF;
-                                            }
+
+                                    .task_area_border_top,
+                                    .task_area_border_bottom {
+                                        position: absolute;
+                                        left: 0;
+                                        width: 100%;
+
+                                        &::before,
+                                        &::after {
+                                            content: "";
+                                            position: absolute;
+                                            width: 20px;
+                                            height: 20px;
+                                            background-color: #FBEBE2;
                                         }
 
-                                        .mission_item_top_text{
-                                                background-color: #FFF;
-                                                margin: 15px auto;
-                                                border-radius: 20px;
-                                                padding: 6px 17px;
-                                                p{
-                                                    i{
-                                                        margin: 0 5px 0 0;
+                                        &::before {
+                                            left: 0;
+                                        }
+
+                                        &::after {
+                                            right: 0;
+                                        }
+                                    }
+
+                                    .task_area_border_top {
+                                        top: 0;
+
+                                        &::before,
+                                        &::after {
+                                            top: 0;
+                                        }
+
+                                        &::before {
+                                            transform: translate(-50%, -50%) rotate(-45deg);
+                                        }
+
+                                        &::after {
+                                            transform: translate(50%, -50%) rotate(45deg);
+                                        }
+                                    }
+
+                                    .task_area_border_bottom {
+                                        bottom: 0;
+
+                                        &::before,
+                                        &::after {
+                                            bottom: 0;
+                                        }
+
+                                        &::before {
+                                            transform: translate(-50%, 50%) rotate(45deg);
+                                        }
+
+                                        &::after {
+                                            transform: translate(50%, 50%) rotate(-45deg);
+                                        }
+                                    }
+
+                                    .mission_item_top {
+                                        .mission_item_top_tittle {
+                                            h4 {
+                                                position: relative;
+                                                display: inline-block;
+                                                padding: 8px 15px;
+                                                color: #FFF;
+
+                                                .task_area_border_top,
+                                                .task_area_border_bottom {
+                                                    position: absolute;
+                                                    left: 0;
+                                                    width: 100%;
+
+                                                    &::before,
+                                                    &::after {
+                                                        content: "";
+                                                        position: absolute;
+                                                        width: 15px;
+                                                        height: 15px;
+                                                        border: 0px !important;
+                                                    }
+
+                                                    &::before {
+                                                        left: 0;
+                                                    }
+
+                                                    &::after {
+                                                        right: 0;
+                                                    }
+                                                }
+
+                                                .task_area_border_top {
+                                                    top: 0;
+
+                                                    &::before,
+                                                    &::after {
+                                                        top: 0;
+                                                    }
+
+                                                    &::before {
+                                                        transform: translate(-50%, -50%) rotate(-45deg);
+                                                    }
+
+                                                    &::after {
+                                                        transform: translate(50%, -50%) rotate(45deg);
+                                                    }
+                                                }
+
+                                                .task_area_border_bottom {
+                                                    bottom: 0;
+
+                                                    &::before,
+                                                    &::after {
+                                                        bottom: 0;
+                                                    }
+
+                                                    &::before {
+                                                        transform: translate(-50%, 50%) rotate(45deg);
+                                                    }
+
+                                                    &::after {
+                                                        transform: translate(50%, 50%) rotate(-45deg);
                                                     }
                                                 }
                                             }
+                                        }
+
+                                        .mission_item_top_text {
+                                            background-color: #FFF;
+                                            margin: 15px auto;
+                                            border-radius: 20px;
+                                            padding: 6px 17px;
+
+                                            p {
+                                                i {
+                                                    margin: 0 5px 0 0;
+                                                }
+                                            }
+                                        }
                                     }
 
-                                    .mission_item_center{
-                                        
-                                        .mission_item_center_text{
+                                    .mission_item_center {
+
+                                        .mission_item_center_text {
                                             position: relative;
                                             padding: 0 0 0 12px;
 
                                             &::before,
-                                            &::after{
+                                            &::after {
                                                 content: "";
                                                 position: absolute;
                                                 left: 0;
@@ -750,58 +967,60 @@ body {
                                                 border-radius: 6px;
                                             }
 
-                                            &::after{
+                                            &::after {
                                                 background-color: rgba($color: #000000, $alpha: 0.1);
-                                                transform: translate(3px , 3px);
+                                                transform: translate(3px, 3px);
                                             }
                                         }
 
-                                        .mission_item_center_progress_area{
+                                        .mission_item_center_progress_area {
                                             margin: 15px auto;
 
-                                            .mission_item_center_progress_img{
+                                            .mission_item_center_progress_img {
                                                 max-width: 108px;
                                             }
 
-                                            .mission_item_center_progress{
+                                            .mission_item_center_progress {
                                                 margin: 15px auto;
-                                                .mission_item_center_progress_text{
+
+                                                .mission_item_center_progress_text {
                                                     display: flex;
                                                     justify-content: space-between;
                                                     width: 100%;
 
-                                                    p{
+                                                    p {
                                                         width: 95px;
 
-                                                        &:nth-child(2){
+                                                        &:nth-child(2) {
                                                             text-align: right;
                                                         }
                                                     }
                                                 }
 
-                                                .mission_item_center_progress_progress{
+                                                .mission_item_center_progress_progress {
                                                     position: relative;
                                                     width: 100%;
                                                     height: 36px;
                                                     margin: 10px auto;
                                                     padding: 10px 15px;
                                                     background-color: #fff;
-                                                    border-radius: 25px;;
+                                                    border-radius: 25px;
+                                                    ;
                                                     z-index: 1;
-    
-                                                    .progress_bar{
+
+                                                    .progress_bar {
                                                         position: relative;
                                                         height: 12px;
                                                         border-radius: 6px;
                                                         z-index: 1;
                                                     }
 
-                                                    &::before{
+                                                    &::before {
                                                         content: "";
                                                         position: absolute;
                                                         left: 50%;
                                                         top: 50%;
-                                                        transform: translate(-50% , -50%);
+                                                        transform: translate(-50%, -50%);
                                                         z-index: -1;
                                                         width: calc(100% - 30px);
                                                         height: 12px;
@@ -813,66 +1032,304 @@ body {
                                         }
                                     }
 
-                                    &.mission_item_one{
+                                    .mission_item_bottom {
+                                        position: relative;
+                                        padding: 13px 25px;
+
+                                        .task_area_border_top,
+                                        .task_area_border_bottom {
+                                            position: absolute;
+                                            left: 0;
+                                            width: 100%;
+
+                                            &::before,
+                                            &::after {
+                                                content: "";
+                                                position: absolute;
+                                                width: 20px;
+                                                height: 20px;
+                                            }
+
+                                            &::before {
+                                                left: 0;
+                                            }
+
+                                            &::after {
+                                                right: 0;
+                                            }
+                                        }
+
+                                        .task_area_border_top {
+                                            top: 0;
+
+                                            &::before,
+                                            &::after {
+                                                top: 0;
+                                            }
+
+                                            &::before {
+                                                transform: translate(-50%, -50%) rotate(-45deg);
+                                            }
+
+                                            &::after {
+                                                transform: translate(50%, -50%) rotate(45deg);
+                                            }
+                                        }
+
+                                        .task_area_border_bottom {
+                                            bottom: 0;
+
+                                            &::before,
+                                            &::after {
+                                                bottom: 0;
+                                            }
+
+                                            &::before {
+                                                transform: translate(-50%, 50%) rotate(45deg);
+                                            }
+
+                                            &::after {
+                                                transform: translate(50%, 50%) rotate(-45deg);
+                                            }
+                                        }
+
+                                        .mission_item_bottom_img {
+                                            width: 35px;
+                                        }
+
+                                        .mission_item_bottom_text {
+                                            margin: 5px auto;
+                                        }
+                                    }
+
+                                    &.mission_item_one {
                                         background-color: #DDE2DC;
-                                        border: 3px solid #7DC174;
+                                        border: 3px solid #4B8E42;
 
-                                        .mission_item_top{
-                                            .mission_item_top_tittle{
-                                                
-                                                h4{
+                                        .task_area_border_top {
+
+                                            &::before,
+                                            &::after {
+                                                border-bottom: 3px solid #4B8E42;
+                                            }
+                                        }
+
+                                        .task_area_border_bottom {
+
+                                            &::before,
+                                            &::after {
+                                                border-top: 3px solid #4B8E42;
+                                            }
+                                        }
+
+                                        .mission_item_top {
+                                            .mission_item_top_tittle {
+
+                                                h4 {
                                                     background-color: #4B8E42;
+
+                                                    .task_area_border_top,
+                                                    .task_area_border_bottom{
+                                                        &::before,
+                                                        &::after {
+                                                            background-color: #dde2dc;
+                                                        }
+                                                    }
+                                                    
                                                 }
                                             }
 
-                                            .mission_item_top_text{
-                                                border: 2px solid #7DC174;
-                                                p{
+                                            .mission_item_top_text {
+                                                border: 2px solid #4B8E42;
+
+                                                p {
                                                     color: #4B8E42;
                                                 }
                                             }
                                         }
-                                        
-                                        .mission_item_center{
-                                            .mission_item_center_text{
-                                                h4,p{
+
+                                        .mission_item_center {
+                                            .mission_item_center_text {
+
+                                                h4,
+                                                p {
                                                     color: #4B8E42;
                                                 }
 
-                                                &::before{
+                                                &::before {
                                                     background-color: #4B8E42;
                                                 }
                                             }
 
-                                            .mission_item_center_progress_area{
-                                            margin: 15px auto;
+                                            .mission_item_center_progress_area {
 
-                                            .mission_item_center_progress_img{
-                                                max-width: 108px;
-                                            }
+                                                .mission_item_center_progress {
+                                                    .mission_item_center_progress_text {
+                                                        p {
+                                                            color: #4B8E42;
+                                                        }
 
-                                            .mission_item_center_progress{
-                                                margin: 15px auto;
-                                                .mission_item_center_progress_text{
-                                                    display: flex;
-                                                    justify-content: space-between;
-                                                    width: 100%;
-                                                }
-
-                                                .mission_item_center_progress_progress{
-                                                    border: 2px solid #7DC174;
-    
-                                                    .progress_bar{
-                                                        background-color: #4B8E42;
                                                     }
 
-                                                    &::before{
-                                                        border: 1px solid #4B8E42;
+                                                    .mission_item_center_progress_progress {
+                                                        border: 2px solid #4B8E42;
+
+                                                        .progress_bar {
+                                                            background-color: #4B8E42;
+                                                        }
+
+                                                        &::before {
+                                                            border: 1px solid #4B8E42;
+                                                        }
                                                     }
                                                 }
                                             }
                                         }
+
+                                        .mission_item_bottom {
+                                            border: 1px solid #4B8E42;
+
+                                            .task_area_border_top,
+                                            .task_area_border_bottom{
+                                                &::before,
+                                                &::after {
+                                                    background-color: #DDE2DC;
+                                                }
+                                            }
+
+                                            
+
+                                        .task_area_border_top {
+
+                                            &::before,
+                                            &::after {
+                                                border-bottom: 1px solid #4B8E42;
+                                            }
                                         }
+
+                                        .task_area_border_bottom {
+
+                                            &::before,
+                                            &::after {
+                                                border-top: 1px solid #4B8E42;
+                                            }
+                                        }
+                                    }
+                                    }
+
+                                    &.mission_item_two {
+                                        background-color: #DDFCFD;
+                                        border: 3px solid #3E90A8;
+
+                                        .task_area_border_top {
+
+                                            &::before,
+                                            &::after {
+                                                border-bottom: 3px solid #3E90A8;
+                                            }
+                                        }
+
+                                        .task_area_border_bottom {
+
+                                            &::before,
+                                            &::after {
+                                                border-top: 3px solid #3E90A8;
+                                            }
+                                        }
+
+                                        .mission_item_top {
+                                            .mission_item_top_tittle {
+
+                                                h4 {
+                                                    background-color: #307087;
+
+                                                    .task_area_border_top,
+                                                    .task_area_border_bottom{
+                                                        &::before,
+                                                        &::after {
+                                                            background-color: #DDFCFD;
+                                                        }
+                                                    }
+                                                    
+                                                }
+                                            }
+
+                                            .mission_item_top_text {
+                                                border: 2px solid #307087;
+
+                                                p {
+                                                    color: #307087;
+                                                }
+                                            }
+                                        }
+
+                                        .mission_item_center {
+                                            .mission_item_center_text {
+
+                                                h4,
+                                                p {
+                                                    color: #307087;
+                                                }
+
+                                                &::before {
+                                                    background-color: #307087;
+                                                }
+                                            }
+
+                                            .mission_item_center_progress_area {
+
+                                                .mission_item_center_progress {
+                                                    .mission_item_center_progress_text {
+                                                        p {
+                                                            color: #307087;
+                                                        }
+
+                                                    }
+
+                                                    .mission_item_center_progress_progress {
+                                                        border: 2px solid #307087;
+
+                                                        .progress_bar {
+                                                            background-color: #307087;
+                                                        }
+
+                                                        &::before {
+                                                            border: 1px solid #307087;
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+
+                                        .mission_item_bottom {
+                                            border: 1px solid #307087;
+
+                                            .task_area_border_top,
+                                            .task_area_border_bottom{
+                                                &::before,
+                                                &::after {
+                                                    background-color: #DDFCFD;
+                                                }
+                                            }
+
+                                            
+
+                                        .task_area_border_top {
+
+                                            &::before,
+                                            &::after {
+                                                border-bottom: 1px solid #307087;
+                                            }
+                                        }
+
+                                        .task_area_border_bottom {
+
+                                            &::before,
+                                            &::after {
+                                                border-top: 1px solid #307087;
+                                            }
+                                        }
+                                    }
                                     }
                                 }
                             }
@@ -925,8 +1382,8 @@ body {
                                                 flex-wrap: nowrap;
 
                                                 .task_area_one_taskProgress_area_bottom_progress_top_text_item {
-                                                    
-                                                    &:nth-child(1){
+
+                                                    &:nth-child(1) {
                                                         order: 1;
                                                     }
 
@@ -956,7 +1413,7 @@ body {
             }
         }
     }
-    
+
 }
 
 @media screen and (min-width: 576px) {
@@ -973,6 +1430,7 @@ body {
                             .task_area_one_bookman_area {
                                 .task_area_one_bookman_area_img {
                                     width: 35%;
+
                                     img {
                                         width: 100%;
                                         max-width: none;
@@ -1068,7 +1526,7 @@ body {
             }
         }
     }
-    
+
 }
 
 @media screen and (min-width: 768px) {
@@ -1160,6 +1618,7 @@ body {
 
                         .task_area_one {
                             padding: 30px 40px;
+
                             .task_area_one_bookman_area {
 
                                 .task_area_one_bookman_area_img {
@@ -1204,7 +1663,7 @@ body {
                                                         padding: 5px 18px;
 
                                                         p {
-                                                            &:nth-child(3){
+                                                            &:nth-child(3) {
                                                                 margin: 0 5px;
                                                             }
                                                         }
@@ -1214,6 +1673,7 @@ body {
 
                                             .task_area_one_taskProgress_area_bottom_progress {
                                                 height: 23px;
+
                                                 .progress_img {
                                                     width: 57px;
                                                 }
@@ -1224,16 +1684,16 @@ body {
                                                 .task_area_one_taskProgress_area_bottom_progress_bottom_text_item {
                                                     width: 33%;
 
-                                                    p{
+                                                    p {
                                                         display: flex;
                                                         flex-direction: column;
                                                     }
 
-                                                    &:nth-child(2){
+                                                    &:nth-child(2) {
                                                         justify-content: center;
                                                     }
 
-                                                    &:nth-child(3){
+                                                    &:nth-child(3) {
                                                         justify-content: flex-end;
                                                     }
                                                 }
@@ -1251,9 +1711,7 @@ body {
 
 }
 
-@media screen and (min-width: 1024px) {
-    
-}
+@media screen and (min-width: 1024px) {}
 
 @media screen and (min-width: 1200px) {
 
@@ -1436,16 +1894,16 @@ body {
                                                 .task_area_one_taskProgress_area_bottom_progress_top_text_item {
                                                     flex-wrap: nowrap;
 
-                                                    .task_area_one_taskProgress_area_bottom_progress_top_text_item_img{
+                                                    .task_area_one_taskProgress_area_bottom_progress_top_text_item_img {
                                                         width: 30px;
                                                         margin: 0 6px 0 0;
 
-                                                        img{
+                                                        img {
                                                             width: 100%;
                                                         }
                                                     }
 
-                                                    p{
+                                                    p {
                                                         flex-direction: row;
                                                     }
 
@@ -1458,7 +1916,8 @@ body {
                                             .task_area_one_taskProgress_area_bottom_progress_bottom_text {
                                                 .task_area_one_taskProgress_area_bottom_progress_bottom_text_item {
                                                     width: auto;
-                                                    p{
+
+                                                    p {
                                                         flex-direction: row;
                                                     }
                                                 }
