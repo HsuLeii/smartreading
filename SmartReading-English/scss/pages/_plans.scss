@@ -157,43 +157,89 @@
 
                     .plans_dcec_img_area {
                         width: calc(40% - 50px);
+                        cursor: zoom-in;
 
-                        img{
-                            border: 1.5px solid #e97951;
-                            box-shadow: 15px 15px 30px rgba(91, 55, 22, 0.4);
+                        .plans-report-trigger {
+                            cursor: zoom-in;
+
+                            img {
+                                border: 1.5px solid #e97951;
+                                box-shadow: 15px 15px 30px rgba(91, 55, 22, 0.4);
+                            }
                         }
+
+
                     }
 
-                    .plans_dcec_text_area{
+                    .plans_dcec_text_area {
                         width: 60%;
                         margin: 0;
 
-                        .plans_dcec_img{
+                        .plans_dcec_img {
                             max-width: 200px;
                             margin: 0 0 20px;
                         }
 
                         .plans_dcec_text {
 
-                        .plans_dcec_text_link {
-                            margin: 20px 10px 20px 0px;
-                            display: inline-block;
+                            .plans_dcec_text_link {
+                                margin: 20px 10px 20px 0px;
+                                display: inline-block;
 
-                            a {
-                                color: c.$main_color;
-                                border: 1px solid c.$main_color;
-                                border-radius: 10px;
-                                padding: 5px 10px;
+                                a {
+                                    color: c.$main_color;
+                                    border: 1px solid c.$main_color;
+                                    border-radius: 10px;
+                                    padding: 5px 10px;
 
-                                &:hover {
-                                    color: c.$white;
-                                    background-color: c.$main_color;
+                                    &:hover {
+                                        color: c.$white;
+                                        background-color: c.$main_color;
+                                    }
                                 }
                             }
                         }
                     }
+
+                    .plans-report-dialog {
+                        width: min(960px, calc(100% - 24px));
+                        max-height: 88vh;
+                        max-height: 88dvh;
+                        padding: 12px;
+                        border: 0;
+                        border-radius: 12px;
+                        box-sizing: border-box;
+                        background: #fff;
+
+                        .plans-report-close {
+                            align-self: flex-end;
+                            flex-shrink: 0;
+                            min-height: 44px;
+                            margin-bottom: 8px;
+                            padding: 0 16px;
+                            background: #5b3716;
+                            color: #fff;
+                            font-size: 16px;
+                        }
+
+                        .plans-report-image {
+                            min-height: 0;
+                            overflow-y: auto;
+                            overscroll-behavior: contain;
+
+                            img {
+                                display: block;
+                                width: 100%;
+                                height: auto;
+                            }
+                        }
                     }
-                    
+
+                    .plans-report-dialog[open] {
+                        display: flex;
+                        flex-direction: column;
+                        overflow: hidden;
+                    }
                 }
 
 
@@ -643,13 +689,13 @@
                             padding: 5px 10px;
                             border-radius: 50px;
 
-                            &:has(.subscription-login-required){
+                            &:has(.subscription-login-required) {
                                 &:hover {
-                                background-color: c.$grey !important;
-                            }
+                                    background-color: c.$grey !important;
+                                }
                             }
 
-                            .subscription-login-required{
+                            .subscription-login-required {
                                 pointer-events: none;
                                 color: c.$white;
                                 background: transparent;
@@ -707,7 +753,7 @@
                             .plans_item_content_btn {
                                 background-color: c.$three_month;
 
-                                &:has(.subscription-login-required){
+                                &:has(.subscription-login-required) {
                                     background-color: c.$grey;
                                 }
                             }
@@ -751,12 +797,12 @@
                             .plans_item_content_btn {
                                 background-color: c.$six_month;
 
-                                &:has(.subscription-login-required){
+                                &:has(.subscription-login-required) {
                                     background-color: c.$grey;
                                 }
                             }
 
-                            
+
                         }
 
                         &.twelve_month {
@@ -797,7 +843,7 @@
                             .plans_item_content_btn {
                                 background-color: c.$twelve_month;
 
-                                &:has(.subscription-login-required){
+                                &:has(.subscription-login-required) {
                                     background-color: c.$grey;
                                 }
                             }
@@ -1310,15 +1356,15 @@
                 .plans_dcec_area {
                     .plans_dcec_content {
                         .plans_dcec_img_area {
-                        width: calc(45% - 30px);
-                    }
+                            width: calc(45% - 30px);
+                        }
 
                         .plans_dcec_text_area {
                             width: 55%;
 
-                            .plans_dcec_img{
-                            max-width: 120px;
-                        }
+                            .plans_dcec_img {
+                                max-width: 120px;
+                            }
                         }
                     }
 
@@ -1474,34 +1520,34 @@
 
                 .plans_dcec_area {
 
-                .plans_dcec_content {
-                    flex-direction: column;
+                    .plans_dcec_content {
+                        flex-direction: column;
 
-                    .plans_dcec_img_area {
-                        order: 2;
-                        width: calc(100% - 30px);
-                        max-width: 400px;
-                        margin: 30px auto 0;
-                    }
-
-                    .plans_dcec_text_area{
-                        order: 1;
-                        width: 100%;
-                        display: flex;
-                        align-items: center;
-
-                        .plans_dcec_img{
-                            width: 150px;
-                            max-width: none;
-                            margin: 0 30px 0 0;
+                        .plans_dcec_img_area {
+                            order: 2;
+                            width: calc(100% - 30px);
+                            max-width: 400px;
+                            margin: 30px auto 0;
                         }
 
-                        .plans_dcec_text{
-                            width: calc(100% - 180px);
+                        .plans_dcec_text_area {
+                            order: 1;
+                            width: 100%;
+                            display: flex;
+                            align-items: center;
+
+                            .plans_dcec_img {
+                                width: 150px;
+                                max-width: none;
+                                margin: 0 30px 0 0;
+                            }
+
+                            .plans_dcec_text {
+                                width: calc(100% - 180px);
+                            }
                         }
                     }
                 }
-            }
 
                 .plans_process_area {
                     .plans_process_content {
@@ -1618,18 +1664,18 @@
 
                     .plans_dcec_content {
 
-                        .plans_dcec_text_area{
+                        .plans_dcec_text_area {
                             flex-direction: column;
 
-                        .plans_dcec_img{
-                            width: 180px;
-                            margin: 0 0 30px;
-                        }
+                            .plans_dcec_img {
+                                width: 180px;
+                                margin: 0 0 30px;
+                            }
 
-                        .plans_dcec_text{
-                            width: 100%;
+                            .plans_dcec_text {
+                                width: 100%;
+                            }
                         }
-                    }
                     }
 
 
@@ -1757,9 +1803,9 @@
 
                     .plans_dcec_content {
 
-                        .plans_dcec_img_area{
+                        .plans_dcec_img_area {
                             width: 100%;
-                    }
+                        }
                     }
 
 
