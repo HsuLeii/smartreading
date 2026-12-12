@@ -384,8 +384,73 @@ body {
                                         justify-content: space-around;
                                         margin: 0 auto 25px;
 
-                                        .task_area_one_taskProgress_area_bottom_img_item {
+                                        .task_area_one_taskProgress_area_bottom_img_item_area {
+                                            position: relative;
                                             width: 31%;
+
+                                            .task_area_one_taskProgress_area_bottom_img_item{
+                                                width: 100%;
+
+                                                &.task_area_one_taskProgress_area_bottom_img_item_animation,
+                                                &.task_area_one_taskProgress_area_bottom_img_item_obj{
+                                                    position: absolute;
+                                                }
+                                            }
+
+                                            &.taskProgress_area_bottom_img_item_area_one{
+                                                .task_area_one_taskProgress_area_bottom_img_item{
+                                                    &.task_area_one_taskProgress_area_bottom_img_item_animation{
+                                                        top: 11%;
+                                                        left: 73%;
+                                                        width: 19%;
+                                                        animation: taskOneAnimation 3s infinite;
+                                                        animation-timing-function: linear;
+                                                    }
+
+                                                    &.task_area_one_taskProgress_area_bottom_img_item_obj{
+                                                        top: 0;
+                                                        left: 0;
+                                                        z-index: 1;
+                                                    }
+                                                }
+
+                                            }
+
+                                            &.taskProgress_area_bottom_img_item_area_two{
+                                                .task_area_one_taskProgress_area_bottom_img_item{
+                                                    &.task_area_one_taskProgress_area_bottom_img_item_animation{
+                                                        top: 0;
+                                                        left: 0;
+                                                        animation: taskTwoAnimation 5s infinite;
+                                                        animation-timing-function: linear;
+                                                    }
+                                                }
+                                            }
+
+                                            &.taskProgress_area_bottom_img_item_area_three{
+                                                .task_area_one_taskProgress_area_bottom_img_item{
+                                                    &.task_area_one_taskProgress_area_bottom_img_item_animation{
+                                                    position: absolute;
+
+                                                    &.stars{
+                                                        width: 100%;
+                                                        top: 0;
+                                                        left: 0;
+                                                        animation: taskThreeAnimationStars 2s infinite;
+                                                        animation-timing-function: linear;
+                                                    }
+
+                                                    &.mars{
+                                                        width: 19%;
+                                                        top: 17.5%;
+                                                        left: 14.6%;
+                                                        animation: taskThreeAnimationMars 8s infinite;
+                                                        animation-timing-function: linear;
+                                                    }
+                                                }
+                                                }
+                                                
+                                            }
                                         }
                                     }
 
@@ -1845,17 +1910,6 @@ body {
                                         }
                                     }
 
-                                    .secret_mission_item_center {
-                                        .secret_mission_item_center_text_two {
-                                            .secret_mission_item_center_text_two_item_area {
-
-                                                .secret_mission_item_center_text_two_item {
-                                                    width: 47.5%;
-                                                }
-                                            }
-                                        }
-                                    }
-
                                     .secret_mission_item_bottom {
                                         background-color: #00C7C0;
                                         box-shadow: inset 0 0 10px 10px rgb(169, 255, 224);
@@ -1893,6 +1947,76 @@ body {
         position: relative;
         display: none;
     }
+}
+
+// 圖1火箭
+@keyframes taskOneAnimation {
+  0% {
+    rotate: 0eg;
+  }
+  25% {
+    rotate: 15deg;
+  }
+  50% {
+    rotate: 0deg;
+  }
+  75% {
+    rotate: -15deg;
+  }
+  100% {
+    rotate: 0deg;
+  }
+}
+
+// 圖2衛星
+@keyframes taskTwoAnimation {
+  0% {
+    transform: translateY(0%);
+  }
+  50% {
+    transform: translateY(40%);
+  }
+  100% {
+    transform: translateY(0%);
+  }
+}
+
+// 圖3火星
+@keyframes taskThreeAnimationMars {
+  0% {
+    rotate: 0deg;
+  }
+  25% {
+    rotate: 90deg;
+  }
+  50% {
+    rotate: 180deg;
+  }
+  75% {
+    rotate: 270deg;
+  }
+  100% {
+    rotate: 360deg;
+  }
+}
+
+// 圖3星星
+@keyframes taskThreeAnimationStars {
+  0% {
+    opacity: 1;
+  }
+  25% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0;
+  }
+  75% {
+    ropacity: 0.5;
+  }
+  100% {
+    opacity: 1;
+  }
 }
 
 @media screen and (min-width: 500px) {
@@ -2738,6 +2862,20 @@ body {
                                             }
                                         }
                                     }
+
+                                    &.secret_mission_item_six {
+
+                                    .secret_mission_item_center {
+                                        .secret_mission_item_center_text_two {
+                                            .secret_mission_item_center_text_two_item_area {
+
+                                                .secret_mission_item_center_text_two_item {
+                                                    width: 47.5%;
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
                                 }
                             }
                         }
