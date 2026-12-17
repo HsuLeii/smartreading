@@ -12,7 +12,8 @@
     <script src="js/jquery.min.js"></script>
     <script src="js/jquery.modal.min.js"></script>
     <link rel="stylesheet" href="css/jquery.modal.min.css" />
-
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.0/css/all.css"
+        integrity="sha384-lZN37f5QGtY3VHgisS14W3ExzMWZxybE1SJSEsQp9S+oqd12jhcu+A56Ebc1zFSJ" crossorigin="anonymous">
     <link rel="stylesheet" type="text/css" href="css/SRMstyles.css">
 </head>
 
@@ -26,7 +27,7 @@
 
     <header class="header">
         <div class="header_logo">
-            <a class="" href="index.html">
+            <a class="" href="spersonal.aspx">
                 <img src="image/logo/logo.svg" alt="">
             </a>
         </div>
@@ -34,57 +35,75 @@
         <nav>
             <ul class="menu after-login">
                 <div class="">
-                    <li class="dropdown dropdown-avatar menu-avatar">
-                        <p class="" href="">L</p><span class="button-avatar-menu"></span>
+                    <li class="dropdown menu-avatar">
+                        <p><img src="image/head2.png"></p>
+
+
+                        <span class="button-avatar-menu"></span>
                         <ul class="dropdown-content content-avatar-menu">
                             <li>
-                                <a href="personal.html">個人首頁</a>
+                                <a href="spersonal.aspx" id="slog_0001">閱讀護照</a>
                             </li>
-                           
+
                             <li>
-                                <a href="index.html">我要登出</a>
+                                <a href="logout.aspx" id="slog_0006">我要登出</a>
                             </li>
                         </ul>
                     </li>
                 </div>
                 <div class="menu-pagination">
-                    <li>
-                        <a href="map.html">閱讀地圖</a>
+                    <li id="readui" style="display: none;">
+                        <a href="report_Traditional4.aspx" target="_blank" id="readreport"></a>
+                    </li>
+                    <li style="">
+                        <a href="smapindex.aspx" id="slog_0002">閱讀地圖</a>
+                    </li>
+                    <li style="">
+                        <a href="slibrary.aspx?m=1" id="slog_0003">閱讀里程</a>
+                    </li>
+                    <li style="">
+                        <a href="scourse.aspx" id="slog_0004" class="current">閱讀報告</a>
                     </li>
                     <li>
-                        <a href="library.html">閱讀里程</a>
+                        <a href="sreport.aspx" id="slog_0005">閱讀診斷</a>
                     </li>
-                    <li>
-                        <a href="course.html" class="current">閱讀報告</a>
-                    </li>
-                    <li>
-                        <a href="report.html">閱讀診斷</a>
+                    <li style="">
+                        <a href="smaps_search.aspx" id="slog_0007">搜尋書籍</a>
                     </li>
                 </div>
                 <div class="menu-language">
                     <li class="dropdown">
-                        <a class="" href="">繁體中文</a><span class="arrow down button-language-menu"></span>
+                        <i class="fas fa-globe"></i> <a id="langg_00">繁體中文</a> <span
+                            class="arrow down button-language-menu"></span>
                         <ul class="dropdown-content content-language-menu">
                             <li>
-                                <a href="">English</a>
+                                <a class="zh-TW" id="lang_00">繁體中文<i class="fas fa-check"></i></a>
                             </li>
                             <li>
-                                <a href="">簡體中文</a>
+                                <a class="en-US" id="lang_01">English</a>
+                            </li>
+                            <li>
+                                <a class="zh-CN" id="lang_02">简体中文</a>
+                            </li>
+                            <li>
+                                <a class="VI" id="lang_03">Tiếng Việt</a>
                             </li>
                         </ul>
                     </li>
                 </div>
-                
-                
+
+
             </ul>
         </nav>
     </header>
+
     <div class="slide course slide-bg">
         <div class="title-text">
-            <h1>閱讀報告</h1>
-            <p>你可以在這裡看到你的所有閱讀足跡，以及這個月的閱讀成就！</p>
+            <h1 class="rtext1">閱讀報告</h1>
+            <p class="rtext2">你可以在這裡看到你的所有閱讀足跡，以及這個月的閱讀成就！</p>
         </div>
     </div>
+
     <div class="main course">
         <div class="top-information">
             <div class="simple-information">
@@ -96,15 +115,15 @@
                     <div class="personal-course">
                         <div class="book-total">
                             <h3>已閱讀書籍總數</h3>
-                            <p>25</p>
+                            <p>304</p>
                         </div>
                         <div class="complete-quiz">
                             <h3>完成讀後測驗總數</h3>
-                            <p>12</p>
+                            <p>74</p>
                         </div>
                         <div class="full-mark">
                             <h3>讀後測驗獲得A+總數</h3>
-                            <p>10</p>
+                            <p>39</p>
                         </div>
                     </div>
                 </div>
@@ -114,64 +133,18 @@
                 <div class="circle-2"></div>
                 <div class="circle-3"></div>
             </div>
+
             <div class="performance">
-                <!-- <div class="performance-course">
-                    <div class="book-total-highest">
-                        <h3>目前已閱讀的書籍最高難度值：SR 360</h3>
-                        <div class="course-book-img-area">
-                                <div class="course-book-img">
-                                    <a href="#book-modal_1" rel="modal:open">
-                                    <img src="image/index/S4897.png" alt="">
-                                </a>
-                                
-                                <div class="audio-icon" title="有聲書"></div>
-                                <div class="grade-tag pre">
-                                    Pre
-                                </div>
-                                  </div>
-                                  <div class="folder-book-content">
-                                    <a href="#book-modal_1" rel="modal:open" class="folder-book-text">
-                                        <h3>一個謝謝一個謝謝一個謝謝一個謝謝一個謝謝一個謝謝一個謝謝一個謝謝一個謝謝一個謝謝一個謝謝一個謝謝一個謝謝一個謝謝一個謝謝一個謝謝一個謝謝</h3>
-                                    </a>
-                                        <div class="illustrate">
-                                            <p>Simplified</p>
-                                        </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="full-mark-highest">
-                        <h3>讀後測驗獲得A+的書籍最高難度值：SR 250</h3>
-                        <div class="course-book-img-area">
-                            <div class="course-book-img">
-                                <a href="#book-modal_1" rel="modal:open">
-                                <img src="image/index/S4897.png" alt="">
-                            </a>
-                            
-                            <div class="audio-icon" title="有聲書"></div>
-                            <div class="grade-tag pre">
-                                Pre
-                            </div>
-                              </div>
-                              <div class="folder-book-content">
-                                <a href="#book-modal_1" rel="modal:open" class="folder-book-text">
-                                    <h3>一個謝謝一個謝謝一個謝謝一個謝謝一個謝謝一個謝謝一個謝謝一個謝謝一個謝謝一個謝謝一個謝謝一個謝謝一個謝謝一個謝謝一個謝謝一個謝謝一個謝謝</h3>
-                                </a>
-                                    <div class="illustrate">
-                                        <p>Simplified</p>
-                                    </div>
-                        </div>
-                    </div>
-                    </div>
-                </div> -->
-            
 
-           
-               
 
-                             <div class="course-chart chartbar-area">
+
+
+                <div class="course-chart chartbar-area">
                     <h3 class="rtext12">閱讀書籍程度分布</h3>
                     <div class="course-chart-degree  data-page-scroll">
-                        <div class="course-chart-degree__control">
+                        <div class="course-chart-degree__control"><iframe class="chartjs-hidden-iframe"
+                                style="width: 100%; display: block; border: 0px; height: 0px; margin: 0px; position: absolute; inset: 0px;"
+                                data-ruffle-polyfilled=""></iframe>
                             <div class="chartjs-size-monitor">
                                 <div class="chartjs-size-monitor-expand">
                                     <div class=""></div>
@@ -180,7 +153,8 @@
                                     <div class=""></div>
                                 </div>
                             </div>
-                            <canvas id="chart1" class="chartjs-render-monitor"></canvas>
+                            <canvas id="chart1" class="chartjs-render-monitor" width="480" height="240"
+                                style="width: 480px; height: 240px;"></canvas>
                             <div class="chart-degree-x"></div>
                             <div class="chart-degree-y rtext18">總閱讀冊數</div>
                             <!-- <div class="chart-overall-xDeco">
@@ -210,7 +184,7 @@
                         <ul>
                             <li class="cursor introduction active" data-filter=".introduction">書籍資訊</li>
                             <li class="cursor vocabulary" data-filter=".vocabulary"> 詞彙表</li>
-                </ul>
+                        </ul>
                     </div>
                     <div class="introduction-item">
                         <div class="item introduction">
@@ -251,13 +225,13 @@
             </div>
 
         </div>
-        
+
         <div class="data-area  top-information">
             <div class="simple-information">
                 <div class="course-chart chartbar-area">
                     <h3 class="rtext14">讀後測驗A+總數</h3>
                     <div class="course-chart-degree-statistics">
-                        <div class="course-chart-degree-statistics__control">
+                        <div class="course-chart-degree-statistics__control"><iframe class="chartjs-hidden-iframe" style="width: 100%; display: block; border: 0px; height: 0px; margin: 0px; position: absolute; inset: 0px;" data-ruffle-polyfilled=""></iframe>
                             <div class="chartjs-size-monitor">
                                 <div class="chartjs-size-monitor-expand">
                                     <div class=""></div>
@@ -266,7 +240,7 @@
                                     <div class=""></div>
                                 </div>
                             </div>
-                            <canvas id="chart2" width="300" height="300" class="chartjs-render-monitor"></canvas>
+                            <canvas id="chart2" width="300" height="300" class="chartjs-render-monitor" style="width: 300px; height: 300px;"></canvas>
 
                             <!-- <div class="chart-overall-xDeco">
                             <span>
@@ -283,7 +257,7 @@
             </div>
             <div class="performance">
                 <div class="course-chart chartbar-area">
-                    <h3  class="rtext15">累計閱讀書籍數</h3>
+                    <h3 class="rtext15">累計閱讀書籍數</h3>
                     <div class="course-chart-degree-statistics">
                         <div class="course-chart-degree-statistics__control">
                             <div class="chartjs-size-monitor">
@@ -355,20 +329,8 @@
                     </div>
                 </div>
             </div> -->
-        </div>
-
     </div>
-    <div class="degree-statistics chartbar-area month-performance">
-        <h3>本月閱讀書籍難度值分布</h3>
-        <div class="highest">
-            <p>平均難度值</p><p>SR 260</p>
-        </div>
-        <div class="lowest">
-            <p>CEFR程度</p><p>Pre A1</p>
-        </div>
-        <div class="average">
-            <p>ACTFL 等級</p><p>Intermediate High</p>
-        </div>
+
     </div>
     </div>
 
@@ -578,33 +540,24 @@
                 ctx.restore();
             },
         });
+
         var chart1 = new Chart(ctx1, {
             type: 'bar',
             data: {
-                labels: ["Pre", "A1", "A2", "B1", "B2", "C1", "C2"],
+                labels: ["1", "2", "3", "4", "5", "6", "7"],
                 datasets: [{
-                    label: "閱讀數",
+                    label: $(".charttext1").val(),
                     backgroundColor: [
-                        '#2BC5CF',
-                        '#0B98CF',
-                        '#0C4367',
-                        '#7B002C',
-                        '#C82030',
-                        '#F77800',
-                        '#93A315',
+                        '#4c8f36', '#19ba94', '#0d7d67', '#e97f5c', '#fd9b1f', '#418291', '#204d7a',
+                        /*'#2BC5CF','#0B98CF','#0C4367','#7B002C','#C82030','#F77800','#93A315',*/
                     ],
                     hoverBackgroundColor: [
-                        "#3fc5e3",
-                        "#1f98e3",
-                        "#20437b",
-                        "#8f0040",
-                        "#dc2044",
-                        "#ff7814",
-                        "#a7a329",
+                        '#4c8f36', '#19ba94', '#0d7d67', '#e97f5c', '#fd9b1f', '#418291', '#204d7a',
+                        /*"#3fc5e3","#1f98e3","#20437b","#8f0040","#dc2044","#ff7814","#a7a329",*/
                     ],
                     borderColor: '#4b4b4b',
-                    borderWidth: "0.5",
-                    data: [65, 40, 80, 81, 56, 85, 40],
+                    borderWidth: "0.9",
+                    data: [42, 53, 48, 43, 56, 30, 32],
 
                 }]
             },
@@ -614,10 +567,6 @@
                     display: false
                 },
                 scales: {
-                    y: {
-                        suggestedMin: 300,
-                        suggestedMax: 500
-                    },
                     yAxes: [{
                         scaleLabel: {
                             display: false,
@@ -626,16 +575,19 @@
                             fontColor: '#4B4B4B',
                         },
                         ticks: {
-                            min: 0,
+                            /*  min: 0,*/
+                            /* max: 100,*/
                             fontColor: '#4B4B4B',
                             beginAtZero: true,
+                            stepSize: 5,
                         },
                     }],
                     xAxes: [{
-                        barPercentage: 0.4,
+                        barPercentage: 0.6,
                         scaleLabel: {
-                            display: false,
+                            display: true,
                             labelString: '分級程度',
+                            /*'分級程度'*/
                             fontSize: 16,
                             fontColor: '#4B4B4B',
                         },
@@ -662,9 +614,9 @@
         var chart2 = new Chart(ctx2, {
             type: 'doughnut',
             data: {
-                labels: ["其他", "A+"],
+                labels: ["其他", "滿分"],
                 datasets: [{
-                    label: ["其他", "A+"],
+                    label: ["其他", "滿分"],
                     backgroundColor: [
                         "#4b4b4b",
                         "#00a6e5",
@@ -675,7 +627,7 @@
                     ],
                     borderColor: 'transparent',
                     borderWidth: "0",
-                    data: [20, 80],
+                    data: [74, 39],
 
                 }]
             },
@@ -693,7 +645,7 @@
                 beforeDraw: function (c) {
                     var chartHeight = c.chart.width;
                     c.scales['y-axis-0'].options.ticks.fontSize = chartHeight * 6 /
-                    100; //fontSize: 6% of canvas height
+                        100; //fontSize: 6% of canvas height
                 }
             }]
         });
@@ -701,9 +653,9 @@
         var chart3 = new Chart(ctx3, {
             type: 'doughnut',
             data: {
-                labels: ["number of books read this month", "累積"],
+                labels: ["本月閱讀冊數", "累積閱讀冊數"],
                 datasets: [{
-                    label: ["本月冊數", "累積冊數"],
+                    label: ["本月閱讀冊數", "累積閱讀冊數"],
                     backgroundColor: [
                         "#4b4b4b",
                         "orange",
@@ -714,7 +666,7 @@
                     ],
                     borderColor: 'transparent',
                     borderWidth: "0",
-                    data: [5, 90],
+                    data: [3, 304],
                 }]
             },
             options: {
@@ -738,7 +690,7 @@
                 beforeDraw: function (c) {
                     var chartHeight = c.chart.width;
                     c.scales['y-axis-0'].options.ticks.fontSize = chartHeight * 6 /
-                    100; //fontSize: 6% of canvas height
+                        100; //fontSize: 6% of canvas height
                 },
 
             }]
@@ -800,7 +752,7 @@
                 beforeDraw: function (c) {
                     var chartHeight = c.chart.width;
                     c.scales['y-axis-0'].options.ticks.fontSize = chartHeight * 6 /
-                    100; //fontSize: 6% of canvas height
+                        100; //fontSize: 6% of canvas height
                 },
 
             }]

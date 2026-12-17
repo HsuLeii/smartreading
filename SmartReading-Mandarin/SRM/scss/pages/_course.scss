@@ -1,5 +1,5 @@
 @use "../base/color"as c;
-@use "../base/reset" as r;
+@use "../base/reset"as r;
 
 .course {
     &.slide {
@@ -9,7 +9,6 @@
 }
 
 .main {
-
     &.course {
         .top-information {
             display: flex;
@@ -21,13 +20,19 @@
                 display: flex;
                 flex-direction: column;
                 align-items: center;
-                background-color: c.$body_bg;
-                @extend %boxShadow_gray;
+                background-color: #fcfaf7;
+                box-shadow: 1px 1px 5px #4b4b4b45;
                 border-radius: 16px;
                 width: 47.5%;
                 padding: 25px 30px;
                 position: relative;
                 overflow-x: scroll;
+
+                .personal-information {
+                    display: flex;
+                    flex-wrap: wrap;
+                    justify-content: center;
+                }
 
                 .personal-course {
                     display: flex;
@@ -36,13 +41,22 @@
                     flex-wrap: wrap;
                     padding: 25px 0px 0px;
 
-                    .book-total,
+                    .book-total {
+                        border-right: 1px dashed c.$grey;
+                        width: calc(50% - 1px);
+                        padding: 20px 10px;
+                        margin-top: 0px;
+                        border-bottom: 0px dashed c.$grey;
+                        border-right: 1px dashed #4B4B4B;
+                    }
+
                     .complete-quiz {
                         border-right: 1px dashed c.$grey;
                         width: calc(50% - 1px);
                         padding: 20px 10px;
                         margin-top: 0px;
                         border-bottom: 0px dashed c.$grey;
+                        border-right: 0px dashed #4B4B4B;
                     }
 
                     .full-mark {
@@ -75,8 +89,8 @@
                 display: flex;
                 flex-direction: column;
                 justify-content: flex-end;
-                background-color: c.$body_bg;
-                @extend %boxShadow_gray;
+                background-color: #fcfaf7;
+                box-shadow: 1px 1px 5px #4b4b4b45;
                 border-radius: 16px;
                 width: 47.5%;
                 padding: 25px 30px;
@@ -88,7 +102,6 @@
                     display: flex;
                     justify-content: space-between;
                     align-items: center;
-                    flex-direction: column;
                     flex-wrap: wrap;
                     padding: 25px 0px 0px;
 
@@ -172,14 +185,14 @@
     margin: 0px auto;
     flex-wrap: wrap;
     display: flex;
-    width: 80%;
+    width: 95%;
 
     h3 {
         width: 100%;
         margin: 10px auto;
         text-align: center;
         font-size: 23px;
-      }
+    }
 
     .lowest,
     .highest,
@@ -228,21 +241,19 @@
         position: relative;
         min-width: 480px;
 
-        .chartjs-size-monitor {
-
-            .chartjs-size-monitor-expand,
-            .chartjs-size-monitor-shrink {
-                position: absolute;
-                direction: ltr;
-                left: 0;
-                top: 0;
-                right: 0;
-                bottom: 0;
-                overflow: hidden;
-                pointer-events: none;
-                visibility: hidden;
-                z-index: -1;
-            }
+        .chartjs-size-monitor,
+        .chartjs-size-monitor-expand,
+        .chartjs-size-monitor-shrink {
+            position: absolute;
+            direction: ltr;
+            left: 0;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            overflow: hidden;
+            pointer-events: none;
+            visibility: hidden;
+            z-index: -1;
         }
 
         .chart-degree-x,
@@ -280,5 +291,99 @@
             max-width: 400px;
             margin: 0 auto;
         }
+    }
+}
+
+.data-page-scroll {
+    overflow-x: scroll;
+}
+
+@media (max-width: 1024px) {
+    .course {
+        &.slide {
+            padding-top: 110px;
+            padding-bottom: 60px;
+            margin-bottom: 80px;
+
+            .title-text {
+                text-align: left;
+
+                h1 {
+                    font-size: 45px;
+                }
+            }
+        }
+    }
+
+    .main {
+        &.course {
+            margin: 0px auto;
+
+            .top-information {
+                flex-direction: column;
+                align-items: center;
+                margin-bottom: 80px;
+
+                .simple-information {
+                    width: 100%;
+
+                    .personal-information {
+                        flex-direction: column;
+                    }
+
+                    .personal-course {
+
+                        .book-total,
+                        .complete-quiz,
+                        .full-mark {
+                            h3 {
+                                font-size: 20px;
+                            }
+
+                            p {
+                                width: 100%;
+                            }
+                        }
+                    }
+                }
+
+                .performance {
+                    width: 100%;
+                    margin-left: 0px;
+                }
+
+                .circle {
+                    transform: rotate(90deg);
+                    margin: -15px 0px -15px 0px;
+                    justify-content: space-around;
+
+                    .circle-1,
+                    .circle-2,
+                    .circle-3 {
+                        width: 30px;
+                        height: 15px;
+                        border: 3px solid #4B4B4B;
+                        border-bottom: 0px;
+                    }
+
+                    .circle-1 {
+                        transform: translateY(-70px);
+                    }
+
+                    .circle-3 {
+                        transform: translateY(70px);
+                    }
+                }
+
+            }
+        }
+    }
+
+    .chartbar-area {
+
+        h3 {
+            font-size: 20px;
+        }
+
     }
 }
