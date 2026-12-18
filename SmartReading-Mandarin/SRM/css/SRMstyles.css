@@ -54,7 +54,7 @@ body {
 }
 
 body {
-  background-color: #F7F7F7;
+  background-color: #F7F7F7 !important;
 }
 
 h1 {
@@ -765,6 +765,9 @@ input[type=radio]:checked + *::before {
   .slide h1 {
     font-size: 28px;
   }
+  .navigator {
+    width: 200px;
+  }
 }
 ::-webkit-scrollbar {
   background: transparent;
@@ -1142,9 +1145,6 @@ input[type=radio]:checked + *::before {
     height: 50px;
     width: auto;
   }
-  .menu-pagination {
-    margin-top: 61px;
-  }
   .menu {
     flex-direction: column;
     background: #FCFAF7;
@@ -1189,6 +1189,9 @@ input[type=radio]:checked + *::before {
   .menu .menu-pagination li:nth-last-child(1) ul,
   .menu .menu-language li:nth-last-child(1) ul {
     background-color: transparent;
+  }
+  .menu .menu-pagination {
+    margin-top: 61px;
   }
   .menu .dropdown .dropdown-content {
     position: static;
@@ -1261,6 +1264,12 @@ input[type=radio]:checked + *::before {
   }
   #toggle span:after {
     margin: 8px 0 0 0;
+  }
+  .header_logo {
+    left: 60px;
+  }
+  .header_logo img {
+    height: 30px;
   }
   .menu {
     width: calc(100% - 16px);
@@ -1358,6 +1367,51 @@ footer .footer-copyright a {
   footer .footer-under .footer-information .logo img {
     width: 100%;
     height: auto;
+  }
+}
+@media (max-width: 768px) {
+  footer .footer-under {
+    padding: 15px 0px;
+    flex-direction: column;
+  }
+  footer .footer-under .footer-information .logo {
+    margin: 0px auto;
+  }
+  footer .footer-under .footer-information .logo .information {
+    flex-direction: column;
+  }
+  footer .products {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  footer .products p {
+    margin-right: 0px;
+    margin-bottom: 20px;
+  }
+  footer .products .products-img a img {
+    width: calc(28% - 10px);
+    margin-right: 10px;
+  }
+  footer .footer-copyright {
+    flex-direction: column;
+  }
+  footer .footer-copyright p,
+  footer .footer-copyright a {
+    margin-bottom: 5px;
+  }
+}
+@media (max-width: 499px) {
+  footer .footer-under {
+    padding: 20px 0px;
+  }
+  footer .footer-under .footer-information .srmlogo {
+    width: 90%;
+  }
+  footer .footer-under .footer-information .logo div {
+    width: calc(45% - 30px);
+  }
+  footer .products {
+    padding: 20px 5%;
   }
 }
 /*pages*/
@@ -4018,11 +4072,17 @@ body.c2 {
   margin-bottom: 80px;
 }
 .main.report .top-information .dacclogo-information {
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 1px 1px 5px rgba(75, 75, 75, 0.2705882353);
+  border-radius: 16px;
+  position: relative;
   width: 65%;
   justify-content: center;
   padding: 0px;
   overflow: hidden;
   background-color: #6b6299;
+  display: flex;
 }
 .main.report .top-information .dacclogo-information .dacclogo-information-top {
   display: flex;
@@ -4053,12 +4113,14 @@ body.c2 {
   font-size: 65px;
   width: 283px;
   word-wrap: break-word;
+  margin-bottom: 0px;
 }
 .main.report .top-information .dacclogo-information .dacclogo-information-under .dacc-introduce-text {
   width: calc(95% - 283px);
 }
 .main.report .top-information .dacclogo-information .dacclogo-information-under .dacc-introduce-text h3 {
   color: #fff;
+  margin-bottom: 0;
 }
 .main.report .top-information .dacclogo-information .dacclogo-information-under .dacc-introduce-text p {
   color: #EFCA5E;
@@ -4079,6 +4141,11 @@ body.c2 {
   background-position: 50% 50%;
 }
 .main.report .top-information .dacctest {
+  display: flex;
+  flex-direction: column;
+  box-shadow: 1px 1px 5px rgba(75, 75, 75, 0.2705882353);
+  border-radius: 16px;
+  position: relative;
   width: 35%;
   margin-left: 0px;
   padding: 0px;
@@ -4119,8 +4186,14 @@ body.c2 {
   margin: 15px auto 0px;
 }
 .main.report .daccPage-DACC__chart {
-  display: none;
-  background-color: #EFE8E0;
+  background-color: #F7F7F7;
+  width: 80%;
+}
+.main.report .daccPage-DACC__chart h3 {
+  width: 100%;
+  margin: 10px auto;
+  text-align: center;
+  font-size: 23px;
 }
 .main.report .daccPage-DACC__chart .data-page-scroll {
   overflow-x: scroll;
@@ -4128,9 +4201,54 @@ body.c2 {
 .main.report .daccPage-DACC__chart .table-responsive {
   overflow-x: scroll;
 }
+.main.report .daccPage-DACC__chart .table {
+  border-collapse: collapse;
+  border-color: white;
+}
+.main.report .daccPage-DACC__chart .table thead {
+  vertical-align: middle;
+}
+.main.report .daccPage-DACC__chart .table thead,
+.main.report .daccPage-DACC__chart .table tbody,
+.main.report .daccPage-DACC__chart .table tfoot,
+.main.report .daccPage-DACC__chart .table tr,
+.main.report .daccPage-DACC__chart .table td,
+.main.report .daccPage-DACC__chart .table th {
+  vertical-align: middle !important;
+  border-color: inherit !important;
+  border-style: none !important;
+}
+.main.report .daccPage-DACC__chart .table p {
+  margin-bottom: 0 !important;
+}
 .main.report .daccPage-DACC__chart .table.table-bordered.daccPage-DACC__table {
   min-width: 1130px;
   margin: 0 auto;
+}
+.main.report .daccPage-DACC__chart .table.table-bordered.daccPage-DACC__table thead tr {
+  background-color: #F2F2F2;
+}
+.main.report .daccPage-DACC__chart .table.table-bordered.daccPage-DACC__table thead tr:nth-child(1) td:nth-child(5) {
+  height: 55px;
+}
+.main.report .daccPage-DACC__chart .table.table-bordered.daccPage-DACC__table thead tr:nth-child(1) td:nth-child(1), .main.report .daccPage-DACC__chart .table.table-bordered.daccPage-DACC__table thead tr:nth-child(1) td:nth-child(3) {
+  width: 10%;
+}
+.main.report .daccPage-DACC__chart .table.table-bordered.daccPage-DACC__table thead tr:nth-child(1) td:nth-child(2),
+.main.report .daccPage-DACC__chart .table.table-bordered.daccPage-DACC__table thead tr:nth-child(1) td :nth-child(4) {
+  width: 5%;
+}
+.main.report .daccPage-DACC__chart .table.table-bordered.daccPage-DACC__table thead tr:nth-child(1) td:nth-child(6) {
+  width: 11.5%;
+}
+.main.report .daccPage-DACC__chart .table.table-bordered.daccPage-DACC__table thead tr:nth-child(1) td:nth-child(2) td {
+  width: 11.5%;
+  height: 55px;
+  border-top: none;
+  border-right: none;
+  border-left: none;
+  padding: 5px 0px;
+  vertical-align: top;
 }
 .main.report .daccPage-DACC__chart .table.table-bordered.daccPage-DACC__table tbody tr {
   height: 60px;
@@ -4159,31 +4277,6 @@ body.c2 {
 }
 .main.report .daccPage-DACC__chart .table.table-bordered.daccPage-DACC__table tbody tr td button p {
   color: #fff;
-}
-.main.report .daccPage-DACC__chart .table.table-bordered.daccPage-DACC__table thead tr {
-  background-color: #EFE8E0;
-}
-.main.report .daccPage-DACC__chart .table.table-bordered.daccPage-DACC__table thead tr:nth-child(1) td:nth-child(5) {
-  height: 55px;
-}
-.main.report .daccPage-DACC__chart .table.table-bordered.daccPage-DACC__table thead tr:nth-child(1) td:nth-child(1), .main.report .daccPage-DACC__chart .table.table-bordered.daccPage-DACC__table thead tr:nth-child(1) td:nth-child(3) {
-  width: 10%;
-}
-.main.report .daccPage-DACC__chart .table.table-bordered.daccPage-DACC__table thead tr:nth-child(1) td:nth-child(2),
-.main.report .daccPage-DACC__chart .table.table-bordered.daccPage-DACC__table thead tr:nth-child(1) td :nth-child(4) {
-  width: 5%;
-}
-.main.report .daccPage-DACC__chart .table.table-bordered.daccPage-DACC__table thead tr:nth-child(1) td:nth-child(6) {
-  width: 11.5%;
-}
-.main.report .daccPage-DACC__chart .table.table-bordered.daccPage-DACC__table thead tr:nth-child(1) td:nth-child(2) td {
-  width: 11.5%;
-  height: 55px;
-  border-top: none;
-  border-right: none;
-  border-left: none;
-  padding: 5px 0px;
-  vertical-align: top;
 }
 .main.report .daccPage-DACC__chart .table.table-bordered.daccPage-DACC__table td {
   font-size: 16px;
@@ -4317,6 +4410,108 @@ body.c2 {
   padding-right: 10px;
 }
 
+@media (max-width: 1024px) {
+  .main.report {
+    margin: 0px auto;
+  }
+  .main.report .top-information {
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 80px;
+  }
+  .main.report .top-information .dacclogo-information {
+    width: 100%;
+  }
+  .main.report .top-information .dacclogo-information .dacclogo-information-top {
+    padding: 25px;
+  }
+  .main.report .top-information .dacclogo-information .dacclogo-information-under {
+    padding: 15px;
+  }
+  .main.report .top-information .dacclogo-information .dacclogo-information-under h3 {
+    font-size: 17px;
+  }
+  .main.report .top-information .dacclogo-information .dacclogo-information-under p {
+    font-size: 50px;
+    width: 220px;
+  }
+  .main.report .top-information .dacclogo-information .dacclogo-information-under .dacc-introduce-text {
+    width: calc(95% - 220px);
+  }
+  .main.report .top-information .dot {
+    position: relative;
+    width: 90%;
+    left: 10%;
+    transform: translate(-10%, -50%);
+    height: auto;
+    height: 5px;
+    background-image: linear-gradient(to right, #4B4B4B 0%, #4B4B4B 50%, transparent 50%);
+    background-size: 20px 5px;
+    background-repeat: repeat-x;
+  }
+  .main.report .top-information .dacctest {
+    width: 100%;
+    margin-top: -5px;
+  }
+  .main.report .top-information .dacctest .test-logo {
+    padding: 25px;
+  }
+  .main.report .top-information .dacctest .dacctest-text {
+    padding: 15px;
+  }
+  .main.report .daccPage-DACC__chart h3 {
+    font-size: 20px;
+  }
+}
+@media (max-width: 768px) {
+  .main.report {
+    width: 90%;
+  }
+  .main.report .top-information .dacclogo-information .dacclogo-information-top img {
+    height: 90px;
+  }
+  .main.report .top-information .dacclogo-information .dacclogo-information-under {
+    flex-direction: column;
+  }
+  .main.report .top-information .dacclogo-information .dacclogo-information-under p {
+    font-size: 35px;
+    width: 100%;
+    margin-bottom: 15px;
+  }
+  .main.report .top-information .dacclogo-information .dacclogo-information-under .dacc-introduce-text {
+    width: 100%;
+  }
+  .main.report .top-information .dacctest {
+    margin-top: -3px;
+  }
+  .main.report .top-information .dacctest img {
+    height: 90px;
+  }
+  .main.report .daccPage-DACC__chart .table.table-bordered.daccPage-DACC__table td {
+    font-size: 15px;
+  }
+}
+@media (max-width: 499px) {
+  .main.report .top-information .dacclogo-information .dacclogo-information-top img {
+    height: 60px;
+  }
+  .main.report .top-information .dacclogo-information .dacclogo-information-top p {
+    font-size: 20px;
+  }
+  .main.report .top-information .dacclogo-information .dacclogo-information-under p {
+    font-size: 25px;
+    margin-bottom: 5px;
+  }
+  .main.report .top-information .dacctest img {
+    height: 60px;
+  }
+  .main.report .daccPage-DACC__chart h3 {
+    font-size: 17px;
+  }
+  .main.report .daccPage-DACC__chart .table.table-bordered.daccPage-DACC__table td {
+    font-size: 13px;
+  }
+}
 /*閱讀診斷*/
 .course.slide {
   background-image: url(../image/photo/personal-header-green.png);
@@ -4645,6 +4840,48 @@ body.c2 {
   }
   .chartbar-area h3 {
     font-size: 20px;
+  }
+}
+@media (max-width: 768px) {
+  .main.course {
+    width: 90%;
+  }
+  .main.course .top-information .simple-information .personal-information {
+    margin-top: 10px;
+  }
+  .main.course .top-information .simple-information .personal-course .book-total {
+    width: 100%;
+    border-bottom: 1px dashed #4B4B4B;
+    border-right: 0px dashed #4B4B4B;
+  }
+  .main.course .top-information .simple-information .personal-course .complete-quiz {
+    width: 100%;
+    border-bottom: 1px dashed #4B4B4B;
+  }
+  .main.course .top-information .simple-information .personal-course .full-mark {
+    border-top: 0px dashed #4B4B4B;
+    border-bottom: 0px dashed transparent;
+  }
+  .chartbar-area .course-chart-degree,
+  .chartbar-area .course-chart-sixmonth,
+  .chartbar-area .course-chart-degree-statistics {
+    padding: 45px 0px 15px;
+  }
+}
+@media (max-width: 499px) {
+  .main.course .top-information .simple-information .personal-course .book-total h3,
+  .main.course .top-information .simple-information .personal-course .complete-quiz h3,
+  .main.course .top-information .simple-information .personal-course .full-mark h3 {
+    font-size: 17px;
+  }
+  .main.course .top-information .circle .circle-1 {
+    transform: translateY(-40px);
+  }
+  .main.course .top-information .circle .circle-3 {
+    transform: translateY(40px);
+  }
+  .chartbar-area h3 {
+    font-size: 17px;
   }
 }
 /*閱讀報告*/
