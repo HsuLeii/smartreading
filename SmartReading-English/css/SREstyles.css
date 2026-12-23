@@ -1113,48 +1113,267 @@ footer .footer_copyright p {
   width: 80%;
   max-width: 1200px;
 }
-.main .whole_literacy_svg_area .svg_arrow {
+.main .whole_literacy_svg_area {
+  position: relative;
   width: 100%;
-  max-width: 600px;
-  overflow: visible;
-  /* ========== 1. 底層：固定底色箭頭 ========== */
+  margin: 40px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-items: center;
 }
-.main .whole_literacy_svg_area .svg_arrow .svg_arrow_base_line {
+.main .whole_literacy_svg_area #arrows-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  /* =====================================================================
+  雙層動態 SVG 箭頭樣式（底色 #FF6464 + 白色 0 → 100 生長進度）
+  ===================================================================== */
+}
+.main .whole_literacy_svg_area #arrows-overlay .arrow-group {
+  transition: opacity 0.3s ease, filter 0.3s ease;
+}
+.main .whole_literacy_svg_area #arrows-overlay .arrow-base-line {
   fill: none;
   stroke: #FF6464;
-  stroke-width: 8;
+  stroke-width: 6;
   stroke-linecap: round;
+  transition: stroke-width 0.3s ease, opacity 0.3s ease;
 }
-.main .whole_literacy_svg_area .svg_arrow .svg_arrow_base_head {
+.main .whole_literacy_svg_area #arrows-overlay .arrow-base-head {
   fill: none;
   stroke: #FF6464;
-  stroke-width: 8;
+  stroke-width: 6;
   stroke-linecap: round;
   stroke-linejoin: round;
+  transition: stroke-width 0.3s ease, opacity 0.3s ease;
 }
-.main .whole_literacy_svg_area .svg_arrow {
-  /* ========== 2. 上層：白色進度線（0 → 100 變長） ========== */
+.main .whole_literacy_svg_area #arrows-overlay {
+  /* 白色 0 → 100 逐漸變長線條 */
 }
-.main .whole_literacy_svg_area .svg_arrow .svg_arrow_white_line {
+.main .whole_literacy_svg_area #arrows-overlay .arrow-white-line {
   fill: none;
   stroke: #FFFFFF;
   stroke-width: 2.5;
   stroke-linecap: round;
   stroke-dasharray: 100;
   stroke-dashoffset: 100;
-  animation: growWhiteLine 2.4s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
+  animation: growWhiteProgress 2.4s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
 }
-.main .whole_literacy_svg_area .svg_arrow {
+.main .whole_literacy_svg_area #arrows-overlay {
   /* 白色線條抵達 100 時同步點亮白色箭頭尖端 */
 }
-.main .whole_literacy_svg_area .svg_arrow .svg_arrow_white_head {
+.main .whole_literacy_svg_area #arrows-overlay .arrow-white-head {
   fill: none;
   stroke: #FFFFFF;
   stroke-width: 2.5;
   stroke-linecap: round;
   stroke-linejoin: round;
   opacity: 0;
-  animation: lightWhiteHead 2.4s ease infinite;
+  animation: lightWhiteArrowhead 2.4s ease infinite;
+}
+.main .whole_literacy_svg_area .whole_literacy_card_area {
+  padding: 20px 0;
+}
+.main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card {
+  position: relative;
+  width: 30%;
+  padding: 20px;
+  border-radius: 20px;
+  background-color: #fff;
+  transition: 0.3s;
+}
+.main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card:hover, .main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card:active {
+  transform: scale(1.045);
+}
+.main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card:hover::before, .main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card:active::before {
+  display: block;
+}
+.main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card::before {
+  display: none;
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 20px;
+  animation: wholecenter 1.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card .whole_literacy_card_top {
+  display: flex;
+  margin: 0 auto 10px;
+}
+.main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card .whole_literacy_card_top .whole_literacy_card_top_icon {
+  margin: 0 10px 0 0;
+}
+.main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card .whole_literacy_card_top .whole_literacy_card_top_icon p,
+.main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card .whole_literacy_card_top .whole_literacy_card_top_text p {
+  font-size: 25px;
+  font-weight: bold;
+}
+.main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card .whole_literacy_card_bottom .whole_literacy_card_tags {
+  display: flex;
+}
+.main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card .whole_literacy_card_bottom .whole_literacy_card_tags .whole_literacy_card_tags_text {
+  padding: 5px 10px;
+  border-radius: 10px;
+}
+.main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card .whole_literacy_card_bottom .whole_literacy_card_tags .whole_literacy_card_tags_text:nth-child(1) {
+  margin: 0 5px 0 0;
+}
+.main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card .whole_literacy_card_bottom .whole_literacy_card_tags .whole_literacy_card_tags_text:nth-child(2) {
+  margin: 0 0 0 5px;
+}
+.main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card.whole_literacy_card_listen {
+  border: 1.5px solid #D97706;
+}
+.main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card.whole_literacy_card_listen .whole_literacy_card_top .whole_literacy_card_top_icon p,
+.main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card.whole_literacy_card_listen .whole_literacy_card_top .whole_literacy_card_top_text p {
+  color: #D97706;
+}
+.main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card.whole_literacy_card_listen .whole_literacy_card_bottom .whole_literacy_card_tags .whole_literacy_card_tags_text {
+  background-color: rgba(245, 158, 11, 0.15);
+}
+.main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card.whole_literacy_card_listen::before {
+  border: 1.5px solid #D97706;
+}
+.main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card.whole_literacy_card_speak {
+  border: 1.5px solid #7C3AED;
+}
+.main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card.whole_literacy_card_speak .whole_literacy_card_top .whole_literacy_card_top_icon p,
+.main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card.whole_literacy_card_speak .whole_literacy_card_top .whole_literacy_card_top_text p {
+  color: #7C3AED;
+}
+.main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card.whole_literacy_card_speak .whole_literacy_card_bottom .whole_literacy_card_tags .whole_literacy_card_tags_text {
+  background-color: rgba(139, 92, 246, 0.15);
+}
+.main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card.whole_literacy_card_speak::before {
+  border: 1.5px solid #7C3AED;
+}
+.main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card.whole_literacy_card_write {
+  border: 1.5px solid #2563EB;
+}
+.main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card.whole_literacy_card_write .whole_literacy_card_top .whole_literacy_card_top_icon p,
+.main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card.whole_literacy_card_write .whole_literacy_card_top .whole_literacy_card_top_text p {
+  color: #2563EB;
+}
+.main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card.whole_literacy_card_write .whole_literacy_card_bottom .whole_literacy_card_tags .whole_literacy_card_tags_text {
+  background-color: rgba(59, 130, 246, 0.15);
+}
+.main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card.whole_literacy_card_write::before {
+  border: 1.5px solid #2563EB;
+}
+.main .whole_literacy_svg_area .whole_literacy_svg_top_area {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+.main .whole_literacy_svg_area .whole_literacy_svg_center_area {
+  margin: 100px auto 0;
+}
+.main .whole_literacy_svg_area .whole_literacy_svg_center_area .whole_literacy_svg_center .whole_literacy_svg_center_text {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #FF7E7E 0%, #FF6464 62%, #E84E4E 100%);
+  transition: 0.3s;
+}
+.main .whole_literacy_svg_area .whole_literacy_svg_center_area .whole_literacy_svg_center .whole_literacy_svg_center_text p {
+  color: #fff;
+  font-size: 25px;
+  font-weight: bold;
+  text-align: center;
+}
+.main .whole_literacy_svg_area .whole_literacy_svg_center_area .whole_literacy_svg_center .whole_literacy_svg_center_text:hover, .main .whole_literacy_svg_area .whole_literacy_svg_center_area .whole_literacy_svg_center .whole_literacy_svg_center_text:active {
+  transform: scale(1.045);
+}
+.main .whole_literacy_svg_area .whole_literacy_svg_center_area .whole_literacy_svg_center .whole_literacy_svg_center_text:hover::before, .main .whole_literacy_svg_area .whole_literacy_svg_center_area .whole_literacy_svg_center .whole_literacy_svg_center_text:active::before {
+  display: block;
+}
+.main .whole_literacy_svg_area .whole_literacy_svg_center_area .whole_literacy_svg_center .whole_literacy_svg_center_text::before {
+  display: none;
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 100, 100, 0.45);
+  animation: wholecenter 1.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+.main .whole_literacy_svg_area .whole_literacy_svg_bottom_area {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.modal.whole_literacy_svg_modal {
+  width: 90%;
+  max-width: 1200px;
+  padding: 0 !important;
+  background-color: #EFE8E0;
+}
+.modal.whole_literacy_svg_modal .whole_literacy_svg_modal_item_area {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 20px;
+}
+.modal.whole_literacy_svg_modal .whole_literacy_svg_modal_item_area .whole_literacy_svg_modal_item {
+  width: 47.5%;
+  padding: 20px;
+  border-radius: 20px;
+  margin: 15px auto;
+}
+.modal.whole_literacy_svg_modal .whole_literacy_svg_modal_item_area .whole_literacy_svg_modal_item .whole_literacy_svg_modal_item_top {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.modal.whole_literacy_svg_modal .whole_literacy_svg_modal_item_area .whole_literacy_svg_modal_item .whole_literacy_svg_modal_item_top .whole_literacy_svg_modal_item_icon {
+  margin: 0 10px 0 0;
+}
+.modal.whole_literacy_svg_modal .whole_literacy_svg_modal_item_area .whole_literacy_svg_modal_item .whole_literacy_svg_modal_item_top .whole_literacy_svg_modal_item_title {
+  display: flex;
+}
+.modal.whole_literacy_svg_modal .whole_literacy_svg_modal_item_area .whole_literacy_svg_modal_item .whole_literacy_svg_modal_item_top .whole_literacy_svg_modal_item_icon p,
+.modal.whole_literacy_svg_modal .whole_literacy_svg_modal_item_area .whole_literacy_svg_modal_item .whole_literacy_svg_modal_item_top .whole_literacy_svg_modal_item_title p {
+  font-weight: bold;
+}
+.modal.whole_literacy_svg_modal .whole_literacy_svg_modal_item_area .whole_literacy_svg_modal_item.whole_literacy_svg_modal_item_read {
+  background-color: rgba(133, 237, 107, 0.15);
+  border: 1px solid #3a6f2d;
+}
+.modal.whole_literacy_svg_modal .whole_literacy_svg_modal_item_area .whole_literacy_svg_modal_item.whole_literacy_svg_modal_item_read .whole_literacy_svg_modal_item_top .whole_literacy_svg_modal_item_icon p,
+.modal.whole_literacy_svg_modal .whole_literacy_svg_modal_item_area .whole_literacy_svg_modal_item.whole_literacy_svg_modal_item_read .whole_literacy_svg_modal_item_top .whole_literacy_svg_modal_item_title p {
+  color: #3a6f2d;
+}
+.modal.whole_literacy_svg_modal .whole_literacy_svg_modal_item_area .whole_literacy_svg_modal_item.whole_literacy_svg_modal_item_listen {
+  background-color: rgba(245, 158, 11, 0.15);
+  border: 1px solid #D97706;
+}
+.modal.whole_literacy_svg_modal .whole_literacy_svg_modal_item_area .whole_literacy_svg_modal_item.whole_literacy_svg_modal_item_listen .whole_literacy_svg_modal_item_top .whole_literacy_svg_modal_item_icon p,
+.modal.whole_literacy_svg_modal .whole_literacy_svg_modal_item_area .whole_literacy_svg_modal_item.whole_literacy_svg_modal_item_listen .whole_literacy_svg_modal_item_top .whole_literacy_svg_modal_item_title p {
+  color: #D97706;
+}
+.modal.whole_literacy_svg_modal .whole_literacy_svg_modal_item_area .whole_literacy_svg_modal_item.whole_literacy_svg_modal_item_speak {
+  background-color: rgba(139, 92, 246, 0.15);
+  border: 1px solid #7C3AED;
+}
+.modal.whole_literacy_svg_modal .whole_literacy_svg_modal_item_area .whole_literacy_svg_modal_item.whole_literacy_svg_modal_item_speak .whole_literacy_svg_modal_item_top .whole_literacy_svg_modal_item_icon p,
+.modal.whole_literacy_svg_modal .whole_literacy_svg_modal_item_area .whole_literacy_svg_modal_item.whole_literacy_svg_modal_item_speak .whole_literacy_svg_modal_item_top .whole_literacy_svg_modal_item_title p {
+  color: #7C3AED;
+}
+.modal.whole_literacy_svg_modal .whole_literacy_svg_modal_item_area .whole_literacy_svg_modal_item.whole_literacy_svg_modal_item_write {
+  background-color: rgba(59, 130, 246, 0.15);
+  border: 1px solid #2563EB;
+}
+.modal.whole_literacy_svg_modal .whole_literacy_svg_modal_item_area .whole_literacy_svg_modal_item.whole_literacy_svg_modal_item_write .whole_literacy_svg_modal_item_top .whole_literacy_svg_modal_item_icon p,
+.modal.whole_literacy_svg_modal .whole_literacy_svg_modal_item_area .whole_literacy_svg_modal_item.whole_literacy_svg_modal_item_write .whole_literacy_svg_modal_item_top .whole_literacy_svg_modal_item_title p {
+  color: #2563EB;
 }
 
 .slide_index .swiper-slide {
@@ -1634,7 +1853,7 @@ footer .footer_copyright p {
   z-index: 11;
 }
 
-@keyframes growWhiteLine {
+@keyframes growWhiteProgress {
   0% {
     stroke-dashoffset: 100;
     /* 長度 0 */
@@ -1642,7 +1861,7 @@ footer .footer_copyright p {
   }
   65% {
     stroke-dashoffset: 0;
-    /* 長度 100（抵達終點） */
+    /* 長度 100（精準抵達卡片邊框） */
     opacity: 1;
   }
   85% {
@@ -1653,17 +1872,27 @@ footer .footer_copyright p {
   100% {
     stroke-dashoffset: 0;
     opacity: 0;
-    /* 淡出準備下一輪循環 */
+    /* 淡出進入下一循環 */
   }
 }
-@keyframes lightWhiteHead {
-  0%, 40% {
+@keyframes lightWhiteArrowhead {
+  0%, 38% {
     opacity: 0;
   }
-  55%, 85% {
+  38.5%, 85% {
     opacity: 1;
   }
   100% {
+    opacity: 0;
+  }
+}
+@keyframes wholecenter {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.1);
     opacity: 0;
   }
 }
@@ -1741,6 +1970,26 @@ footer .footer_copyright p {
     left: 0%;
     right: auto;
     transform: translate(25%, -55%);
+  }
+}
+@media screen and (max-width: 992px) {
+  .main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card {
+    width: 45%;
+  }
+  .main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card .whole_literacy_card_bottom .whole_literacy_card_tags {
+    flex-direction: column;
+  }
+  .main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card .whole_literacy_card_bottom .whole_literacy_card_tags .whole_literacy_card_tags_text:nth-child(1) {
+    margin: 0 0 10px;
+  }
+  .main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card .whole_literacy_card_bottom .whole_literacy_card_tags .whole_literacy_card_tags_text:nth-child(2) {
+    margin: 10px 0 0;
+  }
+  .main .whole_literacy_svg_area .whole_literacy_svg_center_area {
+    margin: 60px auto 60px;
+  }
+  .modal.whole_literacy_svg_modal .whole_literacy_svg_modal_item_area .whole_literacy_svg_modal_item {
+    width: 100%;
   }
 }
 @media screen and (max-width: 768px) {
