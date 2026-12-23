@@ -1109,6 +1109,54 @@ footer .footer_copyright p {
   }
 }
 /*pages*/
+.main.index {
+  width: 80%;
+  max-width: 1200px;
+}
+.main .whole_literacy_svg_area .svg_arrow {
+  width: 100%;
+  max-width: 600px;
+  overflow: visible;
+  /* ========== 1. 底層：固定底色箭頭 ========== */
+}
+.main .whole_literacy_svg_area .svg_arrow .svg_arrow_base_line {
+  fill: none;
+  stroke: #FF6464;
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+.main .whole_literacy_svg_area .svg_arrow .svg_arrow_base_head {
+  fill: none;
+  stroke: #FF6464;
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.main .whole_literacy_svg_area .svg_arrow {
+  /* ========== 2. 上層：白色進度線（0 → 100 變長） ========== */
+}
+.main .whole_literacy_svg_area .svg_arrow .svg_arrow_white_line {
+  fill: none;
+  stroke: #FFFFFF;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: growWhiteLine 2.4s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
+}
+.main .whole_literacy_svg_area .svg_arrow {
+  /* 白色線條抵達 100 時同步點亮白色箭頭尖端 */
+}
+.main .whole_literacy_svg_area .svg_arrow .svg_arrow_white_head {
+  fill: none;
+  stroke: #FFFFFF;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  animation: lightWhiteHead 2.4s ease infinite;
+}
+
 .slide_index .swiper-slide {
   line-height: 0;
 }
@@ -1586,6 +1634,39 @@ footer .footer_copyright p {
   z-index: 11;
 }
 
+@keyframes growWhiteLine {
+  0% {
+    stroke-dashoffset: 100;
+    /* 長度 0 */
+    opacity: 1;
+  }
+  65% {
+    stroke-dashoffset: 0;
+    /* 長度 100（抵達終點） */
+    opacity: 1;
+  }
+  85% {
+    stroke-dashoffset: 0;
+    /* 停留展示滿格狀態 */
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+    /* 淡出準備下一輪循環 */
+  }
+}
+@keyframes lightWhiteHead {
+  0%, 40% {
+    opacity: 0;
+  }
+  55%, 85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
 @media screen and (max-width: 1200px) {
   .slide_index .swiper-slide .slide_index_text p {
     font-size: 29px;

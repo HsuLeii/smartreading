@@ -3,21 +3,75 @@
 
 @use "../base/reset";
 
+.main {
+    &.index {
+        width: 80%;
+        max-width: 1200px;
+    }
+
+    .whole_literacy_svg_area {
+        .svg_arrow {
+            width: 100%;
+            max-width: 600px;
+            overflow: visible;
+
+            /* ========== 1. 底層：固定底色箭頭 ========== */
+            .svg_arrow_base_line {
+                fill: none;
+                stroke: #FF6464;
+                stroke-width: 8;
+                stroke-linecap: round;
+            }
+
+            .svg_arrow_base_head {
+                fill: none;
+                stroke: #FF6464;
+                stroke-width: 8;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+            }
+
+            /* ========== 2. 上層：白色進度線（0 → 100 變長） ========== */
+            .svg_arrow_white_line {
+                fill: none;
+                stroke: #FFFFFF;
+                stroke-width: 2.5;
+                stroke-linecap: round;
+                stroke-dasharray: 100;
+                stroke-dashoffset: 100;
+                animation: growWhiteLine 2.4s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
+            }
+
+            /* 白色線條抵達 100 時同步點亮白色箭頭尖端 */
+            .svg_arrow_white_head {
+                fill: none;
+                stroke: #FFFFFF;
+                stroke-width: 2.5;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+                opacity: 0;
+                animation: lightWhiteHead 2.4s ease infinite;
+            }
+        }
+    }
+}
+
 .slide_index {
-    .swiper-slide{
+    .swiper-slide {
         line-height: 0;
+
         .slide_index_text {
             position: absolute;
             left: 60px;
             bottom: 40px;
             width: calc(90% - 80px);
-    
+
             img {
                 width: 80%;
                 max-width: 600px;
                 margin-top: 15px;
             }
-    
+
             p {
                 font-size: 35px;
                 color: c.$white;
@@ -25,17 +79,17 @@
                 text-shadow: c.$black 0.1em 0.1em 0.2em;
                 font-weight: bold;
             }
-    
+
             &.slide_index_3 {
                 transform: translate(0px, -30px);
                 bottom: 0;
-    
+
                 h4 {
                     font-size: 45px;
                     color: c.$white;
                     text-shadow: c.$black 0.1em 0.1em 0.2em;
                 }
-    
+
                 p {
                     font-weight: 300;
                 }
@@ -172,8 +226,8 @@
                 height: auto;
                 @extend %boxShadow_gray;
                 justify-content: space-between;
-                
-                img{
+
+                img {
                     object-fit: cover;
                 }
 
@@ -288,10 +342,10 @@
                 position: absolute;
                 display: none;
                 left: 0px;
-            width: 100%;
-            line-height: 0;
-            top: 0px;
-            transform: translate(0%, -100%);
+                width: 100%;
+                line-height: 0;
+                top: 0px;
+                transform: translate(0%, -100%);
             }
         }
 
@@ -356,28 +410,28 @@
                     }
                 }
 
-                .introduction_item{
+                .introduction_item {
                     width: 95%;
                     display: flex;
                     flex-wrap: wrap;
 
-                    .introduction{
+                    .introduction {
                         width: 100%;
                     }
 
-                    .modal_book_button{
+                    .modal_book_button {
                         margin: 15px 10px 0 0;
                     }
 
-                    .vocabulary_content{
-                        .trial_paragraph{
-                                display: flex;
-                            }
-                        
+                    .vocabulary_content {
+                        .trial_paragraph {
+                            display: flex;
+                        }
+
                     }
                 }
 
-                .button_introduction{
+                .button_introduction {
                     margin: 20px 0;
                 }
             }
@@ -396,16 +450,16 @@
                         background-color: c.$main_color;
                     }
 
-                    &.disabled{
-                        pointer-events: none; 
-                        color: c.$grey; 
-                        border:1px solid c.$grey;
+                    &.disabled {
+                        pointer-events: none;
+                        color: c.$grey;
+                        border: 1px solid c.$grey;
                     }
                 }
             }
 
             .book_introduction_left_border,
-            .book_introduction_right_border{
+            .book_introduction_right_border {
                 position: absolute;
                 top: 0;
                 height: 100%;
@@ -415,6 +469,7 @@
                     width: auto;
                 }
             }
+
             .book_introduction_left_border {
                 left: 5px;
                 transform: translate(-100%, 0%);
@@ -462,34 +517,35 @@
 
     }
 
-    .project_modal{
+    .project_modal {
         width: calc(95% - 16%);
         margin: 0 auto;
         position: relative;
-        .project_modal_content{
+
+        .project_modal_content {
             display: flex;
             justify-content: center;
             align-items: center;
             margin: 20px 0;
             padding: 20px;
             background-color: c.$ticket_light_bg;
-    
-            .project_information_left{
+
+            .project_information_left {
                 width: calc(50% - 10px);
                 margin: 0 10px 0 0;
-    
-                h4{
+
+                h4 {
                     color: c.$brown;
                     margin: 0 0 10px 0;
                 }
             }
-    
-            .project_information_right{
+
+            .project_information_right {
                 width: calc(50% - 10px);
                 max-width: 400px;
                 margin: 0 0 0 10px;
-                
-                img{
+
+                img {
                     border: 1px solid c.$brown;
                     border-radius: 10px;
                 }
@@ -499,7 +555,7 @@
         .book_introduction_top_border,
         .book_introduction_bottom_border,
         .book_introduction_left_border,
-        .book_introduction_right_border{
+        .book_introduction_right_border {
             position: absolute;
         }
 
@@ -511,19 +567,21 @@
             line-height: 0;
         }
 
-        .book_introduction_top_border{
+        .book_introduction_top_border {
             top: 0px;
             transform: translate(0%, -100%);
         }
+
         .book_introduction_bottom_border {
             bottom: 0px;
             transform: translate(0%, 100%) rotate(180deg);
         }
 
         .book_introduction_left_border,
-        .book_introduction_right_border{
+        .book_introduction_right_border {
             top: 0;
             height: 100%;
+
             img {
                 height: 100%;
                 width: auto;
@@ -534,17 +592,17 @@
             left: 5px;
             transform: translate(-100%, 0%);
         }
-    
+
         .book_introduction_right_border {
             right: 5px;
             transform: translate(100%, 0%);
-            
+
             img {
                 transform: rotate(180deg);
             }
         }
     }
-    
+
     a.close-modal {
         right: -17.5px;
     }
@@ -571,18 +629,61 @@
     z-index: 11;
 }
 
+@keyframes growWhiteLine {
+    0% {
+        stroke-dashoffset: 100;
+        /* 長度 0 */
+        opacity: 1;
+    }
+
+    65% {
+        stroke-dashoffset: 0;
+        /* 長度 100（抵達終點） */
+        opacity: 1;
+    }
+
+    85% {
+        stroke-dashoffset: 0;
+        /* 停留展示滿格狀態 */
+        opacity: 1;
+    }
+
+    100% {
+        stroke-dashoffset: 0;
+        opacity: 0;
+        /* 淡出準備下一輪循環 */
+    }
+}
+
+@keyframes lightWhiteHead {
+
+    0%,
+    40% {
+        opacity: 0;
+    }
+
+    55%,
+    85% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
 @media screen and (max-width: 1200px) {
     .slide_index {
-        .swiper-slide{
+        .swiper-slide {
             .slide_index_text {
                 p {
                     font-size: 29px;
                 }
-    
+
                 img {
                     width: 45%;
                 }
-    
+
                 &.slide_index_3 {
                     h4 {
                         font-size: 40px;
@@ -649,16 +750,16 @@
 
 @media screen and (max-width: 1024px) {
     .slide_index {
-        .swiper-slide{
+        .swiper-slide {
             .slide_index_text {
                 p {
                     font-size: 21px;
                 }
-    
+
                 img {
                     width: 35%;
                 }
-    
+
                 &.slide_index_3 {
                     h4 {
                         font-size: 32px;
@@ -713,23 +814,24 @@
 
 @media screen and (max-width: 768px) {
     .slide_index {
-        .swiper-slide{
+        .swiper-slide {
             .slide_index_text {
-            bottom: 20px;
-            left: 35px;
-            width: calc(100% - 100px);
+                bottom: 20px;
+                left: 35px;
+                width: calc(100% - 100px);
 
-            p {
-                font-size: 15px;
-            }
+                p {
+                    font-size: 15px;
+                }
 
-            &.slide_index_3 {
-                h4 {
-                    font-size: 20px;
+                &.slide_index_3 {
+                    h4 {
+                        font-size: 20px;
+                    }
                 }
             }
-        }}
-        
+        }
+
     }
 
     .three_item {
@@ -842,7 +944,7 @@
                         ul {
                             flex-direction: column;
                             border-bottom: 0px;
-    
+
                             .introduction,
                             .vocabulary {
                                 border: 1px solid c.$main_color;
@@ -852,7 +954,7 @@
                                     border-radius: 10px;
                                 }
                             }
-    
+
                             .introduction {
                                 margin: 0 0 10px 0;
                             }
@@ -882,31 +984,31 @@
 
         }
 
-        .project_modal{
-            .project_modal_content{
+        .project_modal {
+            .project_modal_content {
                 flex-direction: column;
-        
-                .project_information_left{
+
+                .project_information_left {
                     width: 80%;
                     margin: 0 0 40px 0;
                 }
-        
-                .project_information_right{
+
+                .project_information_right {
                     width: 80%;
                     max-width: none;
                     margin: 0 auto;
                 }
             }
-        
-            .book_introduction_right_border,
-                .book_introduction_left_border {
-                    display: none;
-                }
 
-                .book_introduction_top_border,
-                .book_introduction_bottom_border {
-                    display: block;
-                }
+            .book_introduction_right_border,
+            .book_introduction_left_border {
+                display: none;
+            }
+
+            .book_introduction_top_border,
+            .book_introduction_bottom_border {
+                display: block;
+            }
         }
 
     }
@@ -914,18 +1016,19 @@
 
 @media screen and (max-width: 499px) {
     .slide_index {
-        .swiper-slide{
+        .swiper-slide {
             .slide_index_text {
                 bottom: 20px;
                 left: 30px;
                 width: calc(100% - 60px);
-    
+
                 p {
                     font-size: 12px;
                 }
 
                 &.slide_index_3 {
-                    transform:translate(0px, -25px);
+                    transform: translate(0px, -25px);
+
                     h4 {
                         font-size: 16px;
                     }
@@ -940,8 +1043,7 @@
             .swiper-wrapper {
                 .swiper-slide {
                     .book_content {
-                        h4 {
-                        }
+                        h4 {}
                     }
                 }
             }
