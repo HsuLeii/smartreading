@@ -616,6 +616,166 @@
     }
   </style>
 
+  <style>
+  .plans_modal {
+    width: 92%;
+    max-width: 1140px;
+    margin: 24px auto;
+    padding: 32px 28px !important;
+    background-color: #EFE8E0;
+    border-radius: 24px;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "PingFang TC", sans-serif;
+  }
+
+  .plans_modal_header {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .plans_modal_header h3 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #4A3828;
+    margin: 0 0 8px;
+  }
+
+  .plans_modal_header p {
+    font-size: 15px;
+    color: #6E5D4E;
+    margin: 0;
+  }
+
+  .plans_modal_item_area {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .plans_modal_item {
+    background-color: #FFFFFF;
+    padding: 22px 24px;
+    border-radius: 20px;
+    box-sizing: border-box;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .plans_modal_item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(74, 56, 40, 0.08);
+  }
+
+  .plans_modal_item_top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+
+  .plans_modal_item_icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background-color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 6px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  }
+
+  .plans_modal_item_icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .plans_modal_item_title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .plans_modal_item_title .step-badge {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background-color: #FFFFFF;
+  }
+
+  .plans_modal_item_title p {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .plans_modal_item_desc p {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: #4A3828;
+  }
+
+  /* 各色系卡片樣式（呼應手繪 Icon 色調） */
+  .plans_modal_item.item-blue {
+    background-color: rgba(59, 130, 246, 0.12);
+    border: 1.5px solid #2563EB;
+  }
+  .plans_modal_item.item-blue .plans_modal_item_title p,
+  .plans_modal_item.item-blue .step-badge {
+    color: #1D4ED8;
+  }
+
+  .plans_modal_item.item-green {
+    background-color: rgba(133, 237, 107, 0.16);
+    border: 1.5px solid #3A6F2D;
+  }
+  .plans_modal_item.item-green .plans_modal_item_title p,
+  .plans_modal_item.item-green .step-badge {
+    color: #3A6F2D;
+  }
+
+  .plans_modal_item.item-purple {
+    background-color: rgba(139, 92, 246, 0.12);
+    border: 1.5px solid #7C3AED;
+  }
+  .plans_modal_item.item-purple .plans_modal_item_title p,
+  .plans_modal_item.item-purple .step-badge {
+    color: #6D28D9;
+  }
+
+  .plans_modal_item.item-teal {
+    background-color: rgba(20, 184, 166, 0.12);
+    border: 1.5px solid #0D9488;
+  }
+  .plans_modal_item.item-teal .plans_modal_item_title p,
+  .plans_modal_item.item-teal .step-badge {
+    color: #0F766E;
+  }
+
+  .plans_modal_item.item-orange {
+    background-color: rgba(245, 158, 11, 0.14);
+    border: 1.5px solid #D97706;
+  }
+  .plans_modal_item.item-orange .plans_modal_item_title p,
+  .plans_modal_item.item-orange .step-badge {
+    color: #B45309;
+  }
+
+  /* 手機版單欄顯示 */
+  @media (max-width: 768px) {
+    .plans_modal {
+      padding: 24px 16px !important;
+    }
+    .plans_modal_item_area {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+  }
+</style>
+
   <!-- my core CSS -->
   <link rel="stylesheet" type="text/css" href="css/SREstyles.css">
 
@@ -989,7 +1149,7 @@
         完整學習流程｜從閱讀出發，串聯聽、說、讀、寫
       </p>
       <!-- Swiper -->
-    <div class="swiper plans_swiper">
+    <a href="#plans_modal" class="swiper plans_swiper" rel="modal:open">
       <div class="swiper-wrapper plans_swiper_wrapper">
         <div class="swiper-slide plans_swiper_slide">
           <div class="plans_process_item">
@@ -1164,7 +1324,7 @@
 
       </div>
       <div class="swiper-pagination"></div>
-    </div>
+    </a>
      </div>
 
        <!-- 區塊一：04 先看讀本試閱 (對應圖二) -->
@@ -1602,6 +1762,162 @@
           </p>
         </div>
       </section>
+    </div>
+
+
+    </div>
+
+    <div id="plans_modal" class="modal plans_modal">
+            <div class="plans_modal_item_area">
+      <!-- 1. 診斷能力測驗 -->
+    <section class="plans_modal_item item-blue">
+      <div class="plans_modal_item_top">
+        <div class="plans_modal_item_icon">
+          <img src="image/plans/icon/icon_4.png" alt="診斷能力測驗">
+        </div>
+        <div class="plans_modal_item_title">
+          <span class="step-badge">01</span>
+          <p>診斷能力測驗</p>
+        </div>
+      </div>
+      <div class="plans_modal_item_desc">
+        <p>
+          透過線上適性診斷測驗（DCEC），精準評估孩子目前的英文閱讀程度與詞彙量，找到最適合的學習起點。
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. 推薦適合讀本 -->
+    <section class="plans_modal_item item-green">
+      <div class="plans_modal_item_top">
+        <div class="plans_modal_item_icon">
+          <img src="image/plans/icon/icon_1.png" alt="推薦適合讀本">
+        </div>
+        <div class="plans_modal_item_title">
+          <span class="step-badge">02</span>
+          <p>推薦適合讀本</p>
+        </div>
+      </div>
+      <div class="plans_modal_item_desc">
+        <p>
+          依據測驗結果與孩子的興趣主題，從 900+ 本分級繪本中智慧推薦難度適中的讀本，讓閱讀更有成就感。
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. 閱讀與理解 -->
+    <section class="plans_modal_item item-purple">
+      <div class="plans_modal_item_top">
+        <div class="plans_modal_item_icon">
+          <img src="image/plans/icon/icon_8.png" alt="閱讀與理解">
+        </div>
+        <div class="plans_modal_item_title">
+          <span class="step-badge">03</span>
+          <p>閱讀與理解</p>
+        </div>
+      </div>
+      <div class="plans_modal_item_desc">
+        <p>
+          搭配有聲書伴讀邊聽邊讀，熟悉道地語調；讀完後透過互動式讀後測驗，確認孩子真正理解故事內容。
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. 開口練習 -->
+    <section class="plans_modal_item item-purple">
+      <div class="plans_modal_item_top">
+        <div class="plans_modal_item_icon">
+          <img src="image/plans/icon/icon_2.png" alt="開口練習">
+        </div>
+        <div class="plans_modal_item_title">
+          <span class="step-badge">04</span>
+          <p>開口練習</p>
+        </div>
+      </div>
+      <div class="plans_modal_item_desc">
+        <p>
+          孩子可以錄下自己的朗讀聲音，透過即時發音回饋修正語調與細節，循序漸進提升口語流暢度與自信。
+        </p>
+      </div>
+    </section>
+
+    <!-- 5. 再次診斷 -->
+    <section class="plans_modal_item item-blue">
+      <div class="plans_modal_item_top">
+        <div class="plans_modal_item_icon">
+          <img src="image/plans/icon/icon_6.png" alt="再次診斷">
+        </div>
+        <div class="plans_modal_item_title">
+          <span class="step-badge">08</span>
+          <p>再次診斷</p>
+        </div>
+      </div>
+      <div class="plans_modal_item_desc">
+        <p>
+          累積一定閱讀量後再次進行能力診斷，具體看見孩子的程度提升，並自動銜接下一階段的進階讀本。
+        </p>
+      </div>
+    </section>
+
+    <!-- 6. 查看閱讀紀錄 -->
+    <section class="plans_modal_item item-orange">
+      <div class="plans_modal_item_top">
+        <div class="plans_modal_item_icon">
+          <img src="image/plans/icon/icon_3.png" alt="查看閱讀紀錄">
+        </div>
+        <div class="plans_modal_item_title">
+          <span class="step-badge">07</span>
+          <p>查看閱讀紀錄</p>
+        </div>
+      </div>
+      <div class="plans_modal_item_desc">
+        <p>
+          完整記錄每一本讀過的繪本、測驗成績與聽說寫練習軌跡，家長與孩子都能隨時透過視覺化報表掌握進度。
+        </p>
+      </div>
+    </section>
+
+    <!-- 7. 練習寫作 -->
+    <section class="plans_modal_item item-orange">
+      <div class="plans_modal_item_top">
+        <div class="plans_modal_item_icon">
+          <img src="image/plans/icon/icon_7.png" alt="練習寫作">
+        </div>
+        <div class="plans_modal_item_title">
+          <span class="step-badge">06</span>
+          <p>練習寫作</p>
+        </div>
+      </div>
+      <div class="plans_modal_item_desc">
+        <p>
+          跟著「寫作小書人」認識讀本中的實用句型，試著造出屬於自己的英文句子，並依據即時回饋進行修正。
+        </p>
+      </div>
+    </section>
+
+    <!-- 8. 輕鬆聊天 -->
+    <section class="plans_modal_item item-teal">
+      <div class="plans_modal_item_top">
+        <div class="plans_modal_item_icon">
+          <img src="image/plans/icon/icon_10.png" alt="輕鬆聊天">
+        </div>
+        <div class="plans_modal_item_title">
+          <span class="step-badge">05</span>
+          <p>輕鬆聊天</p>
+        </div>
+      </div>
+      <div class="plans_modal_item_desc">
+        <p>
+          和「聊天小書人」用英文聊聊剛讀完的繪本主題，在輕鬆無壓力的互動對話中，學會自然、正確的英語表達。
+        </p>
+      </div>
+    </section>
+
+    
+
+    
+
+    
     </div>
 
 
