@@ -9,6 +9,32 @@
         max-width: 1200px;
     }
 
+    .plans_introduce_tittle {
+                position: relative;
+                display: flex;
+                justify-content: center;
+                margin: 0 auto 30px;
+
+                &::before {
+                    content: "";
+                    position: absolute;
+                    left: 0;
+                    top: 50%;
+                    transform: translate(0, -50%);
+                    z-index: -1;
+                    width: 100%;
+                    height: 1px;
+                    background-color: c.$main_color;
+                }
+
+                h3 {
+                    max-width: 80%;
+                    padding: 5px 15px;
+                    color: c.$main_color;
+                    background-color: c.$body_bg;
+                }
+            }
+
     .whole_literacy_svg_area {
         position: relative;
         width: 100%;
@@ -74,6 +100,7 @@
 
         .whole_literacy_card_area {
             padding: 20px 0;
+
             .whole_literacy_card {
                 position: relative;
                 width: 30%;
@@ -275,6 +302,328 @@
             width: 100%;
         }
     }
+
+    .plans_swiper_area{
+    .plans_swiper {
+        .plans_swiper_wrapper {
+            display: flex;
+            justify-content: space-between;
+
+            .plans_swiper_slide {
+                display: flex;
+                align-items: center;
+                width: calc(100% / 8);
+                opacity: 0.8;
+                transform: scale(0.8);
+                cursor: pointer;
+                transition: opacity 0.3s ease, transform 0.3s ease;
+
+                .plans_process_item {
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: center;
+                    align-items: center;
+                    flex-wrap: wrap;
+                    width: calc(100% - 35px);
+                    min-width: 115px;
+                    border: 1px solid transparent;
+                    border-radius: 20px;
+                    padding: 15px 5px;
+                    background-color: c.$white;
+                    margin: 0 3px 0 0;
+
+                    .plans_process_item_num {
+                        background-color: rgba(255, 100, 100, 0.12);
+                        padding: 0px 15px;
+                        border-radius: 10px;
+                        margin: 0 auto 10px;
+
+                        p {
+                            color: c.$main_color;
+                        }
+                    }
+
+                    .plans_process_item_icon {
+                        width: 60%;
+                        max-width: 100px;
+                        margin: 0 auto;
+                    }
+
+                    .plans_process_item_text {
+                        p {
+                            font-weight: bold;
+                            font-size: 15px;
+                            text-align: center;
+                        }
+                    }
+                }
+
+                .plans_process_arrow {
+                    position: relative;
+                    z-index: 1;
+                    width: 25px;
+
+                    i {
+                        font-size: 18px;
+                        color: c.$brown;
+                    }
+                }
+
+                &:nth-child(8){
+                    .plans_process_arrow{
+                        display: none;
+                    }
+                }
+
+                &.swiper-slide-active {
+                    position: relative;
+                    z-index: 1;
+                    opacity: 1;
+                    transform: scale(1);
+
+                    .plans_process_item {
+                        border: 1px solid c.$main_color;
+
+                        .plans_process_item_num {
+                            background-color: c.$main_color;
+
+                            p {
+                                color: c.$white;
+                            }
+                        }
+
+                        .plans_process_item_icon {
+                            width: 60%;
+                            max-width: 100px;
+                            margin: 0 auto;
+                        }
+                    }
+
+                    .plans_process_arrow {
+                        i {
+                            color: c.$main_color;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    }
+    
+    .plans_price_area{
+        .plans_item_area {
+                margin: 0 auto 60px;
+
+                .plans_item_content {
+                    margin: 20px auto;
+                    width: 100%;
+                    display: flex;
+                    justify-content: space-between;
+                    flex-wrap: wrap;
+
+                    .plans_item_content_item {
+                        display: flex;
+                        align-items: center;
+                        flex-direction: column;
+                        width: 32%;
+                        margin: 0 0 10px;
+                        padding: 0 10px 10px;
+                        background-color: c.$white;
+                        border: 1px solid c.$brown;
+                        border-radius: 10px;
+
+                        .plans_item_content_tittle {
+                            margin: 0 auto 5px;
+
+                            p {
+                                span {
+                                    font-size: 30px;
+                                    font-weight: bold;
+                                }
+                            }
+                        }
+
+                        .plans_item_content_name {
+                            margin: 0 auto 15px;
+
+                            p {
+                                padding: 8px 25px;
+                                border-radius: 0 0 20px 20px;
+                                color: c.$white;
+                                background-color: c.$main_color;
+                            }
+                        }
+
+                        .plans_item_content_caption {
+                            width: 100%;
+                            margin: 0 auto 10px;
+                            padding: 5px 10px;
+                        }
+
+                        .plans_item_content_price {
+                            width: 100%;
+                            display: flex;
+                            align-items: center;
+                            flex-direction: column;
+                            margin: 0 auto 5px;
+                            padding: 10px;
+                            background-color: c.$white;
+                            border: 1px solid c.$brown;
+                            border-radius: 10px;
+
+                            .original_price {
+                                h3 {
+                                    color: c.$brown;
+                                }
+                            }
+
+                            .special_offers {
+                                h4 {
+                                    color: c.$main_color;
+                                }
+                            }
+                        }
+
+                        .plans_item_content_btn {
+                            display: flex;
+                            justify-content: center;
+                            width: 100%;
+                            margin: 10px auto;
+                            padding: 5px 10px;
+                            border-radius: 50px;
+
+                            &:has(.subscription-login-required) {
+                                &:hover {
+                                    background-color: c.$grey !important;
+                                }
+                            }
+
+                            .subscription-login-required {
+                                pointer-events: none;
+                                color: c.$white;
+                                background: transparent;
+                                border-color: transparent;
+                                opacity: 1;
+                            }
+
+                            a {
+                                width: 100%;
+                                color: c.$white;
+                                text-align: center;
+                            }
+
+                            &:hover {
+                                background-color: c.$brown !important;
+                                background-color: c.$main_color;
+                            }
+                        }
+
+                        &.three_month {
+                            border: 1px solid c.$three_month;
+
+                            .plans_item_content_tittle {
+                                p {
+                                    span {
+                                        color: c.$three_month;
+                                    }
+                                }
+                            }
+
+                            .plans_item_content_name {
+                                p {
+                                    background-color: c.$three_month;
+                                }
+                            }
+
+                            .plans_item_content_price {
+                                border: 1px solid c.$three_month;
+
+                                h3{
+                                    color: c.$three_month;
+                                }
+                            }
+
+                            .plans_item_content_btn {
+                                background-color: c.$three_month;
+
+                                &:has(.subscription-login-required) {
+                                    background-color: c.$grey;
+                                }
+                            }
+                        }
+
+                        &.six_month {
+                            border: 1px solid c.$six_month;
+
+                            .plans_item_content_tittle {
+                                p {
+                                    span {
+                                        color: c.$six_month;
+                                    }
+                                }
+                            }
+
+                            .plans_item_content_name {
+                                p {
+                                    background-color: c.$six_month;
+                                }
+                            }
+
+                            .plans_item_content_price {
+                                border: 1px solid c.$six_month;
+                                h3{
+                                    color: c.$six_month;
+                                }
+                            }
+
+                            .plans_item_content_btn {
+                                background-color: c.$six_month;
+
+                                &:has(.subscription-login-required) {
+                                    background-color: c.$grey;
+                                }
+                            }
+
+
+                        }
+
+                        &.twelve_month {
+                            border: 1px solid c.$twelve_month;
+
+                            .plans_item_content_tittle {
+                                p {
+                                    span {
+                                        color: c.$twelve_month;
+                                    }
+                                }
+                            }
+
+                            .plans_item_content_name {
+                                p {
+                                    background-color: c.$twelve_month;
+                                }
+                            }
+
+                            .plans_item_content_price {
+                                border: 1px solid c.$twelve_month;
+                                h3{
+                                    color: c.$twelve_month;
+                                }
+                            }
+
+                            .plans_item_content_btn {
+                                background-color: c.$twelve_month;
+
+                                &:has(.subscription-login-required) {
+                                    background-color: c.$grey;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+    }
+
 }
 
 .modal {
@@ -1154,50 +1503,50 @@
     }
 }
 
-@media screen and (max-width: 992px){
+@media screen and (max-width: 992px) {
     .main {
-        .whole_literacy_svg_area{
-            .whole_literacy_card_area{
-                .whole_literacy_card{
-                width: 45%;
+        .whole_literacy_svg_area {
+            .whole_literacy_card_area {
+                .whole_literacy_card {
+                    width: 45%;
 
-                .whole_literacy_card_bottom {
+                    .whole_literacy_card_bottom {
 
-                    .whole_literacy_card_tags {
-                        flex-direction: column;
-                        .whole_literacy_card_tags_text {
+                        .whole_literacy_card_tags {
+                            flex-direction: column;
 
-                            &:nth-child(1) {
-                                margin: 0 0 10px;
-                            }
+                            .whole_literacy_card_tags_text {
 
-                            &:nth-child(2) {
-                                margin: 10px 0 0;
+                                &:nth-child(1) {
+                                    margin: 0 0 10px;
+                                }
+
+                                &:nth-child(2) {
+                                    margin: 10px 0 0;
+                                }
                             }
                         }
                     }
                 }
-                }
             }
 
-            .whole_literacy_svg_center_area{
+            .whole_literacy_svg_center_area {
                 margin: 60px auto 60px;
             }
 
-            .whole_literacy_svg_bottom_area{
+            .whole_literacy_svg_bottom_area {}
+        }
+    }
 
-            }
-        }
-    }
     .modal {
-    &.whole_literacy_svg_modal{
-        .whole_literacy_svg_modal_item_area{
-            .whole_literacy_svg_modal_item{
-                width: 100%;
+        &.whole_literacy_svg_modal {
+            .whole_literacy_svg_modal_item_area {
+                .whole_literacy_svg_modal_item {
+                    width: 100%;
+                }
             }
         }
     }
-}
 }
 
 @media screen and (max-width: 768px) {
