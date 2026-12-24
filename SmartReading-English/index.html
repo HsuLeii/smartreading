@@ -192,16 +192,17 @@
 
     /* 三欄主題書單卡片 */
     .category-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+      width: 100%;
+    justify-content: space-between;
+      display: flex;
     }
 
     .category-card {
+      width: 32%;
       position: relative;
       display: flex;
       align-items: center;
-      gap: 16px;
+      justify-content: space-between;
       padding: 10px 20px;
       transition: 0.3s;
     }
@@ -254,6 +255,7 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      margin: 0 10px 0 0;
     }
 
     .cat-icon img{
@@ -288,55 +290,101 @@
       background-color: #bd3838;
     }
     }
+  </style>
 
-    /* ================= 區塊二：訂閱方案與常見問題 (圖一) ================= */
-    .card-block-title {
-      font-size: 18px;
-      font-weight: 700;
-      color: #4A3828;
-      margin-bottom: 20px;
+
+ <style>
+    /* ================= 1. 學習功能主卡片 ================= */
+    .feature-main-card {
+      background-color: #FFFFFF;
+      border: 1px solid #EAE2D9;
+      border-radius: 20px;
+      padding: 36px;
+      box-shadow: 0 8px 24px rgba(74, 56, 40, 0.04);
+      margin-bottom: 44px;
     }
 
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .card-block-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: #4A3828;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-block-title::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 22px;
+      background-color: #B8332A;
+      border-radius: 4px;
+    }
+
+    /* 三欄功能子卡片 */
     .features-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
+      gap: 20px;
     }
 
-    .feature-item {
-      position: relative;
+    .feature-box {
+      background-color: #FCF9F6;
+      border: 1px solid #F0E8DF;
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
-    /* 電腦版右側分隔線 */
-    .feature-item:not(:last-child)::after {
-      content: "";
-      position: absolute;
-      right: -12px;
-      top: 4px;
-      bottom: 4px;
-      width: 1px;
-      background-color: #EAE2D9;
+    .feature-box:hover {
+      transform: translateY(-3px);
+      border-color: #DFD2C5;
     }
 
-    .feature-item h4 {
-      font-size: 16px;
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .feature-icon.red    { background-color: #FDECEB; color: #B8332A; }
+    .feature-icon.amber  { background-color: #FEF3E2; color: #C97A1E; }
+    .feature-icon.green  { background-color: #EBF5EE; color: #367E4E; }
+
+    .feature-box h4 {
+      font-size: 17px;
       font-weight: 700;
       color: #4A3828;
-      margin-bottom: 6px;
     }
 
-    .feature-item p {
+    .feature-box p {
       font-size: 14px;
       color: #7A6A5B;
+      line-height: 1.6;
     }
 
-    .card-divider {
-      border: 0;
-      border-top: 1px solid #EAE2D9;
-      margin: 24px 0 18px;
-    }
-
-    .card-footer-row {
+    /* 底部 DCEC 測驗提示條 */
+    .dcec-banner {
+      margin-top: 24px;
+      background-color: #F6EFE7;
+      border-radius: 12px;
+      padding: 16px 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -344,27 +392,57 @@
       flex-wrap: wrap;
     }
 
-    .card-note {
+    .dcec-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       font-size: 14px;
-      color: #7A6A5B;
+      color: #5C4938;
+    }
+
+    .dcec-badge {
+      background-color: #FFFFFF;
+      color: #8C6239;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid #E5D7C7;
+      flex-shrink: 0;
     }
 
     .text-link-red {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
       color: #B8332A;
+      background-color: #FFFFFF;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid #EBD8D6;
     }
 
     .text-link-red:hover {
-      opacity: 0.8;
+      background-color: #B8332A;
+      color: #FFFFFF;
+      border-color: #B8332A;
     }
 
-    /* 常見問題區塊 */
+    /* ================= 2. 訂閱前常見問題 ================= */
+    .faq-section {
+      margin-bottom: 44px;
+    }
+
     .faq-section-title {
       font-size: 20px;
       font-weight: 700;
       color: #4A3828;
-      margin: 36px 0 16px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
     .faq-grid {
@@ -374,64 +452,175 @@
     }
 
     .faq-card {
-      padding: 24px 28px;
+      background-color: #FFFFFF;
+      border: 1px solid #EAE2D9;
+      border-radius: 16px;
+      padding: 26px 28px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      box-shadow: 0 4px 12px rgba(74, 56, 40, 0.02);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .faq-card h4 {
+    .faq-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(74, 56, 40, 0.06);
+    }
+
+    .q-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background-color: #FDECEB;
+      color: #B8332A;
+      font-weight: 800;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .faq-content h4 {
       font-size: 16px;
       font-weight: 700;
       color: #4A3828;
       margin-bottom: 8px;
     }
 
-    .faq-card p {
+    .faq-content p {
       font-size: 14px;
       color: #7A6A5B;
       line-height: 1.7;
     }
 
-    /* 底部 CTA 按鈕列 */
-    .bottom-cta-row {
+    /* ================= 3. 底部 CTA 行動橫幅 ================= */
+    .cta-banner {
+      background: linear-gradient(135deg, #FFFFFF 0%, #FDF8F3 100%);
+      border: 1px solid #E5D9CC;
+      border-radius: 20px;
+      padding: 32px 36px;
       display: flex;
       align-items: center;
-      gap: 16px;
-      margin-top: 28px;
-      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: 0 8px 24px rgba(74, 56, 40, 0.04);
+    }
+
+    .cta-text-group h4 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #4A3828;
+      margin-bottom: 6px;
     }
 
     .cta-note {
-      font-size: 13px;
-      color: #8C7B6B;
-      margin-left: 4px;
+      font-size: 14px;
+      color: #7A6A5B;
+      display: block;
     }
 
-    /* ================= 響應式斷點 (RWD) ================= */
+    .cta-btn-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+
+      .btn-primary{
+                margin: 0 20px 0 0;
+            }
+
+            .btn-outline{
+                border: 1px solid #ff6464;
+                color: #ff6464;
+
+                &:hover{
+                    background-color: #ff6464;
+                    color: white;
+                }
+            }
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #B8332A;
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 13px 28px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(184, 51, 42, 0.25);
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      background-color: #9E2921;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #FFFFFF;
+      color: #B8332A;
+      border: 1.5px solid #B8332A;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 11.5px 26px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .btn-outline:hover {
+      background-color: #FDECEB;
+    }
+
+    /* ================= 響應式設計 (RWD) ================= */
     @media (max-width: 900px) {
-      .featured-book-card {
-        flex-direction: column;
-        align-items: flex-start;
+      .features-grid {
+        grid-template-columns: 1fr;
       }
-      .book-action {
-        width: 100%;
-      }
-      .book-action .btn-primary {
-        width: 100%;
-      }
-      .category-grid,
-      .features-grid,
+
       .faq-grid {
         grid-template-columns: 1fr;
       }
-      .feature-item:not(:last-child)::after {
-        display: none;
+
+      .cta-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 28px 24px;
       }
-      .feature-item:not(:last-child) {
-        padding-bottom: 16px;
-        border-bottom: 1px solid #EAE2D9;
+
+      .cta-btn-group {
+        width: 100%;
+        flex-direction: column;
+      }
+
+      .cta-btn-group a {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .feature-main-card {
+        padding: 24px 20px;
+      }
+
+      .dcec-banner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .text-link-red {
+        width: 100%;
+        justify-content: center;
       }
     }
   </style>
-
 
 
 </head>
@@ -1110,7 +1299,7 @@
             </div>
 
             <div class="plans_item_content_btn">
-              <span class="subscription-login-required" aria-disabled="true">
+              <span style="color: #FFF;">
                 註冊登入後進行訂閱
               </span>
               <!-- <a href="plan_content.html">
@@ -1157,7 +1346,7 @@
             </div>
 
             <div class="plans_item_content_btn">
-              <span class="subscription-login-required" aria-disabled="true">
+              <span style="color: #FFF;">
                 註冊登入後進行訂閱
               </span>
               <!-- <a href="plan_content.html">
@@ -1204,7 +1393,7 @@
             </div>
 
             <div class="plans_item_content_btn">
-              <span class="subscription-login-required" aria-disabled="true">
+              <span style="color: #FFF;">
                 註冊登入後進行訂閱
               </span>
               <!-- <a href="plan_content.html">
@@ -1216,57 +1405,107 @@
       </div>
      </div>
 
-       <!-- 區塊二：訂閱方案與常見問題 (對應圖一) -->
-  <section class="section-wrapper bg-cream">
-    <div class="container">
-      <!-- 學習功能介紹卡片 -->
-      <div class="card">
-        <h3 class="card-block-title">訂閱方案的學習功能</h3>
+     <div id="preview" class="plans_introduce_tittle">
+        <h3>
+          訂閱方案的學習功能
+        </h3>
+      </div>
+
+     <section class="section-wrapper">
+      <!-- 1. 學習功能介紹卡片 -->
+      <div class="feature-main-card">
         <div class="features-grid">
-          <div class="feature-item">
+          <!-- 功能一 -->
+          <div class="feature-box">
+            <div class="feature-icon red">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              </svg>
+            </div>
             <h4>選書與閱讀</h4>
             <p>900+ 本分級繪本、適性推薦、讀後測驗</p>
           </div>
-          <div class="feature-item">
+
+          <!-- 功能二 -->
+          <div class="feature-box">
+            <div class="feature-icon amber">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                <line x1="12" y1="19" x2="12" y2="23"></line>
+                <line x1="8" y1="23" x2="16" y2="23"></line>
+              </svg>
+            </div>
             <h4>口說與寫作</h4>
             <p>朗讀及發音即時回饋、聊天小書人、寫作小書人</p>
           </div>
-          <div class="feature-item">
+
+          <!-- 功能三 -->
+          <div class="feature-box">
+            <div class="feature-icon green">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+            </div>
             <h4>查看學習紀錄</h4>
             <p>閱讀紀錄與報表</p>
           </div>
         </div>
 
-        <hr class="card-divider">
-
-        <div class="card-footer-row">
-          <span class="card-note">DCEC 可在家完成，約 20～30 分鐘，依個人閱讀速度而異。</span>
+        <!-- 測驗提示條 -->
+        <div class="dcec-banner">
+          <div class="dcec-info">
+            <span class="dcec-badge">適性測驗</span>
+            <span>DCEC 可在家完成，約 20～30 分鐘，依個人閱讀速度而異。</span>
+          </div>
           <a href="#" class="text-link-red">查看適性測驗報告範例 →</a>
         </div>
       </div>
 
-      <!-- 訂閱前常見問題 -->
-      <h3 class="faq-section-title">訂閱前常見問題</h3>
-      <div class="faq-grid">
-        <div class="card faq-card">
-          <h4>付款後怎麼開始？</h4>
-          <p>付款完成後，請查看通知中的方案使用期間與測驗時程。</p>
-        </div>
-        <div class="card faq-card">
-          <h4>到期會自動續訂嗎？</h4>
-          <p>不會。方案到期後不會自動續訂或扣款。到期前，SRE 會寄出提醒信，並附上續訂折扣碼，若想繼續使用，可在續訂時輸入折扣碼。</p>
+      
+
+      <!-- 2. 訂閱前常見問題 -->
+       <div id="preview" class="plans_introduce_tittle">
+        <h3>
+          訂閱前常見問題
+        </h3>
+      </div>
+      <div class="faq-section">
+        <div class="faq-grid">
+          <div class="faq-card">
+            <span class="q-badge">Q</span>
+            <div class="faq-content">
+              <h4>付款後怎麼開始？</h4>
+              <p>付款完成後，請查看通知中的方案使用期間與測驗時程。</p>
+            </div>
+          </div>
+
+          <div class="faq-card">
+            <span class="q-badge">Q</span>
+            <div class="faq-content">
+              <h4>到期會自動續訂嗎？</h4>
+              <p>不會。方案到期後不會自動續訂或扣款。到期前，SRE 會寄出提醒信，並附上續訂折扣碼，若想繼續使用，可在續訂時輸入折扣碼。</p>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- 底部操作按鈕列 -->
-      <div class="bottom-cta-row">
-        <a href="#" class="btn-primary">註冊／登入個人會員 →</a>
-        <a href="#" class="btn-outline">聯絡客服諮詢</a>
-        <span class="cta-note">註冊或登入後即可選購；金額與內容以 SRE 訂閱方案頁為準。</span>
+      <!-- 3. 底部操作行動橫幅 -->
+      <div class="cta-banner">
+        <div class="cta-text-group">
+          <h4>準備好開始孩子的閱讀旅程了嗎？</h4>
+          <span class="cta-note">註冊或登入後即可選購；金額與內容以 SRE 訂閱方案頁為準。</span>
+        </div>
+        <div class="cta-btn-group">
+          <a href="login.html" class="btn-primary">註冊／登入個人會員 →</a>
+          <a href="#" class="btn-outline">聯絡客服諮詢</a>
+        </div>
       </div>
-    </div>
+
   </section>
-
      
       
 
