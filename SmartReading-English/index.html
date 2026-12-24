@@ -44,7 +44,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background-color: #B8332A;
+      background-color: #ff6464;
       color: #FFFFFF;
       font-weight: 600;
       font-size: 15px;
@@ -54,7 +54,7 @@
     }
 
     .btn-primary:hover {
-      background-color: #9E2921;
+      background-color: #bd3838;
     }
 
     .btn-outline {
@@ -154,16 +154,17 @@
     }
 
     .book-tag {
-      font-size: 13px;
-      font-weight: 600;
-      color: #D94E43;
+      color: #FFF;
+      
       margin-bottom: 6px;
-    }
 
-    .book-tag span {
-      color: #C7B9AB;
-      margin: 0 6px;
-      font-weight: 400;
+      p{
+                display: inline-block;
+        color: #FFF;
+        background-color: #d72b2b;;
+            padding: 7px 22px;
+    border-radius: 50px;
+      }
     }
 
     .book-title {
@@ -197,26 +198,66 @@
     }
 
     .category-card {
+      position: relative;
       display: flex;
       align-items: center;
       gap: 16px;
-      padding: 20px 24px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      padding: 10px 20px;
+      transition: 0.3s;
+    }
+
+    .category-card::before {
+      display: none;
+      content: "";
+    position: absolute;
+    inset: -8px;
+    border-radius: 20px;
+    animation: wholecenter 1.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    .category-card-one{
+      background-color: rgba(215, 43, 43, 0.25);
+    }
+
+    .category-card-one::before{
+      border: 1.5px solid #d72b2b;
+    }
+
+    .category-card-two{
+      background-color: rgba(243, 186, 3, 0.25);
+    }
+
+    .category-card-two::before{
+      border: 1.5px solid #f3ba03;
+    }
+
+    .category-card-three{
+      background-color: rgba(235, 119, 42, 0.25);
+    }
+
+    .category-card-three::before{
+      border: 1.5px solid #eb772a;
     }
 
     .category-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(74, 56, 40, 0.06);
+      transform: scale(1.045);
+    }
+
+    .category-card:hover::before {
+      display: block;
     }
 
     .cat-icon {
-      width: 48px;
-      height: 48px;
+      width: 100px;
       border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+    }
+
+    .cat-icon img{
+      border-radius: 10px;
     }
 
     .cat-icon.green { background-color: #EBF5EE; color: #3B8754; }
@@ -231,9 +272,21 @@
     }
 
     .cat-link {
-      font-size: 13px;
-      font-weight: 600;
-      color: #B8332A;
+      display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ff6464;
+    color: #FFFFFF;
+    font-size: 13px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    }
+
+    .category-card:hover{
+      .cat-link {
+      background-color: #bd3838;
+    }
     }
 
     /* ================= 區塊二：訂閱方案與常見問題 (圖一) ================= */
@@ -905,7 +958,7 @@
               </p>
             </div>
                 <div class="plans_process_item_icon">
-                  <img src="image/plans/icon/icon_7.png" alt="">
+                  <img src="image/plans/icon/icon_10.png" alt="">
                 </div>
                 <div class="plans_process_item_text">
                   <p>
@@ -957,13 +1010,16 @@
         </div>
 
         <div class="book-info">
-          <div class="book-tag">精選動物故事 <span>|</span> 分級讀本範例</div>
+          <div class="book-tag"><p>
+            動物故事
+          </p></div>
           <h3 class="book-title">What Can a Long Nose Do?</h3>
           <p class="book-en-desc">Alice is an elephant. She has a long nose.</p>
           <p class="book-zh-desc">看看大象 Alice 的長鼻子能做什麼。</p>
 
           <div class="book-action">
-          <a href="https://srenglish.net/ebook/demo.aspx?path=material/NU0001/&lang=zh-TW&booksn=6" class="btn-primary" target="_blank">試閱這一本 →</a>
+          <a href="https://srenglish.net/ebook/demo.aspx?path=material/NU0001/&lang=zh-TW&booksn=6" class="btn-primary" target="_blank">
+            試閱這一本 →</a>
         </div>
         </div>
 
@@ -972,12 +1028,9 @@
 
       <!-- 三大主題分類卡片 -->
       <div class="category-grid">
-        <a href="#" class="card category-card">
+        <a href="#" class="card category-card category-card-one">
           <div class="cat-icon green">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
-              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
-            </svg>
+            <img src="image/booklist/NU0001150PC800.jpg" alt="">
           </div>
           <div>
             <div class="cat-title">動物故事</div>
@@ -985,12 +1038,9 @@
           </div>
         </a>
 
-        <a href="#" class="card category-card">
+        <a href="#" class="card category-card category-card-two">
           <div class="cat-icon blue">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
-              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
-            </svg>
+            <img src="image/booklist/NU0001150PC800.jpg" alt="">
           </div>
           <div>
             <div class="cat-title">世界文化</div>
@@ -998,16 +1048,15 @@
           </div>
         </a>
 
-        <a href="#" class="card category-card">
+        <a href="#" class="card category-card category-card-three">
           <div class="cat-icon orange">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
-              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
-            </svg>
+            <img src="image/booklist/NU0001150PC800.jpg" alt="">
           </div>
           <div>
-            <div class="cat-title">名人傳記</div>
-            <div class="cat-link">瀏覽優選書單 →</div>
+            <div class="cat-title">
+              名人傳記</div>
+            <div class="cat-link">
+              瀏覽優選書單 →</div>
           </div>
         </a>
       </div>
