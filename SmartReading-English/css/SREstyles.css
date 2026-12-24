@@ -1145,6 +1145,63 @@ footer .footer_copyright p {
   align-items: center;
   justify-items: center;
 }
+.main .whole_literacy_svg_area .bg-brown-circles {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 600px;
+  max-width: none;
+  pointer-events: none;
+  z-index: 0;
+  margin: 250px auto 0;
+}
+.main .whole_literacy_svg_area .bg-brown-circles .brown-ring {
+  fill: none;
+  stroke: #5B3716;
+}
+.main .whole_literacy_svg_area .bg-brown-circles {
+  /* 內圈實線 */
+}
+.main .whole_literacy_svg_area .bg-brown-circles .brown-ring--1 {
+  stroke-width: 1.5;
+  opacity: 0.12;
+}
+.main .whole_literacy_svg_area .bg-brown-circles {
+  /* 中圈虛線（以 300, 300 為圓心旋轉） */
+}
+.main .whole_literacy_svg_area .bg-brown-circles .brown-ring--2 {
+  stroke-width: 1.5;
+  stroke-dasharray: 6 10;
+  opacity: 0.16;
+  transform-origin: 300px 300px;
+  animation: brownOrbitSpin 48s linear infinite;
+}
+.main .whole_literacy_svg_area .bg-brown-circles {
+  /* 外圈實線 */
+}
+.main .whole_literacy_svg_area .bg-brown-circles .brown-ring--3 {
+  stroke-width: 1.5;
+  opacity: 0.08;
+}
+@keyframes brownOrbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.main .whole_literacy_svg_area {
+  /* 手機版等比例縮小 */
+}
+@media (max-width: 720px) {
+  .main .whole_literacy_svg_area .bg-brown-circles {
+    width: 460px;
+    height: 460px;
+  }
+}
 .main .whole_literacy_svg_area #arrows-overlay {
   position: absolute;
   inset: 0;
@@ -1202,7 +1259,7 @@ footer .footer_copyright p {
 }
 .main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card {
   position: relative;
-  width: 30%;
+  width: 45%;
   padding: 20px;
   border-radius: 20px;
   background-color: #fff;
@@ -1214,6 +1271,14 @@ footer .footer_copyright p {
 .main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card:hover::before, .main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card:active::before {
   display: block;
 }
+.main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card:hover .whole_literacy_card_top .whole_literacy_card_top_right .card-action-dot, .main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card:active .whole_literacy_card_top .whole_literacy_card_top_right .card-action-dot {
+  transform: translate(2px, -2px);
+  opacity: 1;
+}
+.main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card:hover .card-watermark-area .card-watermark, .main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card:active .card-watermark-area .card-watermark {
+  transform: scale(1.1) rotate(-6deg);
+  opacity: 0.15;
+}
 .main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card::before {
   display: none;
   content: "";
@@ -1224,6 +1289,7 @@ footer .footer_copyright p {
 }
 .main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card .whole_literacy_card_top {
   display: flex;
+  align-items: center;
   margin: 0 auto 10px;
 }
 .main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card .whole_literacy_card_top .whole_literacy_card_top_icon {
@@ -1234,11 +1300,42 @@ footer .footer_copyright p {
   font-size: 25px;
   font-weight: bold;
 }
+.main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card .whole_literacy_card_top .whole_literacy_card_top_right {
+  margin: 0 0 0 auto;
+}
+.main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card .whole_literacy_card_top .whole_literacy_card_top_right .card-action-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  opacity: 0.65;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+.main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card .whole_literacy_card_top .whole_literacy_card_top_right .card-action-dot.card-action-dot--listen {
+  background-color: #FDF2DC;
+  color: #B87214;
+}
+.main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card .whole_literacy_card_top .whole_literacy_card_top_right .card-action-dot.card-action-dot--write {
+  background-color: #E8F3FC;
+  color: #2C6FA3;
+}
+.main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card .whole_literacy_card_top .whole_literacy_card_top_right .card-action-dot.card-action-dot--speak {
+  background-color: #F3EBFC;
+  color: #7446A6;
+}
+.main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card .whole_literacy_card_center {
+  margin: 0 auto 10px;
+}
 .main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card .whole_literacy_card_bottom .whole_literacy_card_tags {
   display: flex;
 }
 .main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card .whole_literacy_card_bottom .whole_literacy_card_tags .whole_literacy_card_tags_text {
-  padding: 5px 10px;
+  position: relative;
+  padding: 5px 10px 5px 20px;
   border-radius: 10px;
 }
 .main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card .whole_literacy_card_bottom .whole_literacy_card_tags .whole_literacy_card_tags_text:nth-child(1) {
@@ -1246,6 +1343,37 @@ footer .footer_copyright p {
 }
 .main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card .whole_literacy_card_bottom .whole_literacy_card_tags .whole_literacy_card_tags_text:nth-child(2) {
   margin: 0 0 0 5px;
+}
+.main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card .whole_literacy_card_bottom .whole_literacy_card_tags .whole_literacy_card_tags_text::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translate(10px, -50%);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+}
+.main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card .card-watermark-area {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  overflow: hidden;
+}
+.main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card .card-watermark-area .card-watermark {
+  position: absolute;
+  right: -10px;
+  bottom: -14px;
+  width: 96px;
+  height: 96px;
+  opacity: 0.09;
+  pointer-events: none;
+  transition: transform 0.4s ease, opacity 0.3s ease;
+}
+.main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card .card-watermark-area .card-watermark.watermark-listen {
+  color: #D98E2B;
 }
 .main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card.whole_literacy_card_listen {
   border: 1.5px solid #D97706;
@@ -1256,6 +1384,9 @@ footer .footer_copyright p {
 }
 .main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card.whole_literacy_card_listen .whole_literacy_card_bottom .whole_literacy_card_tags .whole_literacy_card_tags_text {
   background-color: rgba(245, 158, 11, 0.15);
+}
+.main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card.whole_literacy_card_listen .whole_literacy_card_bottom .whole_literacy_card_tags .whole_literacy_card_tags_text::before {
+  background-color: #D97706;
 }
 .main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card.whole_literacy_card_listen::before {
   border: 1.5px solid #D97706;
@@ -1270,6 +1401,9 @@ footer .footer_copyright p {
 .main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card.whole_literacy_card_speak .whole_literacy_card_bottom .whole_literacy_card_tags .whole_literacy_card_tags_text {
   background-color: rgba(139, 92, 246, 0.15);
 }
+.main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card.whole_literacy_card_speak .whole_literacy_card_bottom .whole_literacy_card_tags .whole_literacy_card_tags_text::before {
+  background-color: #7C3AED;
+}
 .main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card.whole_literacy_card_speak::before {
   border: 1.5px solid #7C3AED;
 }
@@ -1283,6 +1417,9 @@ footer .footer_copyright p {
 .main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card.whole_literacy_card_write .whole_literacy_card_bottom .whole_literacy_card_tags .whole_literacy_card_tags_text {
   background-color: rgba(59, 130, 246, 0.15);
 }
+.main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card.whole_literacy_card_write .whole_literacy_card_bottom .whole_literacy_card_tags .whole_literacy_card_tags_text::before {
+  background-color: #2563EB;
+}
 .main .whole_literacy_svg_area .whole_literacy_card_area .whole_literacy_card.whole_literacy_card_write::before {
   border: 1.5px solid #2563EB;
 }
@@ -1292,7 +1429,7 @@ footer .footer_copyright p {
   width: 100%;
 }
 .main .whole_literacy_svg_area .whole_literacy_svg_center_area {
-  margin: 100px auto 0;
+  margin: 50px auto 0;
 }
 .main .whole_literacy_svg_area .whole_literacy_svg_center_area .whole_literacy_svg_center .whole_literacy_svg_center_text {
   position: relative;
@@ -2945,6 +3082,18 @@ footer .footer_copyright p {
 .level_correspondence_marker.twelfth_level_correspondence_marker:before {
   background: #670087;
 }
+.level_correspondence_marker.thirteen_level_correspondence_marker:before {
+  background: #a34a53;
+}
+.level_correspondence_marker.fourteen_level_correspondence_marker:before {
+  background: #787021;
+}
+.level_correspondence_marker.fifteen_level_correspondence_marker:before {
+  background: #326e61;
+}
+.level_correspondence_marker.sixteen_level_correspondence_marker:before {
+  background: #5d5793;
+}
 .level_correspondence_marker .level_correspondence_marker_inner {
   z-index: 2;
   width: 90px;
@@ -3042,6 +3191,30 @@ footer .footer_copyright p {
 }
 .level_correspondence_marker .level_correspondence_marker_inner.twelfth_grade_marker_inner::after {
   border-color: #670087;
+}
+.level_correspondence_marker .level_correspondence_marker_inner.thirteen_grade_marker_inner img {
+  background-color: #a34a53;
+}
+.level_correspondence_marker .level_correspondence_marker_inner.thirteen_grade_marker_inner::after {
+  border-color: #a34a53;
+}
+.level_correspondence_marker .level_correspondence_marker_inner.fourteen_grade_marker_inner img {
+  background-color: #787021;
+}
+.level_correspondence_marker .level_correspondence_marker_inner.fourteen_grade_marker_inner::after {
+  border-color: #787021;
+}
+.level_correspondence_marker .level_correspondence_marker_inner.fifteen_grade_marker_inner img {
+  background-color: #326e61;
+}
+.level_correspondence_marker .level_correspondence_marker_inner.fifteen_grade_marker_inner::after {
+  border-color: #326e61;
+}
+.level_correspondence_marker .level_correspondence_marker_inner.sixteen_grade_marker_inner img {
+  background-color: #5d5793;
+}
+.level_correspondence_marker .level_correspondence_marker_inner.sixteen_grade_marker_inner::after {
+  border-color: #5d5793;
 }
 
 .grade_text {
@@ -3866,6 +4039,38 @@ footer .footer_copyright p {
   color: #fff;
   background-color: #670087;
 }
+.main.booklist .book_area .book_area_menu .book_selection.thirteen_grade_selection a {
+  color: #a34a53;
+  border-color: #a34a53;
+}
+.main.booklist .book_area .book_area_menu .book_selection.thirteen_grade_selection a:hover {
+  color: #fff;
+  background-color: #a34a53;
+}
+.main.booklist .book_area .book_area_menu .book_selection.fourteen_grade_selection a {
+  color: #787021;
+  border-color: #787021;
+}
+.main.booklist .book_area .book_area_menu .book_selection.fourteen_grade_selection a:hover {
+  color: #fff;
+  background-color: #787021;
+}
+.main.booklist .book_area .book_area_menu .book_selection.fifteen_grade_selection a {
+  color: #326e61;
+  border-color: #326e61;
+}
+.main.booklist .book_area .book_area_menu .book_selection.fifteen_grade_selection a:hover {
+  color: #fff;
+  background-color: #326e61;
+}
+.main.booklist .book_area .book_area_menu .book_selection.sixteen_grade_selection a {
+  color: #5d5793;
+  border-color: #5d5793;
+}
+.main.booklist .book_area .book_area_menu .book_selection.sixteen_grade_selection a:hover {
+  color: #fff;
+  background-color: #5d5793;
+}
 .main.booklist .book_area .booklist_best_book {
   max-width: none;
   width: calc(95% - 20px);
@@ -3932,6 +4137,18 @@ footer .footer_copyright p {
 }
 .main.booklist .book_area .booklist_best_book .book_list .book_list_title.twelfth_grade_book_list h3, .main.booklist .book_area .booklist_best_book .book_list .book_list_title.twelfth_grade_book_list span {
   color: #670087;
+}
+.main.booklist .book_area .booklist_best_book .book_list .book_list_title.thirteen_grade_book_list h3, .main.booklist .book_area .booklist_best_book .book_list .book_list_title.thirteen_grade_book_list span {
+  color: #a34a53;
+}
+.main.booklist .book_area .booklist_best_book .book_list .book_list_title.fourteen_grade_book_list h3, .main.booklist .book_area .booklist_best_book .book_list .book_list_title.fourteen_grade_book_list span {
+  color: #787021;
+}
+.main.booklist .book_area .booklist_best_book .book_list .book_list_title.fifteen_grade_book_list h3, .main.booklist .book_area .booklist_best_book .book_list .book_list_title.fifteen_grade_book_list span {
+  color: #326e61;
+}
+.main.booklist .book_area .booklist_best_book .book_list .book_list_title.sixteen_grade_book_list h3, .main.booklist .book_area .booklist_best_book .book_list .book_list_title.sixteen_grade_book_list span {
+  color: #5d5793;
 }
 .main.booklist .book_area .booklist_best_book .book_list .book_list_swiper_area {
   width: 100%;

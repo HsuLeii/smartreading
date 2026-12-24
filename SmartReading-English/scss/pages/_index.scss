@@ -44,6 +44,62 @@
         align-items: center;
         justify-items: center;
 
+
+        .bg-brown-circles {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 600px;
+  max-width: none;
+  pointer-events: none;
+  z-index: 0;
+      margin: 250px auto 0;
+
+  .brown-ring {
+    fill: none;
+    stroke: #5B3716;
+  }
+
+  /* 內圈實線 */
+  .brown-ring--1 {
+    stroke-width: 1.5;
+    opacity: 0.12;
+  }
+
+  /* 中圈虛線（以 300, 300 為圓心旋轉） */
+  .brown-ring--2 {
+    stroke-width: 1.5;
+    stroke-dasharray: 6 10;
+    opacity: 0.16;
+    transform-origin: 300px 300px;
+    animation: brownOrbitSpin 48s linear infinite;
+  }
+
+  /* 外圈實線 */
+  .brown-ring--3 {
+    stroke-width: 1.5;
+    opacity: 0.08;
+  }
+}
+
+@keyframes brownOrbitSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* 手機版等比例縮小 */
+@media (max-width: 720px) {
+  .bg-brown-circles {
+    width: 460px;
+    height: 460px;
+  }
+}
+
+
+
+
         #arrows-overlay {
             position: absolute;
             inset: 0;
@@ -103,7 +159,7 @@
 
             .whole_literacy_card {
                 position: relative;
-                width: 30%;
+                width: 45%;
                 padding: 20px;
                 border-radius: 20px;
                 background-color: c.$white;
@@ -116,6 +172,25 @@
                     &::before {
                         display: block;
                     }
+
+                    .whole_literacy_card_top{
+                        .whole_literacy_card_top_right{
+                            .card-action-dot{
+                                transform: translate(2px, -2px);
+    opacity: 1;
+                            }
+                            
+                        }
+                    }
+                
+                    .card-watermark-area{
+                        .card-watermark {
+    transform: scale(1.1) rotate(-6deg);
+    opacity: 0.15;
+}
+                    }
+
+                    
                 }
 
                 &::before {
@@ -130,6 +205,7 @@
 
                 .whole_literacy_card_top {
                     display: flex;
+                    align-items: center;
                     margin: 0 auto 10px;
 
                     .whole_literacy_card_top_icon {
@@ -143,15 +219,53 @@
                             font-weight: bold;
                         }
                     }
+
+                    .whole_literacy_card_top_right{
+    margin: 0 0 0 auto;
+                        .card-action-dot{
+width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    opacity: 0.65;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+
+    &.card-action-dot--listen{
+        background-color: #FDF2DC;
+    color: #B87214;
+    }
+
+    &.card-action-dot--write{
+        background-color: #E8F3FC;
+    color: #2C6FA3;
+    }
+
+    &.card-action-dot--speak{
+            background-color: #F3EBFC;
+    color: #7446A6;
+    }
+                        }
+                        
+                    }
+                }
+
+                .whole_literacy_card_center{
+                    margin: 0 auto 10px;
                 }
 
                 .whole_literacy_card_bottom {
 
                     .whole_literacy_card_tags {
+                        
                         display: flex;
 
                         .whole_literacy_card_tags_text {
-                            padding: 5px 10px;
+                            position: relative;
+                            padding: 5px 10px 5px 20px;
                             border-radius: 10px;
 
                             &:nth-child(1) {
@@ -161,9 +275,47 @@
                             &:nth-child(2) {
                                 margin: 0 0 0 5px;
                             }
+
+                            &::before{
+                                content: '';
+                                position: absolute;
+                                left: 0;
+                                top: 50%;
+                                transform: translate(10px , -50%);
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
                         }
+                        }
+
+                        
                     }
                 }
+
+                .card-watermark-area{
+                    position: absolute;
+                    width: 100%;
+                    height: 100%;
+                    left: 0;
+                    top: 0;
+                    overflow: hidden;
+
+                    .card-watermark {
+    position: absolute;
+    right: -10px;
+    bottom: -14px;
+    width: 96px;
+    height: 96px;
+    opacity: 0.09;
+    pointer-events: none;
+    transition: transform 0.4s ease, opacity 0.3s ease;
+
+    &.watermark-listen {
+    color: #D98E2B;
+}
+}
+                }
+                
 
                 &.whole_literacy_card_listen {
                     border: 1.5px solid #D97706;
@@ -182,6 +334,10 @@
                         .whole_literacy_card_tags {
                             .whole_literacy_card_tags_text {
                                 background-color: rgba(245, 158, 11, 0.15);
+
+                                &::before{
+                                    background-color: #D97706;
+                                }
                             }
                         }
                     }
@@ -208,6 +364,10 @@
                         .whole_literacy_card_tags {
                             .whole_literacy_card_tags_text {
                                 background-color: rgba(139, 92, 246, 0.15);
+
+                                &::before{
+                                    background-color: #7C3AED;
+                                }
                             }
                         }
                     }
@@ -234,6 +394,10 @@
                         .whole_literacy_card_tags {
                             .whole_literacy_card_tags_text {
                                 background-color: rgba(59, 130, 246, 0.15);
+
+                                &::before{
+                                    background-color: #2563EB;
+                                }
                             }
                         }
                     }
@@ -252,7 +416,7 @@
         }
 
         .whole_literacy_svg_center_area {
-            margin: 100px auto 0;
+            margin: 50px auto 0;
 
             .whole_literacy_svg_center {
                 .whole_literacy_svg_center_text {
