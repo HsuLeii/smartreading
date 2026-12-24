@@ -440,8 +440,12 @@
   <header class="header">
   </header>
 
-  <div class="slide">
+  <div class="slide slide_index">
     <img src="image/index/slide.png" alt="" srcset="">
+
+    <div class="actions">
+      <a class="btn btn-primary scrollTo " href="#preview">先試閱一本</a>
+      <a class="btn btn-outline scrollTo" href="#plans">查看訂閱方案</a></div>
   </div>
 
   <!-- <div class="slide">
@@ -979,7 +983,7 @@
      </div>
 
        <!-- 區塊一：04 先看讀本試閱 (對應圖二) -->
-        <div class="plans_introduce_tittle">
+        <div id="preview" class="plans_introduce_tittle">
         <h3>
           先看讀本試閱
         </h3>
@@ -1028,7 +1032,7 @@
 
       <!-- 三大主題分類卡片 -->
       <div class="category-grid">
-        <a href="#" class="card category-card category-card-one">
+        <a href="booklist.html" class="card category-card category-card-one">
           <div class="cat-icon green">
             <img src="image/booklist/NU0001150PC800.jpg" alt="">
           </div>
@@ -1038,7 +1042,7 @@
           </div>
         </a>
 
-        <a href="#" class="card category-card category-card-two">
+        <a href="booklist.html" class="card category-card category-card-two">
           <div class="cat-icon blue">
             <img src="image/booklist/NU0001150PC800.jpg" alt="">
           </div>
@@ -1048,7 +1052,7 @@
           </div>
         </a>
 
-        <a href="#" class="card category-card category-card-three">
+        <a href="booklist.html" class="card category-card category-card-three">
           <div class="cat-icon orange">
             <img src="image/booklist/NU0001150PC800.jpg" alt="">
           </div>
@@ -1064,7 +1068,7 @@
   </section>
 
 
-     <div class="plans_price_area">
+     <div id="plans" class="plans_price_area">
       <div class="plans_introduce_tittle">
         <h3>
           選擇適合孩子的訂閱方案
@@ -1654,6 +1658,19 @@ desktopQuery.addEventListener('change', handleViewportChange);
 
     </script>
 
+
+<script>
+    $(".scrollTo").click(function (e) {
+  e.preventDefault();
+  var target = $(this).attr("href");
+
+  if ($(target).length) {
+    $("html, body").animate({
+      scrollTop: $(target).offset().top
+    }, 500);
+  }
+});
+  </script>
 
 
 
