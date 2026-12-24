@@ -23,6 +23,364 @@
   <link rel="stylesheet" type="text/css" href="css/SREstyles.css">
 
 
+  <style>
+
+    /* 區塊外層容器 */
+
+    .bg-cream {
+      background-color: #FAF6F2; /* 圖一（訂閱方案）底色 */
+    }
+
+    /* 通用卡片樣式 */
+    .card {
+      background-color: #FFFFFF;
+      border: 1px solid #EAE2D9;
+      border-radius: 16px;
+      padding: 28px 32px;
+    }
+
+    /* 按鈕樣式 */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #B8332A;
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 12px 28px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      background-color: #9E2921;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #FFFFFF;
+      color: #B8332A;
+      border: 1px solid #B8332A;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 11px 28px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .btn-outline:hover {
+      background-color: #FDF5F5;
+    }
+
+    /* ================= 區塊一：04 先看讀本試閱 (圖二) ================= */
+    .sec-header-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .badge-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #FDECEB;
+      color: #D94E43;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .sec-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: #4A3828;
+    }
+
+    .sec-subtitle {
+      font-size: 14px;
+      color: #7A6A5B;
+      margin-bottom: 24px;
+    }
+
+    /* 精選讀本主卡片 */
+    .featured-book-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 20px;
+    }
+
+    .book-thumbs {
+      display: flex;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .thumb-item {
+      text-align: center;
+    }
+
+    .thumb-img-box {
+      width: 120px;
+      height: 120px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #EAE2D9;
+      background-color: #F9F9F9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .thumb-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .thumb-caption {
+      font-size: 12px;
+      color: #8C7B6B;
+      margin-top: 6px;
+    }
+
+    .book-info {
+      flex: 1;
+    }
+
+    .book-tag {
+      font-size: 13px;
+      font-weight: 600;
+      color: #D94E43;
+      margin-bottom: 6px;
+    }
+
+    .book-tag span {
+      color: #C7B9AB;
+      margin: 0 6px;
+      font-weight: 400;
+    }
+
+    .book-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: #4A3828;
+      margin-bottom: 6px;
+    }
+
+    .book-en-desc {
+      font-size: 15px;
+      color: #6E5D4E;
+      margin-bottom: 12px;
+    }
+
+    .book-zh-desc {
+      font-size: 14px;
+      color: #7A6A5B;
+    }
+
+    .book-action {
+      flex-shrink: 0;
+    }
+
+    /* 三欄主題書單卡片 */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .category-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 24px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .category-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(74, 56, 40, 0.06);
+    }
+
+    .cat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cat-icon.green { background-color: #EBF5EE; color: #3B8754; }
+    .cat-icon.blue  { background-color: #EAF2FA; color: #3B76B8; }
+    .cat-icon.orange{ background-color: #FDF0E6; color: #D97A36; }
+
+    .cat-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #4A3828;
+      margin-bottom: 2px;
+    }
+
+    .cat-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: #B8332A;
+    }
+
+    /* ================= 區塊二：訂閱方案與常見問題 (圖一) ================= */
+    .card-block-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #4A3828;
+      margin-bottom: 20px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .feature-item {
+      position: relative;
+    }
+
+    /* 電腦版右側分隔線 */
+    .feature-item:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: -12px;
+      top: 4px;
+      bottom: 4px;
+      width: 1px;
+      background-color: #EAE2D9;
+    }
+
+    .feature-item h4 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #4A3828;
+      margin-bottom: 6px;
+    }
+
+    .feature-item p {
+      font-size: 14px;
+      color: #7A6A5B;
+    }
+
+    .card-divider {
+      border: 0;
+      border-top: 1px solid #EAE2D9;
+      margin: 24px 0 18px;
+    }
+
+    .card-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .card-note {
+      font-size: 14px;
+      color: #7A6A5B;
+    }
+
+    .text-link-red {
+      font-size: 14px;
+      font-weight: 600;
+      color: #B8332A;
+    }
+
+    .text-link-red:hover {
+      opacity: 0.8;
+    }
+
+    /* 常見問題區塊 */
+    .faq-section-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #4A3828;
+      margin: 36px 0 16px;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .faq-card {
+      padding: 24px 28px;
+    }
+
+    .faq-card h4 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #4A3828;
+      margin-bottom: 8px;
+    }
+
+    .faq-card p {
+      font-size: 14px;
+      color: #7A6A5B;
+      line-height: 1.7;
+    }
+
+    /* 底部 CTA 按鈕列 */
+    .bottom-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 28px;
+      flex-wrap: wrap;
+    }
+
+    .cta-note {
+      font-size: 13px;
+      color: #8C7B6B;
+      margin-left: 4px;
+    }
+
+    /* ================= 響應式斷點 (RWD) ================= */
+    @media (max-width: 900px) {
+      .featured-book-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .book-action {
+        width: 100%;
+      }
+      .book-action .btn-primary {
+        width: 100%;
+      }
+      .category-grid,
+      .features-grid,
+      .faq-grid {
+        grid-template-columns: 1fr;
+      }
+      .feature-item:not(:last-child)::after {
+        display: none;
+      }
+      .feature-item:not(:last-child) {
+        padding-bottom: 16px;
+        border-bottom: 1px solid #EAE2D9;
+      }
+    }
+  </style>
+
+
+
 </head>
 
 <body>
@@ -159,8 +517,8 @@
       </div>
 
       <p>
-        <!-- SRE以英語閱讀為主軸，讓孩子從讀懂內容出發，進一步練習聽懂英語、說出重點並言之有物，也能用學過的句型結構寫出自己的句子。 -->
-        讓家長看懂孩子讀完一本書後，如何用英文說出重點、寫下想法。
+        SRE以英語閱讀為主軸，讓孩子從讀懂內容出發，進一步練習聽懂英語、說出重點並言之有物，也能用學過的句型結構寫出自己的句子。
+        <!-- 讓家長看懂孩子讀完一本書後，如何用英文說出重點、寫下想法。 -->
       </p>
 
       <div id="diagram-stage" class="whole_literacy_svg_area">
@@ -377,9 +735,13 @@
      <div class="plans_swiper_area">
       <div class="plans_introduce_tittle">
         <h3>
-          完整學習流程 X 提升聽．說．讀．寫英語全素養
+          從第一本書開始，孩子怎麼學
         </h3>
       </div>
+
+      <p>
+        完整學習流程｜從閱讀出發，串聯聽、說、讀、寫
+      </p>
       <!-- Swiper -->
     <div class="swiper plans_swiper">
       <div class="swiper-wrapper plans_swiper_wrapper">
@@ -559,6 +921,94 @@
     </div>
      </div>
 
+       <!-- 區塊一：04 先看讀本試閱 (對應圖二) -->
+        <div class="plans_introduce_tittle">
+        <h3>
+          先看讀本試閱
+        </h3>
+      </div>
+
+      <p>
+        先翻一本看看，再依孩子喜歡的主題找更多繪本。
+      </p>
+  <section class="section-wrapper">
+    <div class="container">
+      <!-- 主打讀本卡片 -->
+      <div class="card featured-book-card">
+        <div class="book-thumbs">
+          <div class="thumb-item">
+            <div class="thumb-img-box">
+              <!-- 請替換為實際封面圖檔路徑 -->
+              <img src="image/booklist/NU0001150PC800.jpg" alt="讀本封面">
+            </div>
+            <div class="thumb-caption">讀本封面</div>
+          </div>
+          <div class="thumb-item">
+            <div class="thumb-img-box">
+              <!-- 請替換為實際內頁試閱圖檔路徑 -->
+              <img src="image/booklist/NU0001150P1.jpg" alt="內頁試閱">
+            </div>
+            <div class="thumb-caption">內頁試閱</div>
+          </div>
+        </div>
+
+        <div class="book-info">
+          <div class="book-tag">精選動物故事 <span>|</span> 分級讀本範例</div>
+          <h3 class="book-title">What Can a Long Nose Do?</h3>
+          <p class="book-en-desc">Alice is an elephant. She has a long nose.</p>
+          <p class="book-zh-desc">看看大象 Alice 的長鼻子能做什麼。</p>
+        </div>
+
+        <div class="book-action">
+          <a href="#" class="btn-primary">試閱這一本 →</a>
+        </div>
+      </div>
+
+      <!-- 三大主題分類卡片 -->
+      <div class="category-grid">
+        <a href="#" class="card category-card">
+          <div class="cat-icon green">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="cat-title">動物故事</div>
+            <div class="cat-link">瀏覽優選書單 →</div>
+          </div>
+        </a>
+
+        <a href="#" class="card category-card">
+          <div class="cat-icon blue">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="cat-title">世界文化</div>
+            <div class="cat-link">瀏覽優選書單 →</div>
+          </div>
+        </a>
+
+        <a href="#" class="card category-card">
+          <div class="cat-icon orange">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="cat-title">名人傳記</div>
+            <div class="cat-link">瀏覽優選書單 →</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+
      <div class="plans_price_area">
       <div class="plans_introduce_tittle">
         <h3>
@@ -706,6 +1156,57 @@
         </div>
       </div>
      </div>
+
+       <!-- 區塊二：訂閱方案與常見問題 (對應圖一) -->
+  <section class="section-wrapper bg-cream">
+    <div class="container">
+      <!-- 學習功能介紹卡片 -->
+      <div class="card">
+        <h3 class="card-block-title">訂閱方案的學習功能</h3>
+        <div class="features-grid">
+          <div class="feature-item">
+            <h4>選書與閱讀</h4>
+            <p>900+ 本分級繪本、適性推薦、讀後測驗</p>
+          </div>
+          <div class="feature-item">
+            <h4>口說與寫作</h4>
+            <p>朗讀及發音即時回饋、聊天小書人、寫作小書人</p>
+          </div>
+          <div class="feature-item">
+            <h4>查看學習紀錄</h4>
+            <p>閱讀紀錄與報表</p>
+          </div>
+        </div>
+
+        <hr class="card-divider">
+
+        <div class="card-footer-row">
+          <span class="card-note">DCEC 可在家完成，約 20～30 分鐘，依個人閱讀速度而異。</span>
+          <a href="#" class="text-link-red">查看適性測驗報告範例 →</a>
+        </div>
+      </div>
+
+      <!-- 訂閱前常見問題 -->
+      <h3 class="faq-section-title">訂閱前常見問題</h3>
+      <div class="faq-grid">
+        <div class="card faq-card">
+          <h4>付款後怎麼開始？</h4>
+          <p>付款完成後，請查看通知中的方案使用期間與測驗時程。</p>
+        </div>
+        <div class="card faq-card">
+          <h4>到期會自動續訂嗎？</h4>
+          <p>不會。方案到期後不會自動續訂或扣款。到期前，SRE 會寄出提醒信，並附上續訂折扣碼，若想繼續使用，可在續訂時輸入折扣碼。</p>
+        </div>
+      </div>
+
+      <!-- 底部操作按鈕列 -->
+      <div class="bottom-cta-row">
+        <a href="#" class="btn-primary">註冊／登入個人會員 →</a>
+        <a href="#" class="btn-outline">聯絡客服諮詢</a>
+        <span class="cta-note">註冊或登入後即可選購；金額與內容以 SRE 訂閱方案頁為準。</span>
+      </div>
+    </div>
+  </section>
 
      
       
