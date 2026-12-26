@@ -3,7 +3,245 @@
 
 @use "../base/reset";
 
-.slide_index{
+.main_content_item_content{
+    position: relative;
+
+    &.video_content {
+                        display: flex;
+                        justify-content: space-between;
+                        flex-wrap: wrap;
+
+                        &.video_content_item {
+                            width: 30%;
+                            width: 45%;
+
+                            .video_content_item_iframe {
+                                width: 100%;
+
+                                iframe {
+                                    width: 100%;
+                                }
+                            }
+                        }
+                    }
+
+                    &.video_content {
+                        display: flex;
+                        justify-content: space-between;
+                        flex-wrap: wrap;
+
+                        .video_content_item {
+                            width: 30%;
+
+                            .video_content_item_iframe {
+                                width: 100%;
+
+                                iframe {
+                                    width: 100%;
+                                }
+                            }
+                        }
+                    }
+
+
+    .swiper{
+            position: initial;
+            width: calc(100% - 60px);
+
+            .swiper-wrapper{
+                margin: 0 auto 20px;
+            }
+
+            .swiper_btn_next,
+        .swiper_btn_prev {
+            cursor: pointer;
+            position: absolute;
+            top: var(--swiper-navigation-top-offset, 50%);
+            z-index: 10;
+            margin-top: calc(0px - (var(--swiper-navigation-size) / 2));
+            color: c.$brown;
+
+            &::after {
+                font-family: 'Font Awesome 5 Free';
+                font-weight: 900;
+                font-size: 25px;
+            }
+
+            &:hover {
+                color: c.$main_color;
+            }
+        }
+
+        .swiper_btn_next {
+            right: 0px;
+
+            &::after {
+                content: "\f138";
+            }
+        }
+
+        .swiper_btn_prev {
+            left: 0px;
+
+            &::after {
+                content: "\f137";
+            }
+        }
+
+        .swiper_pagination {
+            position: absolute;
+            left: 50%;
+            bottom: -15px;
+
+            .swiper-pagination-bullet {
+                background: c.$brown;
+                width: var(--swiper-pagination-bullet-width, var(--swiper-pagination-bullet-size, 40px));
+                height: var(--swiper-pagination-bullet-height, var(--swiper-pagination-bullet-size, 5px));
+                border-radius: 50px;
+            }
+        }
+
+        .swiper-button-disabled {
+            opacity: .35;
+            cursor: auto;
+            pointer-events: none;
+        }
+    }
+}
+
+.plans_experience_area {
+                position: relative;
+                margin: 0 auto 60px;
+
+                .plans_experience_content {
+                    margin: 20px auto;
+
+                    
+
+                    .swiper_experience {
+                        position: initial;
+                        width: calc(100% - 70px);
+
+                        .swiper-wrapper {
+                            .swiper-slide {
+                                .swiper_slide_content {
+                                    width: 95%;
+                                    margin: 0 auto;
+                                    display: flex;
+                                    justify-content: space-between;
+                                    align-items: center;
+
+                                    .swiper_slide_content_img {
+                                        width: 15%;
+                                    }
+
+                                    .swiper_slide_content_text {
+                                        width: calc(85% - 30px);
+                                        position: relative;
+                                        padding: 20px;
+                                        background-color: c.$white;
+                                        border-radius: 20px;
+                                        border: 1.5px solid c.$brown;
+
+                                        h4 {
+                                            color: c.$brown;
+                                            margin: 0 auto 10px;
+                                        }
+
+                                        &::before {
+                                            content: "";
+                                            width: 0;
+                                            height: 0;
+                                            border-right: 10px solid c.$brown;
+                                            border-left: 0px solid;
+                                            border-top: 12px solid transparent;
+                                            border-bottom: 12px solid transparent;
+                                            position: absolute;
+                                            z-index: -1;
+                                            top: 50%;
+                                            left: -10px;
+                                            transform: translate(0%, -50%);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        .swiper_experience_pagination {
+                            position: absolute;
+                            left: 50%;
+                            bottom: 0;
+                            transform: translate(-50%, 20px);
+                        }
+                    }
+
+                    .swiper{
+            position: initial;
+            width: calc(100% - 60px);
+
+            .swiper-wrapper{
+                margin: 0 auto 20px;
+            }
+
+            .swiper_btn_next,
+        .swiper_btn_prev {
+            cursor: pointer;
+            position: absolute;
+            top: var(--swiper-navigation-top-offset, 50%);
+            z-index: 10;
+            margin-top: calc(0px - (var(--swiper-navigation-size) / 2));
+            color: c.$brown;
+
+            &::after {
+                font-family: 'Font Awesome 5 Free';
+                font-weight: 900;
+                font-size: 25px;
+            }
+
+            &:hover {
+                color: c.$main_color;
+            }
+        }
+
+        .swiper_btn_next {
+            right: 0px;
+
+            &::after {
+                content: "\f138";
+            }
+        }
+
+        .swiper_btn_prev {
+            left: 0px;
+
+            &::after {
+                content: "\f137";
+            }
+        }
+
+        .swiper_pagination {
+            position: absolute;
+            left: 50%;
+            bottom: -15px;
+
+            .swiper-pagination-bullet {
+                background: c.$brown;
+                width: var(--swiper-pagination-bullet-width, var(--swiper-pagination-bullet-size, 40px));
+                height: var(--swiper-pagination-bullet-height, var(--swiper-pagination-bullet-size, 5px));
+                border-radius: 50px;
+            }
+        }
+
+        .swiper-button-disabled {
+            opacity: .35;
+            cursor: auto;
+            pointer-events: none;
+        }
+    }
+                }
+            }
+
+.slide_index_actions{
         position: relative;
         .actions{
             position: absolute;
@@ -1837,6 +2075,28 @@ width: 28px;
 }
 
 @media screen and (max-width: 992px) {
+    .lans_experience_areap {
+                    .plans_experience_content {
+                        .swiper_experience {
+
+                            .swiper-wrapper {
+                                .swiper-slide {
+                                    .swiper_slide_content {
+
+                                        .swiper_slide_content_img {
+                                            width: 20%;
+                                        }
+
+                                        .swiper_slide_content_text {
+                                            width: calc(80% - 30px);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
     .main {
 
         .featured-book-card{
@@ -1915,6 +2175,46 @@ width: 28px;
 }
 
 @media screen and (max-width: 768px) {
+    .plans_experience_area {
+                    .plans_experience_content {
+                        .swiper_experience {
+
+                            .swiper-wrapper {
+                                .swiper-slide {
+                                    .swiper_slide_content {
+                                        flex-direction: column;
+
+                                        .swiper_slide_content_img {
+                                            width: 40%;
+                                            max-width: 100px;
+                                        }
+
+                                        .swiper_slide_content_text {
+                                            margin: 15px auto 0;
+                                            width: 100%;
+
+                                            &::before {
+                                                content: "";
+                                                width: 0;
+                                                height: 0;
+                                                border-right: 12px solid transparent;
+                                                border-left: 12px solid transparent;
+                                                border-top: 0px solid;
+                                                border-bottom: 10px solid c.$brown;
+                                                ;
+                                                position: absolute;
+                                                z-index: -1;
+                                                top: -5px;
+                                                left: 50%;
+                                                transform: translate(-50%, -50%);
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
 
     .slide_index{
         .actions{
@@ -2194,6 +2494,7 @@ width: 28px;
     position: relative;
     justify-content: center;
     padding: 10px;
+    transform: translate(0px, -1px);
 
         }
     }
