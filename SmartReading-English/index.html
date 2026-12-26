@@ -13,22 +13,894 @@
   <!-- this page widgets CSS -->
   <!-- modal -->
   <link rel="stylesheet" href="css/jquery.modal.min.css" />
+    <link rel="stylesheet" href="css/fontawesome-free-7.3.1-web.min.css">
+
   <!-- swiper -->
   <!-- <link rel="stylesheet" href="css/swiper-bundle.min.css" /> -->
   <link rel="stylesheet" href="css/swiper-bundle.min.12.2.0.css" />
-  
+
+
+
+
+  <style>
+
+    /* 區塊外層容器 */
+
+    .bg-cream {
+      background-color: #FAF6F2; /* 圖一（訂閱方案）底色 */
+    }
+
+    /* 通用卡片樣式 */
+    .card {
+      background-color: #FFFFFF;
+      border: 1px solid #EAE2D9;
+      border-radius: 16px;
+      padding: 28px 32px;
+    }
+
+    /* 按鈕樣式 */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #ff6464;
+      color: #FFFFFF;
+      padding: 12px 28px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      background-color: #bd3838;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #FFFFFF;
+      color: #B8332A;
+      border: 1px solid #B8332A;
+      padding: 11px 28px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .btn-outline:hover {
+      background-color: #FDF5F5;
+    }
+
+    /* ================= 區塊一：04 先看讀本試閱 (圖二) ================= */
+    .sec-header-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .badge-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #FDECEB;
+      color: #D94E43;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .sec-title {
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .sec-subtitle {
+      margin-bottom: 24px;
+    }
+
+    /* 精選讀本主卡片 */
+    .featured-book-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 20px;
+    }
+
+    .book-thumbs {
+      display: flex;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .thumb-item {
+      text-align: center;
+    }
+
+    .thumb-img-box {
+      width: 200px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #EAE2D9;
+      background-color: #F9F9F9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .thumb-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .thumb-caption {
+      color: #8C7B6B;
+      margin-top: 6px;
+    }
+
+    .book-info {
+      flex: 1;
+    }
+
+    .book-tag {
+      color: #FFF;
+      
+      margin-bottom: 6px;
+
+      p{
+                display: inline-block;
+        color: #FFF;
+        background-color: #d72b2b;;
+            padding: 7px 22px;
+    border-radius: 50px;
+      }
+    }
+
+    .book-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: #4A3828;
+      margin-bottom: 6px;
+    }
+
+    .book-en-desc {
+      color: #6E5D4E;
+      margin-bottom: 12px;
+    }
+
+    .book-action {
+      flex-shrink: 0;
+      margin: 20px 0 0;
+    }
+
+    /* 三欄主題書單卡片 */
+    .category-grid {
+      width: 100%;
+    justify-content: space-between;
+      display: flex;
+    }
+
+    .category-card {
+      width: 32%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding: 10px 20px;
+      transition: 0.3s;
+    }
+
+    .category-card::before {
+      display: none;
+      content: "";
+    position: absolute;
+    inset: -8px;
+    border-radius: 20px;
+    animation: wholecenter 1.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    .category-card-one{
+      background-color: rgba(215, 43, 43, 0.25);
+    }
+
+    .category-card-one::before{
+      border: 1.5px solid #d72b2b;
+    }
+
+    .category-card-two{
+      background-color: rgba(243, 186, 3, 0.25);
+    }
+
+    .category-card-two::before{
+      border: 1.5px solid #f3ba03;
+    }
+
+    .category-card-three{
+      background-color: rgba(235, 119, 42, 0.25);
+    }
+
+    .category-card-three::before{
+      border: 1.5px solid #eb772a;
+    }
+
+    .category-card:hover {
+      transform: scale(1.045);
+    }
+
+    .category-card:hover::before {
+      display: block;
+    }
+
+    .cat-icon {
+      width: 100px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin: 0 10px 0 0;
+    }
+
+    .cat-icon img{
+      border-radius: 10px;
+    }
+
+    .cat-icon.green { background-color: #EBF5EE; color: #3B8754; }
+    .cat-icon.blue  { background-color: #EAF2FA; color: #3B76B8; }
+    .cat-icon.orange{ background-color: #FDF0E6; color: #D97A36; }
+
+    .cat-title {
+      color: #4A3828;
+      margin-bottom: 2px;
+    }
+
+    .cat-link {
+      display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ff6464;
+    color: #FFFFFF;
+    padding: 5px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    }
+
+    .category-card:hover{
+      .cat-link {
+      background-color: #bd3838;
+    }
+    }
+  </style>
+
+
+ <style>
+    /* ================= 1. 學習功能主卡片 ================= */
+    .feature-main-card {
+      background-color: #FFFFFF;
+      border: 1px solid #EAE2D9;
+      border-radius: 20px;
+      padding: 36px;
+      box-shadow: 0 8px 24px rgba(74, 56, 40, 0.04);
+      margin-bottom: 44px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .card-block-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: #4A3828;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-block-title::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 22px;
+      background-color: #B8332A;
+      border-radius: 4px;
+    }
+
+    /* 三欄功能子卡片 */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .feature-box {
+      background-color: #FCF9F6;
+      border: 1px solid #F0E8DF;
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .feature-icon.red    { background-color: #FDECEB; color: #B8332A; }
+    .feature-icon.amber  { background-color: #FEF3E2; color: #C97A1E; }
+    .feature-icon.green  { background-color: #EBF5EE; color: #367E4E; }
+
+    .feature-box h4 {
+      color: #4A3828;
+    }
+
+
+    /* 底部 DCEC 測驗提示條 */
+    .dcec-banner {
+      margin-top: 24px;
+      background-color: #F6EFE7;
+      border-radius: 12px;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .dcec-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #5C4938;
+    }
+
+    .dcec-badge {
+      background-color: #FFFFFF;
+      color: #8C6239;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid #E5D7C7;
+      flex-shrink: 0;
+    }
+
+    .text-link-red {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: #B8332A;
+      background-color: #FFFFFF;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid #EBD8D6;
+    }
+
+    .text-link-red:hover {
+      background-color: #B8332A;
+      color: #FFFFFF;
+      border-color: #B8332A;
+    }
+
+    /* ================= 2. 訂閱前常見問題 ================= */
+    .faq-section {
+      margin-bottom: 44px;
+    }
+
+    .faq-section-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #4A3828;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .faq-card {
+      background-color: #FFFFFF;
+      border: 1px solid #EAE2D9;
+      border-radius: 16px;
+      padding: 26px 28px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      box-shadow: 0 4px 12px rgba(74, 56, 40, 0.02);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .faq-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(74, 56, 40, 0.06);
+    }
+
+    .q-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background-color: #FDECEB;
+      color: #B8332A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .faq-content h4 {
+      color: #4A3828;
+      margin-bottom: 8px;
+    }
+
+
+    /* ================= 3. 底部 CTA 行動橫幅 ================= */
+    .cta-banner {
+      background: linear-gradient(135deg, #FFFFFF 0%, #FDF8F3 100%);
+      border: 1px solid #E5D9CC;
+      border-radius: 20px;
+      padding: 32px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: 0 8px 24px rgba(74, 56, 40, 0.04);
+    }
+
+    .cta-text-group h4 {
+      margin-bottom: 6px;
+    }
+
+    .cta-note {
+      display: block;
+    }
+
+    .cta-btn-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+
+      .btn-primary{
+                margin: 0 20px 0 0;
+            }
+
+            .btn-outline{
+                border: 1px solid #ff6464;
+                color: #ff6464;
+
+                &:hover{
+                    background-color: #ff6464;
+                    color: white;
+                }
+            }
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #B8332A;
+      color: #FFFFFF;
+      padding: 13px 28px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(184, 51, 42, 0.25);
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      background-color: #9E2921;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #FFFFFF;
+      color: #B8332A;
+      border: 1.5px solid #B8332A;
+      padding: 11.5px 26px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .btn-outline:hover {
+      background-color: #FDECEB;
+    }
+
+    /* ================= 響應式設計 (RWD) ================= */
+    @media (max-width: 900px) {
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .faq-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 28px 24px;
+      }
+
+      .cta-btn-group {
+        width: 100%;
+        flex-direction: column;
+      }
+
+      .cta-btn-group a {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .feature-main-card {
+        padding: 24px 20px;
+      }
+
+      .dcec-banner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .text-link-red {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+
+
+<style>
+  .plans_modal {
+    width: 92%;
+    max-width: 1140px;
+    margin: 24px auto;
+    padding: 32px 28px !important;
+    background-color: #EFE8E0;
+    border-radius: 24px;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "PingFang TC", sans-serif;
+  }
+
+  .plans_modal_item_area {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .plans_modal_item {
+    background-color: #FFFFFF;
+    padding: 22px 24px;
+    border-radius: 20px;
+    box-sizing: border-box;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .plans_modal_item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(74, 56, 40, 0.08);
+  }
+
+  .plans_modal_item_top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+
+  .plans_modal_item_icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 6px;
+  }
+
+  .plans_modal_item_icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .plans_modal_item_title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .plans_modal_item_title .step-badge {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background-color: #FFFFFF;
+  }
+
+  .plans_modal_item_title p {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .plans_modal_item_desc p {
+    margin: 0;
+    color: #4A3828;
+  }
+
+  /* 橘色系（對應橘色清單板、橘色鉛筆） */
+  .plans_modal_item.item-orange {
+    background-color: rgba(245, 158, 11, 0.14);
+    border: 1.5px solid #D97706;
+  }
+  .plans_modal_item.item-orange .plans_modal_item_title p,
+  .plans_modal_item.item-orange .step-badge {
+    color: #B45309;
+  }
+
+  /* 綠色系（對應綠色書本） */
+  .plans_modal_item.item-green {
+    background-color: rgba(133, 237, 107, 0.16);
+    border: 1.5px solid #3A6F2D;
+  }
+  .plans_modal_item.item-green .plans_modal_item_title p,
+  .plans_modal_item.item-green .step-badge {
+    color: #3A6F2D;
+  }
+
+  /* 紫色系（對應紫色小書人、紫色麥克風） */
+  .plans_modal_item.item-purple {
+    background-color: rgba(139, 92, 246, 0.12);
+    border: 1.5px solid #7C3AED;
+  }
+  .plans_modal_item.item-purple .plans_modal_item_title p,
+  .plans_modal_item.item-purple .step-badge {
+    color: #6D28D9;
+  }
+
+  /* 藍色系（對應藍色長條圖、藍色盾牌） */
+  .plans_modal_item.item-blue {
+    background-color: rgba(59, 130, 246, 0.12);
+    border: 1.5px solid #2563EB;
+  }
+  .plans_modal_item.item-blue .plans_modal_item_title p,
+  .plans_modal_item.item-blue .step-badge {
+    color: #1D4ED8;
+  }
+
+  /* 藍綠色系（對應藍綠對話氣泡） */
+  .plans_modal_item.item-teal {
+    background-color: rgba(20, 184, 166, 0.12);
+    border: 1.5px solid #0D9488;
+  }
+  .plans_modal_item.item-teal .plans_modal_item_title p,
+  .plans_modal_item.item-teal .step-badge {
+    color: #0F766E;
+  }
+
+  /* 手機版單欄顯示 */
+  @media (max-width: 768px) {
+    .plans_modal {
+      padding: 24px 16px !important;
+    }
+    .plans_modal_item_area {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+  }
+</style>
+
+ <style>
+    /* 基礎重置 */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "PingFang TC", sans-serif;
+      color: #4A3828;
+      background-color: #EFE8E0;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    /* 外層區塊容器 */
+    .testimonials-section {
+      background-color: #EFE8E0;
+      padding: 48px 20px;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    /* 雙欄卡片網格 */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    /* 單張心得卡片 */
+    .testimonial-card {
+      background-color: #FFFFFF;
+      border: 1px solid #E5DDD3;
+      border-radius: 16px;
+      padding: 24px 28px;
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(74, 56, 40, 0.06);
+    }
+
+    /* 學生圓形頭像容器 */
+    .student-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background-color: #F6EFE6;
+      border: 1px solid #EAE0D5;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .student-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* 卡片文字內容區 */
+    .testimonial-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 100%;
+    }
+
+    .testimonial-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #4A3828;
+      margin-bottom: 6px;
+    }
+
+    .testimonial-quote {
+      margin-bottom: 12px;
+    }
+
+    .student-meta {
+      margin-top: auto;
+    }
+
+    /* 右下角：查看更多回饋卡片 */
+    .more-feedback-card {
+      background-color: #FAF6F2;
+      border: 1px solid #E5DDD3;
+      border-radius: 16px;
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .more-feedback-card:hover {
+      background-color: #FFFFFF;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(74, 56, 40, 0.06);
+    }
+
+    .more-feedback-card .testimonial-title {
+      margin-bottom: 8px;
+    }
+
+    .more-feedback-card .testimonial-quote {
+      margin-bottom: 14px;
+    }
+
+    .link-more-red {
+      display: inline-flex;
+      align-items: center;
+      color: #B8332A;
+    }
+
+    .link-more-red:hover {
+      opacity: 0.8;
+      transform: translateX(3px);
+    }
+
+    /* 響應式斷點 (RWD) */
+    @media (max-width: 820px) {
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .testimonial-card,
+      .more-feedback-card {
+        padding: 20px 22px;
+      }
+
+      .student-avatar {
+        width: 58px;
+        height: 58px;
+      }
+    }
+  </style>
 
   <!-- my core CSS -->
   <link rel="stylesheet" type="text/css" href="css/SREstyles.css">
+
 </head>
 
 <body>
   <header class="header">
   </header>
+
   <div class="slide slide_index">
+    <img src="image/index/slide.png" alt="" srcset="">
+
+    <div class="actions">
+      <a class="btn btn-primary scrollTo " href="#preview">先試閱一本</a>
+      <a class="btn btn-outline scrollTo" href="#plans">查看訂閱方案</a></div>
+  </div>
+
+  <!-- <div class="slide">
+    <img src="image/photo/slide/slide_plans.jpg" alt="">
+
+    <div class="slide_plans_content">
+      <div class="slide_plans_text">
+        <p>
+          臺師大團隊研發
+        </p>
+        <h3>
+          AI 時代，英文表達能力代表領導能力！
+        </h3>
+
+        <p>
+          告別啞巴英文！SRE全素養讓您學會英文聽說讀寫！
+        </p>
+      </div>
+    </div>
+  </div> -->
+
+  <!-- <div class="slide slide_index">
     <div class="swiper mySwiper_slide">
       <div class="swiper-wrapper">
-
         <div class="swiper-slide">
           <a href="2024SRE-Reading-Contest.html">
             <img src="image/photo/slide/2024SRE-Reading-Contest.png" alt="" srcset="">
@@ -125,918 +997,1487 @@
       <div class="swiper_slide_prev"></div>
 
     </div>
-    <div class="main">
-      <div class="three_item">
-        <a href="#project_modal_1" rel="modal:open" class="project">
-          <div class="project_num">
-            01
-          </div>
-          <div class="project_img">
-            <img src="image/photo/index/index_1.png" alt="">
-          </div>
-          <div class="project_text">
-            <h4>Test Your Level</h4>
-            <p>Have your level precisely tested and receive a personalized report.</p>
-          </div>
-        </a>
-        <a href="#project_modal_2" rel="modal:open" class="project">
-          <div class="project_num">
-            02
-          </div>
-          <div class="project_img">
-            <img src="image/photo/index/index_2.png" alt="">
-          </div>
-          <div class="project_text">
-            <h4>Personalized Booklist</h4>
-            <p>Receive an exclusive reading list best suited for your level.</p>
-          </div>
-        </a>
-        <a href="#project_modal_3" rel="modal:open" class="project">
-          <div class="project_num">
-            03
-          </div>
-          <div class="project_img">
-            <img src="image/photo/index/index_2.png" alt="">
-          </div>
-          <div class="project_text">
-            <h4>Happy Reading!</h4>
-            <p>Play and learn, read and have fun!</p>
-          </div>
-        </a>
-        <a href="#project_modal_4" rel="modal:open" class="project">
-          <div class="project_num">
-            04
-          </div>
-          <div class="project_img">
-            <img src="image/photo/index/index_4_0.png" alt="">
-          </div>
-          <div class="project_text">
-            <h4>從讀到說</h4>
-            <p>以科技化工具 輔助適性學習</p>
-          </div>
-        </a>
-        <a href="#project_modal_5" rel="modal:open" class="project">
-          <div class="project_num">
-            05
-          </div>
-          <div class="project_img">
-            <img src="image/photo/index/index_3.png" alt="">
-          </div>
-          <div class="project_text">
-            <h4>快樂閱讀</h4>
-            <p>寓遊戲於學習 增加閱讀樂趣</p>
-          </div>
-        </a>
+  </div> -->
 
-        <!-- 第一項目彈跳視窗開始 -->
-        <div id="project_modal_1" class="modal book_information_modal">
-          <div class="project_modal">
-            <div class="project_modal_content">
-              <div class="project_information_left">
-                <h4>
-                  能力檢測
-                </h4>
-                <p>
-                  1.提供個人閱讀能力快篩識性測驗<br/>
-                  2.便利省時，短時間就能得知你的閱讀能力<br/>
-                  3.完成後即能看到報表，立即回饋能力分析<br/>
-                </p>
-              </div>
-              <div class="project_information_right">
-                <img src="image/photo/index/modal/01.png" alt="">
-              </div>
-            </div>
-            <div class="book_introduction_top_border">
-              <img src="image/svg/ticket_modal_top.svg" alt="">
-            </div>
-            <div class="book_introduction_left_border">
-              <img src="image/svg/ticket_modal_right.svg" alt="">
-            </div>
-            <div class="book_introduction_right_border">
-              <img src="image/svg/ticket_modal_right.svg" alt="">
-            </div>
-            <div class="book_introduction_bottom_border">
-              <img src="image/svg/ticket_modal_top.svg" alt="">
-            </div>
-          </div>
-          
+  <div class="main index">
 
-          <div class="modal_wave_line modal_wave_line_left">
-            <div class="modal_wave_line_internal">
-            </div>
-          </div>
+    <div class="level_description_area">
+      
 
-          <div class="modal_wave_line modal_wave_line_right">
-            <div class="modal_wave_line_internal">
-            </div>
-          </div>
-        </div>
-        <!-- 第一項目彈跳視窗結束 -->
-
-        <!-- 第二項目彈跳視窗開始 -->
-        <div id="project_modal_2" class="modal book_information_modal">
-          <div class="project_modal">
-            <div class="project_modal_content">
-              <div class="project_information_left">
-                <h4>
-                  分級圖書
-                </h4>
-                <p>
-                  1.依照各年級課綱及能力指標設定各個等級<br/>
-                  2.透過AI將文本難度明確量化為精確客觀的「SRE值」<br/>
-                  3.再根據「SRE適讀年級對照表」，歸至相應級數<br/>
-                </p>
-              </div>
-              <div class="project_information_right">
-                <img src="image/photo/index/modal/02.png" alt="">
-              </div>
-            </div>
-            <div class="book_introduction_top_border">
-              <img src="image/svg/ticket_modal_top.svg" alt="">
-            </div>
-            <div class="book_introduction_left_border">
-              <img src="image/svg/ticket_modal_right.svg" alt="">
-            </div>
-            <div class="book_introduction_right_border">
-              <img src="image/svg/ticket_modal_right.svg" alt="">
-            </div>
-            <div class="book_introduction_bottom_border">
-              <img src="image/svg/ticket_modal_top.svg" alt="">
-            </div>
-          </div>
-          
-
-          <div class="modal_wave_line modal_wave_line_left">
-            <div class="modal_wave_line_internal">
-            </div>
-          </div>
-
-          <div class="modal_wave_line modal_wave_line_right">
-            <div class="modal_wave_line_internal">
-            </div>
-          </div>
-        </div>
-        <!-- 第二項目彈跳視窗結束 -->
-
-        <!-- 第三項目彈跳視窗開始 -->
-        <div id="project_modal_3" class="modal book_information_modal">
-          <div class="project_modal">
-            <div class="project_modal_content">
-              <div class="project_information_left">
-                <h4>
-                  適性書單</h4>
-                <p>
-                  1.精準相應程度書目配對<br/>
-                  2.符合個人閱讀能力<br/>
-                  3.提供客制化推薦書單<br/>
-                </p>
-              </div>
-              <div class="project_information_right">
-                <img src="image/photo/index/modal/03.png" alt="">
-              </div>
-            </div>
-            <div class="book_introduction_top_border">
-              <img src="image/svg/ticket_modal_top.svg" alt="">
-            </div>
-            <div class="book_introduction_left_border">
-              <img src="image/svg/ticket_modal_right.svg" alt="">
-            </div>
-            <div class="book_introduction_right_border">
-              <img src="image/svg/ticket_modal_right.svg" alt="">
-            </div>
-            <div class="book_introduction_bottom_border">
-              <img src="image/svg/ticket_modal_top.svg" alt="">
-            </div>
-          </div>
-          
-
-          <div class="modal_wave_line modal_wave_line_left">
-            <div class="modal_wave_line_internal">
-            </div>
-          </div>
-
-          <div class="modal_wave_line modal_wave_line_right">
-            <div class="modal_wave_line_internal">
-            </div>
-          </div>
-        </div>
-        <!-- 第三項目彈跳視窗結束 -->
-
-        <!-- 第四項目彈跳視窗開始 -->
-        <div id="project_modal_4" class="modal book_information_modal">
-          <div class="project_modal">
-            <div class="project_modal_content">
-              <div class="project_information_left">
-                <h4>
-                  從讀到說
-                </h4>
-                <p>三種閱讀模式，從聽到說，全方位提升英語能力</p>
-                <p>
-                  1.有聲書模式：語音朗讀配合文本閱讀，加深學習印象<br/>
-                  2.純音檔模式：隱藏文本內容，只聽不讀，針對聽力進行練習<br/>
-                  3.口說模式：學生朗讀課文，AI給予即時回饋，一個人也能練習口說<br/>
-                </p>
-              </div>
-              <div class="project_information_right">
-                <img src="image/photo/index/modal/04.png" alt="">
-              </div>
-            </div>
-            <div class="book_introduction_top_border">
-              <img src="image/svg/ticket_modal_top.svg" alt="">
-            </div>
-            <div class="book_introduction_left_border">
-              <img src="image/svg/ticket_modal_right.svg" alt="">
-            </div>
-            <div class="book_introduction_right_border">
-              <img src="image/svg/ticket_modal_right.svg" alt="">
-            </div>
-            <div class="book_introduction_bottom_border">
-              <img src="image/svg/ticket_modal_top.svg" alt="">
-            </div>
-          </div>
-          
-
-          <div class="modal_wave_line modal_wave_line_left">
-            <div class="modal_wave_line_internal">
-            </div>
-          </div>
-
-          <div class="modal_wave_line modal_wave_line_right">
-            <div class="modal_wave_line_internal">
-            </div>
-          </div>
-        </div>
-        <!-- 第四項目彈跳視窗結束 -->
-
-        <!-- 第五項目彈跳視窗開始 -->
-        <div id="project_modal_5" class="modal book_information_modal">
-          <div class="project_modal">
-            <div class="project_modal_content">
-              <div class="project_information_left">
-                <h4>
-                  快樂閱讀
-                </h4>
-                <p>
-                  以遊戲積點解鎖可愛動畫，增加學習動機
-                </p>
-                <p>
-                  1.獎勵機制：<br/>
-                  讀1本書可獲得1枚閱讀獎章<br/>
-                  10枚獎章可以兌換1個樂園動畫<br/>
-                  集滿5個樂園動畫即可「升級」
-                </p>
-              </div>
-              <div class="project_information_right">
-                <img src="image/photo/index/modal/05.png" alt="">
-              </div>
-            </div>
-            <div class="book_introduction_top_border">
-              <img src="image/svg/ticket_modal_top.svg" alt="">
-            </div>
-            <div class="book_introduction_left_border">
-              <img src="image/svg/ticket_modal_right.svg" alt="">
-            </div>
-            <div class="book_introduction_right_border">
-              <img src="image/svg/ticket_modal_right.svg" alt="">
-            </div>
-            <div class="book_introduction_bottom_border">
-              <img src="image/svg/ticket_modal_top.svg" alt="">
-            </div>
-          </div>
-          
-
-          <div class="modal_wave_line modal_wave_line_left">
-            <div class="modal_wave_line_internal">
-            </div>
-          </div>
-
-          <div class="modal_wave_line modal_wave_line_right">
-            <div class="modal_wave_line_internal">
-            </div>
-          </div>
-        </div>
-        <!-- 第五項目彈跳視窗結束 -->
+      <div class="plans_introduce_tittle">
+        <h3>什麼是英語全素養？</h3>
       </div>
 
-      <div class="best_book">
-        <h3>Graded Readers</h3>
-        <div class="swiper mySwiper">
-          <div class="swiper-wrapper">
-            <a href="#book_modal_1" rel="modal:open" class="swiper-slide">
-              <img src="image/index/book-1.jpg" alt="" class="book_img">
-              <div class="audio_icon" title="有聲書"></div>
-              <div class="book_content">
-                <h4>What Can a Long Nose Do?</h4>
-                <div class="value">
-                  <p>SRE：265</p>
-                </div>
+      <p>
+        SRE以英語閱讀為主軸，讓孩子從讀懂內容出發，進一步練習聽懂英語、說出重點並言之有物，也能用學過的句型結構寫出自己的句子。
+        <!-- 讓家長看懂孩子讀完一本書後，如何用英文說出重點、寫下想法。 -->
+      </p>
+
+      <div id="diagram-stage" class="whole_literacy_svg_area">
+
+<!-- 獨立背景咖啡色同心圓裝飾（viewBox 600x600 透明去背） -->
+<svg class="bg-brown-circles" viewBox="0 0 600 600" aria-hidden="true">
+  <!-- 內圈實線 -->
+  <circle class="brown-ring brown-ring--1" cx="300" cy="300" r="155" />
+  <!-- 中圈旋轉虛線 -->
+  <circle class="brown-ring brown-ring--2" cx="300" cy="300" r="215" />
+  <!-- 外圈實線 -->
+  <circle class="brown-ring brown-ring--3" cx="300" cy="300" r="280" />
+</svg>
+
+        <!-- 動態追蹤 SVG 箭頭覆蓋層 -->
+
+        <svg id="arrows-overlay" role="img" aria-label="由適性閱讀延伸至聽、說、寫的動態連接箭頭" viewBox="0 0 600 600">
+          <!-- 1. 連接至「聽」的箭頭 -->
+          <g class="arrow-group" data-arrow="listen">
+            <path id="base-line-listen" class="arrow-base-line" d="M 320.0 155.6 L 320.0 127.6"></path>
+            <path id="base-head-listen" class="arrow-base-head" d="M 326.5 138.9 L 320.0 127.6 L 313.5 138.9"></path>
+            <path id="white-line-listen" class="arrow-white-line" pathLength="100" d="M 320.0 155.6 L 320.0 127.6">
+            </path>
+            <path id="white-head-listen" class="arrow-white-head" d="M 326.5 138.9 L 320.0 127.6 L 313.5 138.9"></path>
+          </g>
+
+          <!-- 2. 連接至「說」的箭頭 -->
+          <g class="arrow-group" data-arrow="speak">
+            <path id="base-line-speak" class="arrow-base-line" d="M 254.2 297.0 L 184.5 355.6"></path>
+            <path id="base-head-speak" class="arrow-base-head" d="M 188.9 343.4 L 184.5 355.6 L 197.3 353.3"></path>
+            <path id="white-line-speak" class="arrow-white-line" pathLength="100" d="M 254.2 297.0 L 184.5 355.6">
+            </path>
+            <path id="white-head-speak" class="arrow-white-head" d="M 188.9 343.4 L 184.5 355.6 L 197.3 353.3"></path>
+          </g>
+
+          <!-- 3. 連接至「寫」的箭頭 -->
+          <g class="arrow-group" data-arrow="write">
+            <path id="base-line-write" class="arrow-base-line" d="M 385.8 296.9 L 455.5 355.6"></path>
+            <path id="base-head-write" class="arrow-base-head" d="M 442.7 353.3 L 455.5 355.6 L 451.1 343.4"></path>
+            <path id="white-line-write" class="arrow-white-line" pathLength="100" d="M 385.8 296.9 L 455.5 355.6">
+            </path>
+            <path id="white-head-write" class="arrow-white-head" d="M 442.7 353.3 L 455.5 355.6 L 451.1 343.4"></path>
+          </g>
+        </svg>
+
+        <!-- 卡片 1：聽 -->
+        <div class="whole_literacy_svg_top_area whole_literacy_card_area">
+          <a href="#whole_literacy_svg_modal_listen" class="whole_literacy_card whole_literacy_card_listen" data-target="listen" rel="modal:open">
+            <div class="whole_literacy_card_top">
+              <div class="whole_literacy_card_top_icon">
+                <p>
+                <i class="fa-solid fa-ear-listen"></i>
+                </p>
               </div>
-            </a>
-
-            <a href="#book_modal_2" rel="modal:open" class="swiper-slide">
-              <img src="image/index/book-2.jpg" alt="" class="book_img">
-              <div class="audio_icon" title="有聲書"></div>
-              <div class="book_content">
-                <h4>Monkey, Monkey, in the Tree</h4>
-                <div class="value">
-                  <p>SRE：215</p>
-                </div>
-              </div>
-            </a>
-
-            <a href="#book_modal_3" rel="modal:open" class="swiper-slide">
-              <img src="image/booklist/SW0007.jpg" alt="" class="book_img">
-              <div class="audio_icon" title="有聲書"></div>
-              <div class="book_content">
-                <h4>A Small Seed with a Big Dream</h4>
-                <div class="value">
-                  <p>SRE：465</p>
-                </div>
-              </div>
-            </a>
-
-            <a href="#book_modal_4" rel="modal:open" class="swiper-slide">
-              <img src="image/booklist/SW0001.jpg" alt="" class="book_img">
-              <div class="audio_icon" title="有聲書"></div>
-              <div class="book_content">
-                <h4>The Life of a Guide Dog</h4>
-                <div class="value">
-                  <p>SRE：565</p>
-                </div>
-              </div>
-            </a>
-
-            <!-- 第一本書彈跳視窗開始 -->
-            <div id="book_modal_1" class="modal book_information_modal">
-              <div class="book_introduction">
-                <div class="book_introduction_left">
-                  <div class="modal_book_img" title="What Can a Long Nose Do?">
-                    <img src="image/index/book-1.jpg" alt="">
-                    <div class="audio_icon" title="有聲書"></div>
-                  </div>
-
-                  <div class="book_introduction_top_border">
-                    <img src="image/svg/ticket_modal_top.svg" alt="">
-                  </div>
-
-                </div>
-
-                <div class="book_introduction_right">
-                  <div class="introduction_content">
-                    <div class="introduction_modal">
-                      <ul>
-                        <li class="introduction active">Information</li>
-                        <li class="vocabulary">Trial content</li>
-                      </ul>
-                    </div>
-
-                    <div class="introduction_item">
-                      <div class="information_content">
-                        <p>
-                          <span>書名：</span>
-                          <span>What Can a Long Nose Do?</span>
-                        </p>
-                        <p>
-                          <span>SRE：</span>
-                          <span>265</span>
-                        </p>
-                        <p>
-                          <span>CEFR：</span>
-                          <span>A1</span>
-                        </p>
-                        <p>
-                          <span>GRADE：</span>
-                          <span>1</span>
-                        </p>
-                      </div>
-                      <div class="vocabulary_content">
-
-                        <p class="trial_paragraph">
-                          <span>．</span>
-                          <span>
-                            A ant
-                          </span>
-                        </p>
-                        <p class="trial_paragraph">
-                          <span>．</span>
-                          <span>
-                            B bee
-                          </span>
-                        </p>
-                        <p class="trial_paragraph">
-                          <span>．</span>
-                          <span>
-                            C cloud
-                          </span>
-                        </p>
-                        <p class="trial_paragraph">
-                          <span>．</span>
-                          <span>
-                            D dew
-                          </span>
-                        </p>
-                        <p class="trial_paragraph">
-                          <span>．</span>
-                          <span>
-                            E egg
-                          </span>
-                        </p>
-                        <br />
-                        <p class="trial_paragraph">
-                          <span>
-                            -ABCD - A Nature Alphabet Book
-                          </span>
-                        </p>
-                      </div>
-
-
-                    </div>
-
-                    <div class="modal_book_button">
-                      <a href="sreadingbookdemo.aspx?b=1&lang=zh-TW">我要閱讀</a>
-                    </div>
-
-                  </div>
-
-                  <div class="book_introduction_left_border">
-                    <img src="image/svg/ticket_modal_right.svg" alt="">
-                  </div>
-                  <div class="book_introduction_right_border">
-                    <img src="image/svg/ticket_modal_right.svg" alt="">
-                  </div>
-                  <div class="book_introduction_bottom_border">
-                    <img src="image/svg/ticket_modal_top.svg" alt="">
-                  </div>
-                </div>
+              <div class="whole_literacy_card_top_text">
+                <p>
+                  聽
+                </p>
               </div>
 
-              <div class="modal_wave_line modal_wave_line_left">
-                <div class="modal_wave_line_internal">
-                </div>
+              <div class="whole_literacy_card_top_right">
+              <span class="card-action-dot card-action-dot--listen">↗</span>
               </div>
 
-              <div class="modal_wave_line modal_wave_line_right">
-                <div class="modal_wave_line_internal">
-                </div>
-              </div>
             </div>
-            <!-- 第一本書彈跳視窗結束 -->
 
-            <!-- 第二本書彈跳視窗開始 -->
-            <div id="book_modal_2" class="modal book_information_modal">
-              <div class="book_introduction">
-                <div class="book_introduction_left">
-                  <div class="modal_book_img" title="Monkey, Monkey, in the Tree">
-                    <img src="image/index/book-2.jpg" alt="">
-                    <div class="audio_icon" title="有聲書"></div>
-                  </div>
-
-                  <div class="book_introduction_top_border">
-                    <img src="image/svg/ticket_modal_top.svg" alt="">
-                  </div>
-                </div>
-
-                <div class="book_introduction_right">
-                  <div class="introduction_content">
-                    <div class="introduction_modal">
-                      <ul>
-                        <li class="introduction active">Information</li>
-                        <li class="vocabulary">Trial content</li>
-                      </ul>
-                    </div>
-
-                    <div class="introduction_item">
-                      <div class="information_content">
-                        <p>
-                          <span>書名：</span>
-                          <span>What Can a Long Nose Do?</span>
-                        </p>
-                        <p>
-                          <span>SRE：</span>
-                          <span>265</span>
-                        </p>
-                        <p>
-                          <span>CEFR：</span>
-                          <span>A1</span>
-                        </p>
-                        <p>
-                          <span>GRADE：</span>
-                          <span>1</span>
-                        </p>
-                      </div>
-                      <div class="vocabulary_content">
-                        <p class="trial_paragraph">
-                          <span>．</span>
-                          <span>
-                            A ant
-                          </span>
-                        </p>
-                        <p class="trial_paragraph">
-                          <span>．</span>
-                          <span>
-                            B bee
-                          </span>
-                        </p>
-                        <p class="trial_paragraph">
-                          <span>．</span>
-                          <span>
-                            C cloud
-                          </span>
-                        </p>
-                        <p class="trial_paragraph">
-                          <span>．</span>
-                          <span>
-                            D dew
-                          </span>
-                        </p>
-                        <p class="trial_paragraph">
-                          <span>．</span>
-                          <span>
-                            E egg
-                          </span>
-                        </p>
-                        <br />
-                        <p class="trial_paragraph">
-                          <span>
-                            -ABCD - A Nature Alphabet Book
-                          </span>
-                        </p>
-                      </div>
-
-
-                    </div>
-
-                    <div class="modal_book_button">
-                      <a href="sreadingbookdemo.aspx?b=1&lang=zh-TW">我要閱讀</a>
-                    </div>
-
-                  </div>
-
-                  <div class="book_introduction_left_border">
-                    <img src="image/svg/ticket_modal_right.svg" alt="">
-                  </div>
-                  <div class="book_introduction_right_border">
-                    <img src="image/svg/ticket_modal_right.svg" alt="">
-                  </div>
-                  <div class="book_introduction_bottom_border">
-                    <img src="image/svg/ticket_modal_top.svg" alt="">
-                  </div>
-                </div>
-              </div>
-
-              <div class="modal_wave_line modal_wave_line_left">
-                <div class="modal_wave_line_internal">
-                </div>
-              </div>
-
-              <div class="modal_wave_line modal_wave_line_right">
-                <div class="modal_wave_line_internal">
-                </div>
-              </div>
+            <div class="whole_literacy_card_center">
+              <p>
+                搭配原聲有聲書邊讀邊聽，自然熟悉英語語調與發音。
+              </p>
             </div>
-            <!-- 第二本書彈跳視窗結束 -->
-
-            <!-- 第三本書彈跳視窗開始 -->
-            <div id="book_modal_3" class="modal book_information_modal">
-              <div class="book_introduction">
-                <div class="book_introduction_left">
-                  <div class="modal_book_img" title="A Small Seed with a Big Dream">
-                    <img src="image/booklist/SW0007.jpg" alt="">
-                    <div class="audio_icon" title="有聲書"></div>
-                  </div>
-
-                  <div class="book_introduction_top_border">
-                    <img src="image/svg/ticket_modal_top.svg" alt="">
-                  </div>
-                </div>
-
-                <div class="book_introduction_right">
-                  <div class="introduction_content">
-                    <div class="introduction_modal">
-                      <ul>
-                        <li class="introduction active">Information</li>
-                        <li class="vocabulary">Trial content</li>
-                      </ul>
-                    </div>
-
-                    <div class="introduction_item">
-                      <div class="information_content">
-                        <p>
-                          <span>書名：</span>
-                          <span>What Can a Long Nose Do?</span>
-                        </p>
-                        <p>
-                          <span>SRE：</span>
-                          <span>265</span>
-                        </p>
-                        <p>
-                          <span>CEFR：</span>
-                          <span>A1</span>
-                        </p>
-                        <p>
-                          <span>GRADE：</span>
-                          <span>2</span>
-                        </p>
-                      </div>
-                      <div class="vocabulary_content">
-                        <p class="trial_paragraph">
-                          <span>．</span>
-                          <span>
-                            Feet
-                          </span>
-                        </p>
-                        <p class="trial_paragraph">
-                          <span>．</span>
-                          <span>
-                            Legs
-                          </span>
-                        </p>
-                        <p class="trial_paragraph">
-                          <span>．</span>
-                          <span>
-                            Knees
-                          </span>
-                        </p>
-                        <p class="trial_paragraph">
-                          <span>．</span>
-                          <span>
-                            Waist
-                          </span>
-                        </p>
-                        <p class="trial_paragraph">
-                          <span>．</span>
-                          <span>
-                            Belly
-                          </span>
-                        </p>
-                        <br />
-                        <p class="trial_paragraph">
-                          <span>
-                            -Body
-                          </span>
-                        </p>
-
-                      </div>
-
-                      <div class="modal_book_button">
-                        <a href="sreadingbookdemo.aspx?b=1&lang=zh-TW">我要閱讀</a>
-                      </div>
-
-                    </div>
-
-                    <div class="book_introduction_left_border">
-                      <img src="image/svg/ticket_modal_right.svg" alt="">
-                    </div>
-                    <div class="book_introduction_right_border">
-                      <img src="image/svg/ticket_modal_right.svg" alt="">
-                    </div>
-                    <div class="book_introduction_bottom_border">
-                      <img src="image/svg/ticket_modal_top.svg" alt="">
-                    </div>
-                  </div>
-                </div>
-
-                <div class="modal_wave_line modal_wave_line_left">
-                  <div class="modal_wave_line_internal">
-                  </div>
-                </div>
-
-                <div class="modal_wave_line modal_wave_line_right">
-                  <div class="modal_wave_line_internal">
-                  </div>
+            <div class="whole_literacy_card_bottom">
+              <div class="whole_literacy_card_tags">
+                <div class="whole_literacy_card_tags_text">
+                  <p>
+                    聽故事
+                  </p>
                 </div>
               </div>
             </div>
 
-            <!-- 第三本書彈跳視窗結束 -->
-
-            <!-- 第四本書彈跳視窗開始 -->
-            <div id="book_modal_4" class="modal book_information_modal">
-              <div class="book_introduction">
-                <div class="book_introduction_left">
-                  <div class="modal_book_img" title="What Can a Long Nose Do?">
-                    <img src="image/booklist/SW0001.jpg" alt="">
-                    <div class="audio_icon" title="有聲書"></div>
-                  </div>
-
-                  <div class="book_introduction_top_border">
-                    <img src="image/svg/ticket_modal_top.svg" alt="">
-                  </div>
-
-                </div>
-
-                <div class="book_introduction_right">
-                  <div class="introduction_content">
-                    <div class="introduction_modal">
-                      <ul>
-                        <li class="introduction active">Information</li>
-                        <li class="vocabulary">Trial content</li>
-                      </ul>
-                    </div>
-
-                    <div class="introduction_item">
-                      <div class="information_content">
-                        <p>
-                          <span>書名：</span>
-                          <span>What Can a Long Nose Do?</span>
-                        </p>
-                        <p>
-                          <span>SRE：</span>
-                          <span>265</span>
-                        </p>
-                        <p>
-                          <span>CEFR：</span>
-                          <span>A1</span>
-                        </p>
-                        <p>
-                          <span>GRADE：</span>
-                          <span>1</span>
-                        </p>
-                      </div>
-                      <div class="vocabulary_content">
-
-                        <p class="trial_paragraph">
-                          <span>．</span>
-                          <span>
-                            A ant
-                          </span>
-                        </p>
-                        <p class="trial_paragraph">
-                          <span>．</span>
-                          <span>
-                            B bee
-                          </span>
-                        </p>
-                        <p class="trial_paragraph">
-                          <span>．</span>
-                          <span>
-                            C cloud
-                          </span>
-                        </p>
-                        <p class="trial_paragraph">
-                          <span>．</span>
-                          <span>
-                            D dew
-                          </span>
-                        </p>
-                        <p class="trial_paragraph">
-                          <span>．</span>
-                          <span>
-                            E egg
-                          </span>
-                        </p>
-                        <br />
-                        <p class="trial_paragraph">
-                          <span>
-                            -ABCD - A Nature Alphabet Book
-                          </span>
-                        </p>
-                      </div>
-
-
-                    </div>
-
-                    <div class="modal_book_button">
-                      <a href="sreadingbookdemo.aspx?b=1&lang=zh-TW">我要閱讀</a>
-                    </div>
-
-                  </div>
-
-                  <div class="book_introduction_left_border">
-                    <img src="image/svg/ticket_modal_right.svg" alt="">
-                  </div>
-                  <div class="book_introduction_right_border">
-                    <img src="image/svg/ticket_modal_right.svg" alt="">
-                  </div>
-                  <div class="book_introduction_bottom_border">
-                    <img src="image/svg/ticket_modal_top.svg" alt="">
-                  </div>
-                </div>
-              </div>
-
-              <div class="modal_wave_line modal_wave_line_left">
-                <div class="modal_wave_line_internal">
-                </div>
-              </div>
-
-              <div class="modal_wave_line modal_wave_line_right">
-                <div class="modal_wave_line_internal">
-                </div>
-              </div>
+            <div class="card-watermark-area">
+              <svg class="card-watermark watermark-listen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+          <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+        </svg>
             </div>
-            <!-- 第四本書彈跳視窗結束 -->
 
+            
+          </a>
+          
+        </div>
+
+        <div class="whole_literacy_svg_center_area">
+          <!-- 中央核心圓圈：適性閱讀 -->
+          <div class="whole_literacy_svg_center">
+            <a href="#whole_literacy_svg_modal_read" id="center-circle" class="whole_literacy_svg_center_text" rel="modal:open">
+              <div class="whole_literacy_svg_center_img">
+                <img src="image/index/whole_bookman.png" alt="">
+              </div>
+              <p>
+                適性閱讀
+              </p>
+            </a>
           </div>
         </div>
-        <div class="swiper-pagination"></div>
+
+        <div class="whole_literacy_svg_bottom_area whole_literacy_card_area">
+          <!-- 卡片 2：說 -->
+           <a href="#whole_literacy_svg_modal_speak" class="whole_literacy_card whole_literacy_card_speak"  data-target="speak" rel="modal:open">
+            <div class="whole_literacy_card_top">
+              <div class="whole_literacy_card_top_icon">
+                <p>
+                <i class="fa-solid fa-microphone-lines"></i>
+                </p>
+              </div>
+              <div class="whole_literacy_card_top_text">
+                <p>
+                  說
+                </p>
+              </div>
+
+              <div class="whole_literacy_card_top_right">
+              <span class="card-action-dot card-action-dot--speak">↗</span>
+              </div>
+            </div>
+
+            <div class="whole_literacy_card_center">
+              <p>
+                錄音跟讀獲得即時回饋，並與 AI 小書人聊繪本主題。
+              </p>
+            </div>
+
+            <div class="whole_literacy_card_bottom">
+              <div class="whole_literacy_card_tags">
+                <div class="whole_literacy_card_tags_text">
+                  <p>
+                    朗讀
+                  </p>
+                </div>
+                <div class="whole_literacy_card_tags_text">
+                  <p>
+                    主題對話
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-watermark-area">
+              <svg class="card-watermark watermark-speak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+            </div>
+           </a>
+
+          <!-- 卡片 3：寫 -->
+            <a href="#whole_literacy_svg_modal_write" class="whole_literacy_card whole_literacy_card_write" data-target="write" rel="modal:open">
+              <div class="whole_literacy_card_top">
+              <div class="whole_literacy_card_top_icon">
+                <p>
+                <i class="fa-solid fa-pencil"></i>
+                </p>
+              </div>
+              <div class="whole_literacy_card_top_text">
+                <p>
+                  寫
+                </p>
+              </div>
+
+              <div class="whole_literacy_card_top_right">
+              <span class="card-action-dot card-action-dot--write">↗</span>
+              </div>
+            </div>
+
+            <div class="whole_literacy_card_center">
+              <p>
+                跟著寫作小書人認識句型，練習造句並即時修正。
+              </p>
+            </div>
+
+            <div class="whole_literacy_card_bottom">
+              <div class="whole_literacy_card_tags">
+                <div class="whole_literacy_card_tags_text">
+                  <p>
+                    運用句型
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-watermark-area">
+              <svg class="card-watermark watermark-write" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path>
+            <line x1="12" y1="21" x2="21" y2="21"></line>
+          </svg>
+            </div>
+            </a>
+        </div>
+
+      </div>
+
+    </div>
+
+     <div class="plans_swiper_area">
+      <div class="plans_introduce_tittle">
+        <h3>
+          從第一本書開始，孩子怎麼學
+        </h3>
+      </div>
+
+      <p>
+        完整學習流程｜從閱讀出發，串聯聽、說、讀、寫
+      </p>
+      <!-- Swiper -->
+    <a href="#plans_modal" class="swiper plans_swiper" rel="modal:open">
+      <div class="swiper-wrapper plans_swiper_wrapper">
+        <div class="swiper-slide plans_swiper_slide">
+          <div class="plans_process_item">
+            <div class="plans_process_item_num">
+              <p>
+                01
+              </p>
+            </div>
+                <div class="plans_process_item_icon">
+                  <img src="image/plans/icon/icon_4.png" alt="">
+                </div>
+                <div class="plans_process_item_text">
+                  <p>
+                    診斷能力測驗
+                  </p>
+                </div>
+              </div>
+
+              <div class="plans_process_arrow">
+                <i class="fa-solid fa-right-long"></i>
+              </div>
+        </div>
+        <div class="swiper-slide plans_swiper_slide">
+          <div class="plans_process_item">
+            <div class="plans_process_item_num">
+              <p>
+                02
+              </p>
+            </div>
+                <div class="plans_process_item_icon">
+                  <img src="image/plans/icon/icon_1.png" alt="">
+                </div>
+                <div class="plans_process_item_text">
+                  <p>
+                    推薦適合讀本
+                  </p>
+                </div>
+              </div>
+
+              <div class="plans_process_arrow">
+                <i class="fa-solid fa-right-long"></i>
+              </div>
+        </div>
+        <div class="swiper-slide plans_swiper_slide">
+          <div class="plans_process_item">
+            <div class="plans_process_item_num">
+              <p>
+                03
+              </p>
+            </div>
+                <div class="plans_process_item_icon">
+                  <img src="image/plans/icon/icon_8.png" alt="">
+                </div>
+                <div class="plans_process_item_text">
+                  <p>
+                    閱讀與理解
+                  </p>
+                </div>
+              </div>
+
+              <div class="plans_process_arrow">
+                <i class="fa-solid fa-right-long"></i>
+              </div>
+        </div>
+        <div class="swiper-slide plans_swiper_slide">
+          <div class="plans_process_item">
+            <div class="plans_process_item_num">
+              <p>
+                04
+              </p>
+            </div>
+                <div class="plans_process_item_icon">
+                  <img src="image/plans/icon/icon_2.png" alt="">
+                </div>
+                <div class="plans_process_item_text">
+                  <p>
+                    開口練習
+                  </p>
+                </div>
+              </div>
+
+              <div class="plans_process_arrow">
+                <i class="fa-solid fa-right-long"></i>
+              </div>
+        </div>
+        <div class="swiper-slide plans_swiper_slide">
+          <div class="plans_process_item">
+            <div class="plans_process_item_num">
+              <p>
+                05
+              </p>
+            </div>
+                <div class="plans_process_item_icon">
+                  <img src="image/plans/icon/icon_6.png" alt="">
+                </div>
+                <div class="plans_process_item_text">
+                  <p>
+                    再次診斷
+                  </p>
+                </div>
+              </div>
+
+              <div class="plans_process_arrow">
+                <i class="fa-solid fa-right-long"></i>
+              </div>
+        </div>
+        <div class="swiper-slide plans_swiper_slide">
+          <div class="plans_process_item">
+            <div class="plans_process_item_num">
+              <p>
+                06
+              </p>
+            </div>
+                <div class="plans_process_item_icon">
+                  <img src="image/plans/icon/icon_3.png" alt="">
+                </div>
+                <div class="plans_process_item_text">
+                  <p>
+                    查看閱讀紀錄
+                  </p>
+                </div>
+              </div>
+
+              <div class="plans_process_arrow">
+                <i class="fa-solid fa-right-long"></i>
+              </div>
+        </div>
+        <div class="swiper-slide plans_swiper_slide">
+          <div class="plans_process_item">
+            <div class="plans_process_item_num">
+              <p>
+                07
+              </p>
+            </div>
+                <div class="plans_process_item_icon">
+                  <img src="image/plans/icon/icon_7.png" alt="">
+                </div>
+                <div class="plans_process_item_text">
+                  <p>
+                    練習寫作
+                  </p>
+                </div>
+              </div>
+
+              <div class="plans_process_arrow">
+                <i class="fa-solid fa-right-long"></i>
+              </div>
+        </div>
+
+        <div class="swiper-slide plans_swiper_slide">
+          <div class="plans_process_item">
+            <div class="plans_process_item_num">
+              <p>
+                08
+              </p>
+            </div>
+                <div class="plans_process_item_icon">
+                  <img src="image/plans/icon/icon_10.png" alt="">
+                </div>
+                <div class="plans_process_item_text">
+                  <p>
+                    輕鬆聊天
+                  </p>
+                </div>
+              </div>
+
+              <div class="plans_process_arrow">
+                <i class="fa-solid fa-right-long"></i>
+              </div>
+        </div>
+
+
+      </div>
+      <div class="swiper-pagination"></div>
+    </a>
+     </div>
+
+       <!-- 區塊一：04 先看讀本試閱 (對應圖二) -->
+        <div id="preview" class="plans_introduce_tittle">
+        <h3>
+          先看讀本試閱
+        </h3>
+      </div>
+
+      <p>
+        先翻一本看看，再依孩子喜歡的主題找更多繪本。
+      </p>
+  <section class="section-wrapper">
+    <div class="container">
+      <!-- 主打讀本卡片 -->
+      <div class="card featured-book-card">
+        <div class="book-thumbs">
+          <div class="thumb-item">
+            <div class="thumb-img-box">
+              <!-- 請替換為實際封面圖檔路徑 -->
+              <img src="image/booklist/NU0001150PC800.jpg" alt="讀本封面">
+            </div>
+            <div class="thumb-caption">讀本封面</div>
+          </div>
+          <div class="thumb-item">
+            <div class="thumb-img-box">
+              <!-- 請替換為實際內頁試閱圖檔路徑 -->
+              <img src="image/booklist/NU0001150P1.jpg" alt="內頁試閱">
+            </div>
+            <div class="thumb-caption">內頁試閱</div>
+          </div>
+        </div>
+
+        <div class="book-info">
+          <div class="book-tag"><p>
+            動物故事
+          </p></div>
+          <h3 class="book-title">What Can a Long Nose Do?</h3>
+          <p class="book-en-desc">Alice is an elephant. She has a long nose.</p>
+          <p class="book-zh-desc">看看大象 Alice 的長鼻子能做什麼。</p>
+
+          <div class="book-action">
+          <a href="https://srenglish.net/ebook/demo.aspx?path=material/NU0001/&lang=zh-TW&booksn=6" class="btn-primary" target="_blank">
+            試閱這一本 →</a>
+        </div>
+        </div>
+
+        
+      </div>
+
+      <!-- 三大主題分類卡片 -->
+      <div class="category-grid">
+        <a href="booklist.html" class="card category-card category-card-one">
+          <div class="cat-icon green">
+            <img src="image/booklist/NU0001150PC800.jpg" alt="">
+          </div>
+          <div>
+            <div class="cat-title">動物故事</div>
+            <div class="cat-link">瀏覽優選書單 →</div>
+          </div>
+        </a>
+
+        <a href="booklist.html" class="card category-card category-card-two">
+          <div class="cat-icon blue">
+            <img src="image/booklist/NU0001150PC800.jpg" alt="">
+          </div>
+          <div>
+            <div class="cat-title">世界文化</div>
+            <div class="cat-link">瀏覽優選書單 →</div>
+          </div>
+        </a>
+
+        <a href="booklist.html" class="card category-card category-card-three">
+          <div class="cat-icon orange">
+            <img src="image/booklist/NU0001150PC800.jpg" alt="">
+          </div>
+          <div>
+            <div class="cat-title">
+              名人傳記</div>
+            <div class="cat-link">
+              瀏覽優選書單 →</div>
+          </div>
+        </a>
       </div>
     </div>
-    <footer>
-    </footer>
-    <script src="js/jquery-3.6.1.min.js"></script>
-    <script src="js/all.js"></script>
+  </section>
+  
+  <div class="plans_introduce_tittle">
+        <h3>
+          用戶真心話
+        </h3>
+      </div>
+  <section class="section-wrapper">
+     <div class="container">
+      <div class="testimonials-grid">
+
+        <!-- 卡片 1：崇德國小 江同學 -->
+        <article class="testimonial-card">
+          <div class="student-avatar">
+            <img src="image/image_1.png" alt="崇德國小 江同學">
+          </div>
+          <div class="testimonial-content">
+            <div>
+              <h3 class="testimonial-title">讀英文像玩遊戲</h3>
+              <p class="testimonial-quote">
+                我覺得在 SRE 邊看書邊學英文，有點像玩遊戲。讀著讀著，就會投入故事裡。
+              </p>
+            </div>
+            <div class="student-meta"><p>
+              崇德國小 江同學
+            </p></div>
+          </div>
+        </article>
+
+        <!-- 卡片 2：大安國小 林同學 -->
+        <article class="testimonial-card">
+          <div class="student-avatar">
+            <img src="image/image_2.png" alt="大安國小 林同學">
+          </div>
+          <div class="testimonial-content">
+            <div>
+              <h3 class="testimonial-title">找到適合自己的書</h3>
+              <p class="testimonial-quote">
+                可以從簡單的讀本開始，也可以挑戰難度更高的書。
+              </p>
+            </div>
+            <div class="student-meta"><p>大安國小 林同學</p></div>
+          </div>
+        </article>
+
+        <!-- 卡片 3：溪口國小 林同學 -->
+        <article class="testimonial-card">
+          <div class="student-avatar">
+            <img src="image/image_3.png" alt="溪口國小 林同學">
+          </div>
+          <div class="testimonial-content">
+            <div>
+              <h3 class="testimonial-title">聽故事，也學發音</h3>
+              <p class="testimonial-quote">
+                聽故事遇到不會念的字，就用有聲書聽聽怎麼念。
+              </p>
+            </div>
+            <div class="student-meta"><p>
+              溪口國小 林同學
+            </p></div>
+          </div>
+        </article>
+
+        <!-- 卡片 4：桃源國中 陳同學 -->
+        <article class="testimonial-card">
+          <div class="student-avatar">
+            <img src="image/image_4.png" alt="桃源國中 陳同學">
+          </div>
+          <div class="testimonial-content">
+            <div>
+              <h3 class="testimonial-title">從閱讀累積寫作素材</h3>
+              <p class="testimonial-quote">
+                多讀書能接觸更多內容，也能為寫作累積素材。
+              </p>
+            </div>
+            <div class="student-meta"><p>桃源國中 陳同學</p></div>
+          </div>
+        </article>
+
+        <!-- 卡片 5：士東國小 陳同學 -->
+        <article class="testimonial-card">
+          <div class="student-avatar">
+            <img src="image/image_5.png" alt="士東國小 陳同學">
+          </div>
+          <div class="testimonial-content">
+            <div>
+              <h3 class="testimonial-title">讀後測驗帶來成就感</h3>
+              <p class="testimonial-quote">
+                讀完就能做小測驗看成果，還喜歡收集印章、看動畫。
+              </p>
+            </div>
+            <div class="student-meta"><p>士東國小 陳同學</p></div>
+          </div>
+        </article>
+
+        <!-- 卡片 6：其他學生及教學現場的老師回饋 -->
+        <div class="more-feedback-card">
+          <h3 class="testimonial-title">其他學生及教學現場的老師回饋</h3>
+          <p class="testimonial-quote">
+            看看學生的閱讀心得，以及老師在課堂上的觀察。
+          </p>
+          <div>
+            <a href="#" class="link-more-red">查看更多回饋 →</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="video_iframe">
+      <video 
+  controls 
+  autoplay 
+  muted 
+  playsinline
+  name="media" 
+  crossorigin="anonymous" 
+  style="width: 100%; height: auto; display: block;">
+  <source src="video/SRE_video.mp4" type="video/mp4">
+</video>
+    </div>
+
+  </section>
+
+     <div id="plans" class="plans_price_area">
+      <div class="plans_introduce_tittle">
+        <h3>
+          選擇適合孩子的訂閱方案
+        </h3>
+      </div>
+
+      <div class="plans_item_area">
+        <div class="plans_item_content">
+          <div class="plans_item_content_item three_month">
+            <div class="plans_item_content_name">
+              <p>
+                探索體驗
+              </p>
+            </div>
+
+            <div class="plans_item_content_tittle">
+              <p>
+                <span>3</span> 個月｜建立閱讀信心
+              </p>
+            </div>
+
+            <div class="plans_item_content_price">
+              <div class="original_price">
+                <h3>
+                  NT$1,999
+                </h3>
+                <p>
+                  (平均每天約22.2元)
+                </p>
+              </div>
+            </div>
+
+            <div class="plans_item_content_caption">
+              <div class="plans_item_content_caption_text">
+                <p>
+                  透過1次DCEC自學診斷，掌握孩子的英文閱讀程度，利用3個月的時間，從適合孩子程度的讀物開始，建立閱讀信心。
+                </p>
+              </div>
+            </div>
+
+            <div class="plans_item_content_btn">
+              <span style="color: #FFF;">
+                註冊登入後進行訂閱
+              </span>
+              <!-- <a href="plan_content.html">
+                立即訂閱
+              </a> -->
+            </div>
+          </div>
+
+          <div class="plans_item_content_item six_month">
+            <div class="plans_item_content_name">
+              <p>
+                持續精進
+              </p>
+            </div>
+
+            <div class="plans_item_content_tittle">
+              <p>
+                <span>6</span> 個月｜養成閱讀習慣
+              </p>
+            </div>
+
+            <div class="plans_item_content_price">
+              <div class="original_price">
+                <h3>
+                  NT$3,499
+                </h3>
+                <p>
+                  (平均每天約19.4元)
+                </p>
+              </div>
+              <!-- <div class="special_offers">
+                <h4>
+                  優惠 XXXX 元
+                </h4>
+              </div> -->
+            </div>
+
+            <div class="plans_item_content_caption">
+              <div class="plans_item_content_caption_text">
+                <p>
+                  透過1次DCEC自學診斷，掌握孩子的閱讀起點，每天不到20元，用一學期的時間，讓英文閱讀融入孩子的日常生活。
+                </p>
+              </div>
+            </div>
+
+            <div class="plans_item_content_btn">
+              <span style="color: #FFF;">
+                註冊登入後進行訂閱
+              </span>
+              <!-- <a href="plan_content.html">
+                立即訂閱
+              </a> -->
+            </div>
+          </div>
+
+          <div class="plans_item_content_item twelve_month">
+            <div class="plans_item_content_name">
+              <p>
+                最推薦
+              </p>
+            </div>
+
+            <div class="plans_item_content_tittle">
+              <p>
+                <span>12</span> 個月｜追蹤閱讀成效
+              </p>
+            </div>
+
+            <div class="plans_item_content_price">
+              <div class="original_price">
+                <h3>
+                  NT$6,990
+                </h3>
+                <p>
+                  (平均每天約19.2元)
+                </p>
+              </div>
+              <!-- <div class="special_offers">
+                <h4>
+                  優惠 XXXX 元
+                </h4>
+              </div> -->
+            </div>
+
+            <div class="plans_item_content_caption">
+              <div class="plans_item_content_caption_text">
+                <p>
+                  一整年的英文問題，搭配2次DCEC自學診斷(前測+後測)，讓家長透過前後測結果，具體了解孩子的閱讀能力變化。
+                </p>
+              </div>
+            </div>
+
+            <div class="plans_item_content_btn">
+              <span style="color: #FFF;">
+                註冊登入後進行訂閱
+              </span>
+              <!-- <a href="plan_content.html">
+                立即訂閱
+              </a> -->
+            </div>
+          </div>
+        </div>
+      </div>
+     </div>
+
+     <div id="preview" class="plans_introduce_tittle">
+        <h3>
+          訂閱方案的學習功能
+        </h3>
+      </div>
+
+     <section class="section-wrapper">
+      <!-- 1. 學習功能介紹卡片 -->
+      <div class="feature-main-card">
+        <div class="features-grid">
+          <!-- 功能一 -->
+          <div class="feature-box">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              </svg>
+            </div>
+            <div class="feature-box-text">
+              <h4>選書與閱讀</h4>
+            <p>900+ 本分級繪本、適性推薦、讀後測驗</p>
+            </div>
+            
+          </div>
+
+          <!-- 功能二 -->
+          <div class="feature-box">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                <line x1="12" y1="19" x2="12" y2="23"></line>
+                <line x1="8" y1="23" x2="16" y2="23"></line>
+              </svg>
+            </div>
+            <div class="feature-box-text">
+              <h4>口說與寫作</h4>
+            <p>朗讀及發音即時回饋、聊天小書人、寫作小書人</p>
+            </div>
+            
+          </div>
+
+          <!-- 功能三 -->
+          <div class="feature-box">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+            </div>
+            <div class="feature-box-text">
+              <h4>查看學習紀錄</h4>
+            <p>閱讀紀錄與報表</p>
+            </div>
+            
+          </div>
+        </div>
+
+        <!-- 測驗提示條 -->
+        <div class="dcec-banner">
+          <div class="dcec-info">
+            <span>適性測驗｜DCEC 可在家完成，約 20～30 分鐘，依個人閱讀速度而異。</span>
+          </div>
+        </div>
+      </div>
+
+      
+
+      <!-- 2. 訂閱前常見問題 -->
+       <div id="preview" class="plans_introduce_tittle">
+        <h3>
+          訂閱前常見問題
+        </h3>
+      </div>
+      <div class="faq-section">
+        <div class="faq-grid">
+          <div class="faq-card">
+            <span class="q-badge">Q</span>
+            <div class="faq-content">
+              <h4>付款後怎麼開始？</h4>
+              <p>付款完成後，請查看通知中的方案使用期間與測驗時程。</p>
+            </div>
+          </div>
+
+          <div class="faq-card">
+            <span class="q-badge">Q</span>
+            <div class="faq-content">
+              <h4>到期會自動續訂嗎？</h4>
+              <p>不會。方案到期後不會自動續訂或扣款。到期前，SRE 會寄出提醒信，並附上續訂折扣碼，若想繼續使用，可在續訂時輸入折扣碼。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. 底部操作行動橫幅 -->
+      <div class="cta-banner">
+        <div class="cta-text-group">
+          <h4>準備好開始孩子的閱讀旅程了嗎？</h4>
+          <span class="cta-note">註冊或登入後即可選購；金額與內容以 SRE 訂閱方案頁為準。</span>
+        </div>
+        <div class="cta-btn-group">
+          <a href="login.html" class="btn-primary">註冊／登入個人會員 →</a>
+          <a href="#" class="btn-outline">聯絡客服諮詢</a>
+        </div>
+      </div>
+
+  </section>
+     
+      
+
+    <div id="whole_literacy_svg_modal_listen" class="modal whole_literacy_svg_modal">
+            <div class="whole_literacy_svg_modal_item_area">
+      <!-- 2. 聽｜有聲書伴讀 -->
+      <section class="whole_literacy_svg_modal_item whole_literacy_svg_modal_item_listen">
+        
+        <div class="whole_literacy_svg_modal_item_top">
+          <div class="whole_literacy_svg_modal_item_icon">
+            <p>
+              <i class="fa-solid fa-ear-listen"></i>
+            </p>
+          </div>
+          <div class="whole_literacy_svg_modal_item_title">
+            <p class="tag-char">聽</p>
+            <p class="divider">｜</p>
+            <p>有聲書伴讀</p>
+          </div>
+        </div>
+        <div class="whole_literacy_svg_modal_item_desc">
+          <p>
+            開啟音檔，讓孩子邊讀邊聽，在享受故事的同時，熟悉英語發音與語調，培養聽力。
+          </p>
+        </div>
+      </section>
+    </div>
+
+
+    </div>
+
+    <div id="whole_literacy_svg_modal_speak" class="modal whole_literacy_svg_modal">
+            <div class="whole_literacy_svg_modal_item_area">
+
+      <!-- 3. 說｜朗讀與主題對話 -->
+      <section class="whole_literacy_svg_modal_item whole_literacy_svg_modal_item_speak">
+        <div class="whole_literacy_svg_modal_item_top">
+          <div class="whole_literacy_svg_modal_item_icon">
+            <p>
+              <i class="fa-solid fa-microphone-lines"></i>
+            </p>
+          </div>
+          <div class="whole_literacy_svg_modal_item_title">
+            <p class="tag-char">說</p>
+            <p class="divider">｜</p>
+            <p>朗讀與主題對話</p>
+          </div>
+        </div>
+        <div class="whole_literacy_svg_modal_item_desc">
+          <p>
+            孩子可以錄下自己的朗讀，參考即時回饋，練習發音，提升口語流暢度。
+
+            <br/>
+
+            還能和聊天小書人用英文聊繪本主題，在互動中學習自然、正確的英語表達方式。
+          </p>
+        </div>
+      </section>
+
+    </div>
+
+
+    </div>
+
+    <div id="whole_literacy_svg_modal_read" class="modal whole_literacy_svg_modal">
+            <div class="whole_literacy_svg_modal_item_area">
+      <!-- 1. 讀｜適性閱讀 -->
+      <section class="whole_literacy_svg_modal_item whole_literacy_svg_modal_item_read">
+        <div class="whole_literacy_svg_modal_item_top">
+          <div class="whole_literacy_svg_modal_item_icon">
+            <p>
+              <i class="fa-brands fa-readme"></i>
+            </p>
+          </div>
+          <div class="whole_literacy_svg_modal_item_title">
+            <p class="tag-char">讀</p>
+            <p class="divider">｜</p>
+            <p>適性閱讀</p>
+          </div>
+        </div>
+        <div class="whole_literacy_svg_modal_item_desc">
+          <p>
+            透過診斷測驗，孩子能了解自己的英文閱讀等級，再依照興趣，從該等級的讀本中挑選喜歡的書，探索世界，學習新知。
+          </p>
+        </div>
+      </section>
+    </div>
+
+
+    </div>
+
+    <div id="whole_literacy_svg_modal_write" class="modal whole_literacy_svg_modal">
+            <div class="whole_literacy_svg_modal_item_area">
+      <!-- 4. 寫｜寫作練習 -->
+      <section class="whole_literacy_svg_modal_item whole_literacy_svg_modal_item_write">
+        <div class="whole_literacy_svg_modal_item_top">
+          <div class="whole_literacy_svg_modal_item_icon">
+            <p>
+              <i class="fa-solid fa-pencil"></i>
+            </p>
+          </div>
+          <div class="whole_literacy_svg_modal_item_title">
+            <p class="tag-char">寫</p>
+            <p class="divider">｜</p>
+            <p>寫作練習</p>
+          </div>
+        </div>
+        <div class="whole_literacy_svg_modal_item_desc">
+          <p>
+            跟著寫作小書人認識英語句型，試著運用相同的句型寫出自己的句子，並根據即時回饋進行修正。
+          </p>
+        </div>
+      </section>
+
+      
+
+    </div>
+
+
+    </div>
+
+    <div id="plans_modal" class="modal plans_modal">
+            <div class="plans_modal_item_area">
+      <!-- 1. 診斷能力測驗 -->
+    <section class="plans_modal_item item-blue">
+      <div class="plans_modal_item_top">
+        <div class="plans_modal_item_icon">
+          <img src="image/plans/icon/icon_4.png" alt="診斷能力測驗">
+        </div>
+        <div class="plans_modal_item_title">
+          <span class="step-badge">01</span>
+          <p>診斷能力測驗</p>
+        </div>
+      </div>
+      <div class="plans_modal_item_desc">
+        <p>
+          透過線上適性診斷測驗（DCEC），精準評估孩子目前的英文閱讀程度與詞彙量，找到最適合的學習起點。
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. 推薦適合讀本 -->
+    <section class="plans_modal_item item-green">
+      <div class="plans_modal_item_top">
+        <div class="plans_modal_item_icon">
+          <img src="image/plans/icon/icon_1.png" alt="推薦適合讀本">
+        </div>
+        <div class="plans_modal_item_title">
+          <span class="step-badge">02</span>
+          <p>推薦適合讀本</p>
+        </div>
+      </div>
+      <div class="plans_modal_item_desc">
+        <p>
+          依據測驗結果與孩子的興趣主題，從 900+ 本分級繪本中智慧推薦難度適中的讀本，讓閱讀更有成就感。
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. 閱讀與理解 -->
+    <section class="plans_modal_item item-purple">
+      <div class="plans_modal_item_top">
+        <div class="plans_modal_item_icon">
+          <img src="image/plans/icon/icon_8.png" alt="閱讀與理解">
+        </div>
+        <div class="plans_modal_item_title">
+          <span class="step-badge">03</span>
+          <p>閱讀與理解</p>
+        </div>
+      </div>
+      <div class="plans_modal_item_desc">
+        <p>
+          搭配有聲書伴讀邊聽邊讀，熟悉道地語調；讀完後透過互動式讀後測驗，確認孩子真正理解故事內容。
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. 開口練習 -->
+    <section class="plans_modal_item item-purple">
+      <div class="plans_modal_item_top">
+        <div class="plans_modal_item_icon">
+          <img src="image/plans/icon/icon_2.png" alt="開口練習">
+        </div>
+        <div class="plans_modal_item_title">
+          <span class="step-badge">04</span>
+          <p>開口練習</p>
+        </div>
+      </div>
+      <div class="plans_modal_item_desc">
+        <p>
+          孩子可以錄下自己的朗讀聲音，透過即時發音回饋修正語調與細節，循序漸進提升口語流暢度與自信。
+        </p>
+      </div>
+    </section>
+
+    <!-- 5. 再次診斷 -->
+    <section class="plans_modal_item item-blue">
+      <div class="plans_modal_item_top">
+        <div class="plans_modal_item_icon">
+          <img src="image/plans/icon/icon_6.png" alt="再次診斷">
+        </div>
+        <div class="plans_modal_item_title">
+          <span class="step-badge">05</span>
+          <p>再次診斷</p>
+        </div>
+      </div>
+      <div class="plans_modal_item_desc">
+        <p>
+          累積一定閱讀量後再次進行能力診斷，具體看見孩子的程度提升，並自動銜接下一階段的進階讀本。
+        </p>
+      </div>
+    </section>
+
+    <!-- 6. 查看閱讀紀錄 -->
+    <section class="plans_modal_item item-orange">
+      <div class="plans_modal_item_top">
+        <div class="plans_modal_item_icon">
+          <img src="image/plans/icon/icon_3.png" alt="查看閱讀紀錄">
+        </div>
+        <div class="plans_modal_item_title">
+          <span class="step-badge">06</span>
+          <p>查看閱讀紀錄</p>
+        </div>
+      </div>
+      <div class="plans_modal_item_desc">
+        <p>
+          完整記錄每一本讀過的繪本、測驗成績與聽說寫練習軌跡，家長與孩子都能隨時透過視覺化報表掌握進度。
+        </p>
+      </div>
+    </section>
+
+    <!-- 7. 練習寫作 -->
+    <section class="plans_modal_item item-orange">
+      <div class="plans_modal_item_top">
+        <div class="plans_modal_item_icon">
+          <img src="image/plans/icon/icon_7.png" alt="練習寫作">
+        </div>
+        <div class="plans_modal_item_title">
+          <span class="step-badge">07</span>
+          <p>練習寫作</p>
+        </div>
+      </div>
+      <div class="plans_modal_item_desc">
+        <p>
+          跟著「寫作小書人」認識讀本中的實用句型，試著造出屬於自己的英文句子，並依據即時回饋進行修正。
+        </p>
+      </div>
+    </section>
+
+    <!-- 8. 輕鬆聊天 -->
+    <section class="plans_modal_item item-teal">
+      <div class="plans_modal_item_top">
+        <div class="plans_modal_item_icon">
+          <img src="image/plans/icon/icon_10.png" alt="輕鬆聊天">
+        </div>
+        <div class="plans_modal_item_title">
+          <span class="step-badge">08</span>
+          <p>輕鬆聊天</p>
+        </div>
+      </div>
+      <div class="plans_modal_item_desc">
+        <p>
+          和「聊天小書人」用英文聊聊剛讀完的繪本主題，在輕鬆無壓力的互動對話中，學會自然、正確的英語表達。
+        </p>
+      </div>
+    </section>
+
+    
+
+    
+
+    
+    </div>
+
+
+    </div>
+
+  </div>
+
+
+  <footer>
+  </footer>
+  <script src="js/jquery-3.6.1.min.js"></script>
+  <script src="js/all3.js"></script>
 
     <!-- this page widgets JS -->
-    <!-- modal -->
-    <script src="js/jquery.modal.min.js"></script>
-    <!-- swiper -->
-    <script src="js/swiper-bundle.min.12.2.0.js"></script>
-    <!-- fontawesome -->
-    <script src="js/fontawesome-free-6.1.1.min.js"></script>
+  <script src="js/fontawesome-free-6.1.1.min.js"></script>
 
-    <script>
-      $(document).ready(function () {
-        $("header").load("header.html", function () {});
-        $("footer").load("footer.html", function () {});
-      });
-    </script>
+  <!-- this page widgets JS -->
+  <!-- modal -->
+  <script src="js/jquery.modal.min.js"></script>
+  <!-- swiper -->
+  <script src="js/swiper-bundle.min.12.2.0.js"></script>
+  <!-- fontawesome -->
+  <script src="js/fontawesome-free-6.1.1.min.js"></script>
 
-    <script>
-      var swiper = new Swiper(".mySwiper", {
+  <script>
+    $(document).ready(function () {
+      $("header").load("header.html", function () {});
+      $("footer").load("footer.html", function () {});
+    });
+  </script>
 
-        autoplay: true,
-        spaceBetween: 40,
-        loop: true,
-        pagination: {
-          el: ".swiper-pagination",
-          clickable: true,
+  <!-- <script>
+    var swiper = new Swiper(".mySwiper", {
+
+      autoplay: true,
+      spaceBetween: 40,
+      loop: true,
+      pagination: {
+        el: ".swiper-pagination",
+        clickable: true,
+      },
+      navigation: {
+        nextEl: ".swiper-button-next",
+        prevEl: ".swiper-button-prev",
+      },
+      scrollbar: {
+        el: ".swiper-scrollbar",
+        draggable: true,
+      },
+      breakpoints: {
+        // when window width is >= 320px
+        320: {
+          slidesPerView: 2,
         },
-        navigation: {
-          nextEl: ".swiper-button-next",
-          prevEl: ".swiper-button-prev",
+        768: {
+          slidesPerView: 3,
         },
-        scrollbar: {
-          el: ".swiper-scrollbar",
-          draggable: true,
-        },
-        breakpoints: {
-          // when window width is >= 320px
-          320: {
-            slidesPerView: 2,
-          },
-          768: {
-            slidesPerView: 3,
-          },
-          1400: {
-            slidesPerView: 4,
-            loop: false,
-          }
+        1400: {
+          slidesPerView: 4,
+          loop: false,
         }
-      });
-    </script>
-    <script>
-      var swiper_slide = new Swiper(".mySwiper_slide", {
+      }
+    });
+  </script> -->
 
-        loop: true,
-        navigation: true,
-        autoplay: {
-          delay: 8000,
-          disableOnInteraction: false
-        },
-        navigation: {
-          nextEl: ".swiper_slide_next",
-          prevEl: ".swiper_slide_prev",
-        },
-        scrollbar: {
-          el: ".swiper-scrollbar",
-          draggable: true,
-        },
+  <script>
+    var swiper_slide = new Swiper(".mySwiper_slide", {
 
-      });
-    </script>
+      loop: true,
+      navigation: true,
+      autoplay: {
+        delay: 8000,
+        disableOnInteraction: false
+      },
+      navigation: {
+        nextEl: ".swiper_slide_next",
+        prevEl: ".swiper_slide_prev",
+      },
+      scrollbar: {
+        el: ".swiper-scrollbar",
+        draggable: true,
+      },
 
-    <script>
+    });
+  </script>
+
+  <script>
+    $('.vocabulary_content').hide();
+    $('li.introduction').click(function () {
+      $('.introduction_modal ul li').removeClass('active');
+      $('.introduction_modal ul li.introduction').addClass('active');
       $('.vocabulary_content').hide();
-      $('li.introduction').click(function () {
-        $('.introduction_modal ul li').removeClass('active');
-        $('.introduction_modal ul li.introduction').addClass('active');
-        $('.vocabulary_content').hide();
-        $('.information_content').show();
-      });
-      $('.introduction_modal ul li.vocabulary').click(function () {
-        $('.introduction_modal ul li').removeClass('active');
-        $('.introduction_modal ul li.vocabulary').addClass('active');
-        $('.information_content').hide();
-        $('.vocabulary_content').show();
-      });
-    </script>
+      $('.information_content').show();
+    });
+    $('.introduction_modal ul li.vocabulary').click(function () {
+      $('.introduction_modal ul li').removeClass('active');
+      $('.introduction_modal ul li.vocabulary').addClass('active');
+      $('.information_content').hide();
+      $('.vocabulary_content').show();
+    });
+  </script>
 
-    <!-- 書本圖片高度設定 -->
-    <script>
-      $(document).ready(function () {
+  <!-- 書本圖片高度設定 -->
+  <script>
+    $(document).ready(function () {
+      bookWidth = $(".book_img").width();
+      $(".book_img").css({
+        "max-height": bookWidth
+      });
+
+      $(window).resize(function () {
         bookWidth = $(".book_img").width();
         $(".book_img").css({
           "max-height": bookWidth
         });
-  
-        $(window).resize(function () {
-          bookWidth = $(".book_img").width();
-          $(".book_img").css({
-            "max-height": bookWidth
-          });
-        });
       });
+    });
+  </script>
+
+
+<!-- 適性閱讀三角動態 -->
+  <script>
+    (function () {
+      const stage = document.getElementById('diagram-stage');
+      const svg = document.getElementById('arrows-overlay');
+      const centerCircle = document.getElementById('center-circle');
+      const targets = ['listen', 'speak', 'write'];
+
+    function alignArrowsToCards() {
+      if (!stage || !svg || !centerCircle) return;
+
+      const stageRect = stage.getBoundingClientRect();
+      const width = stageRect.width;
+      const height = stageRect.height;
+      if (!width || !height) return;
+
+      // 1. 讓 SVG viewBox 與容器實際像素尺寸 1:1 同步
+      svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+
+      // 2. 取得中央圓圈的圓心與半徑
+      const circleRect = centerCircle.getBoundingClientRect();
+      const cx = (circleRect.left - stageRect.left) + circleRect.width / 2;
+      const cy = (circleRect.top - stageRect.top) + circleRect.height / 2;
+      const radius = circleRect.width / 2;
+
+      const startGap = 10; // 箭頭尾巴距離圓圈的留白 (px)
+      const endGap = 10;   // 箭頭尖端距離卡片邊框的留白 (px)
+      const r1 = radius + startGap;
+
+      targets.forEach((key) => {
+        const card = stage.querySelector(`.whole_literacy_card[data-target="${key}"]`);
+        if (!card) return;
+
+        const cardRect = card.getBoundingClientRect();
+
+        // 卡片中心點相對於 #diagram-stage 的座標
+        const tx = (cardRect.left - stageRect.left) + cardRect.width / 2;
+        const ty = (cardRect.top - stageRect.top) + cardRect.height / 2;
+
+        // 加上安全留白後的卡片半寬與半高
+        const halfW = cardRect.width / 2 + endGap;
+        const halfH = cardRect.height / 2 + endGap;
+
+        // 計算由圓心指向卡片中心的單位向量與角度
+        const dx = tx - cx;
+        const dy = ty - cy;
+        const dist = Math.hypot(dx, dy);
+        if (dist === 0) return;
+
+        const ux = dx / dist;
+        const uy = dy / dist;
+        const rad = Math.atan2(uy, ux);
+
+        // 3. 起點：圓圈外緣 + startGap
+        const x1 = cx + r1 * ux;
+        const y1 = cy + r1 * uy;
+
+        // 4. 終點：計算射線與卡片外框（含 endGap）的精準交點
+        const tX = ux !== 0 ? halfW / Math.abs(ux) : Infinity;
+        const tY = uy !== 0 ? halfH / Math.abs(uy) : Infinity;
+        const tBack = Math.min(tX, tY);
+
+        const x2 = tx - tBack * ux;
+        const y2 = ty - tBack * uy;
+
+        // 5. 計算箭頭兩翼座標
+        const headLen = 13;
+        const spread = Math.PI / 6; // 30度展開角
+        const lx = x2 - headLen * Math.cos(rad - spread);
+        const ly = y2 - headLen * Math.sin(rad - spread);
+        const rx = x2 - headLen * Math.cos(rad + spread);
+        const ry = y2 - headLen * Math.sin(rad + spread);
+
+        const lineD = `M ${x1.toFixed(1)} ${y1.toFixed(1)} L ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+        const headD = `M ${lx.toFixed(1)} ${ly.toFixed(1)} L ${x2.toFixed(1)} ${y2.toFixed(1)} L ${rx.toFixed(1)} ${ry.toFixed(1)}`;
+
+        // 同步更新底色層與白色生長層路徑
+        document.getElementById(`base-line-${key}`)?.setAttribute('d', lineD);
+        document.getElementById(`white-line-${key}`)?.setAttribute('d', lineD);
+        document.getElementById(`base-head-${key}`)?.setAttribute('d', headD);
+        document.getElementById(`white-head-${key}`)?.setAttribute('d', headD);
+      });
+    }
+
+    // 監聽容器與視窗尺寸變化（含 RWD 斷點切換）
+    const observer = new ResizeObserver(alignArrowsToCards);
+    observer.observe(stage);
+    window.addEventListener('resize', alignArrowsToCards);
+
+    // 等網頁字型載入完成後再校準一次，避免卡片高度微調造成偏差
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(alignArrowsToCards);
+    }
+    alignArrowsToCards();
+  })();
+</script>
+
+<!-- 學習流程動態 -->
+    <script>
+const slides = document.querySelectorAll('.plans_swiper .plans_swiper_slide');
+const desktopQuery = window.matchMedia('(min-width: 1200px)');
+
+let swiperInstance = null;
+let desktopTimer = null;
+let currentIndex = 0;
+
+function setActiveSlide(index) {
+  currentIndex = index;
+  slides.forEach((slide, i) => {
+    slide.classList.toggle('swiper-slide-active', i === currentIndex);
+  });
+}
+
+function startDesktopActiveLoop() {
+  stopDesktopActiveLoop();
+  setActiveSlide(currentIndex);
+
+  desktopTimer = setInterval(() => {
+    const nextIndex = (currentIndex + 1) % slides.length;
+    setActiveSlide(nextIndex);
+  }, 2000); // 每 2 秒依序切換到下一張（1 → 2 → ... → 7 → 1）
+}
+
+function stopDesktopActiveLoop() {
+  if (desktopTimer) {
+    clearInterval(desktopTimer);
+    desktopTimer = null;
+  }
+  slides.forEach((slide) => slide.classList.remove('swiper-slide-active'));
+}
+
+function handleViewportChange(e) {
+  if (e.matches) {
+    // 1200px 以上：銷毀 Swiper 避免內部狀態干擾，直接依序切換 swiper-slide-active
+    if (swiperInstance) {
+      swiperInstance.destroy(true, true);
+      swiperInstance = null;
+    }
+    startDesktopActiveLoop();
+  } else {
+    // 1200px 以下：停止計時器，恢復一般 Swiper 滑動（若小螢幕不需 Swiper 可刪除這個 else 區塊）
+    stopDesktopActiveLoop();
+    if (!swiperInstance) {
+      swiperInstance = new Swiper('.plans_swiper', {
+        slidesPerView: 1.5,
+        centeredSlides: true,
+        rewind: true,
+        autoplay: {
+          delay: 2000,
+          disableOnInteraction: false,
+        },
+        breakpoints: {
+          768: {
+            slidesPerView: 3,
+            spaceBetween: 16,
+          },
+        },
+      });
+    }
+  }
+}
+
+// 選用：1200px 以上點擊任一張卡片時，直接切換 active 並重新計算 2 秒間隔
+slides.forEach((slide, index) => {
+  slide.addEventListener('click', () => {
+    if (desktopQuery.matches) {
+      setActiveSlide(index);
+      startDesktopActiveLoop();
+    }
+  });
+});
+
+// 初始化與監聽視窗跨越 1200px 時自動切換模式
+handleViewportChange(desktopQuery);
+desktopQuery.addEventListener('change', handleViewportChange);
+
     </script>
+
+    <script>
+  var swiper_video = new Swiper(".swiper_video", {
+      slidesPerView: 1,
+      spaceBetween: 30,
+      loop: true,
+      navigation: {
+        nextEl: ".swiper_video_next",
+        prevEl: ".swiper_video_prev",
+      },
+      pagination: {
+        el: ".swiper_video_pagination",
+        dynamicBullets: true,
+      },
+      breakpoints: {
+        768: {
+          slidesPerView: 2,
+        },
+        1200: {
+          slidesPerView: 3,
+        }
+      }
+    });
+  </script>
+
+
+
+<script>
+    $(".scrollTo").click(function (e) {
+  e.preventDefault();
+  var target = $(this).attr("href");
+
+  if ($(target).length) {
+    $("html, body").animate({
+      scrollTop: $(target).offset().top
+    }, 500);
+  }
+});
+  </script>
+
+
+
+
 </body>
 
 </html>
