@@ -608,6 +608,7 @@ header nav .menu .menu_pagination li.li_login a {
   width: auto;
   padding: 10px 40px;
   background-color: #00a7e5;
+  border: 1px solid #00a7e5;
   border-radius: 50px;
 }
 header nav .menu .menu_pagination li.li_login a span {
@@ -616,10 +617,33 @@ header nav .menu .menu_pagination li.li_login a span {
 header nav .menu .menu_pagination li.li_login::before, header nav .menu .menu_pagination li.li_login::after {
   display: none;
 }
-header nav .menu .menu_pagination li.li_login:hover a {
+header nav .menu .menu_pagination li.li_login.login_actions {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+}
+header nav .menu .menu_pagination li.li_login.login_actions a.student_login {
+  margin: 0 0 10px 0;
+}
+header nav .menu .menu_pagination li.li_login.login_actions a.student_login span {
+  color: #fff;
+}
+header nav .menu .menu_pagination li.li_login.login_actions a.student_login:hover {
+  border-color: #262626;
   background-color: #262626;
 }
-header nav .menu .menu_pagination li.li_login:hover a span {
+header nav .menu .menu_pagination li.li_login.login_actions a.teacher_login {
+  margin: 10px 0 0 0;
+  background-color: #fff;
+}
+header nav .menu .menu_pagination li.li_login.login_actions a.teacher_login span {
+  color: #00a7e5;
+}
+header nav .menu .menu_pagination li.li_login.login_actions a.teacher_login:hover {
+  border-color: #262626;
+  background-color: #262626;
+}
+header nav .menu .menu_pagination li.li_login.login_actions a.teacher_login:hover span {
   color: #fff;
 }
 header nav .menu .menu_pagination li::before {
@@ -734,6 +758,17 @@ header.open nav::after {
   --transition-timing-function: cubic-bezier(.3, 1, .3, 1);
 }
 
+@media screen and (min-width: 500px) {
+  header nav .menu .menu_pagination li.li_login.login_actions {
+    flex-direction: row;
+  }
+  header nav .menu .menu_pagination li.li_login.login_actions a.student_login {
+    margin: 0 10px 0 0;
+  }
+  header nav .menu .menu_pagination li.li_login.login_actions a.teacher_login {
+    margin: 0 0 0 10px;
+  }
+}
 @media screen and (min-width: 768px) {
   header nav .menu .menu_pagination li a .menu_icon {
     font-size: 25px;
@@ -741,13 +776,20 @@ header.open nav::after {
 }
 @media screen and (min-width: 992px) {
   header {
-    align-items: center;
+    justify-content: center;
     padding: 0 20px;
   }
   header .header_logo {
-    width: 20%;
-    max-width: 300px;
-    padding: 20px 0;
+    position: absolute;
+    height: 55px;
+    margin: 20px auto 0;
+    width: auto;
+    max-width: none;
+    padding: 0;
+  }
+  header .header_logo img {
+    width: auto;
+    height: 55px;
   }
   header .toggle {
     display: none;
@@ -769,14 +811,15 @@ header.open nav::after {
     margin: 5px auto 0;
   }
   header nav {
-    width: 80%;
+    width: 100%;
     display: block;
     transform: translate(0, 0);
   }
   header nav .menu {
     display: flex;
-    justify-content: flex-end;
-    padding: 0;
+    justify-content: center;
+    margin: 0 auto 20px;
+    padding: 85px 0 0;
     height: auto;
     overflow: initial;
   }
@@ -785,8 +828,23 @@ header.open nav::after {
     justify-content: flex-end;
     align-items: center;
   }
+  header nav .menu .menu_pagination li.li_login {
+    margin: 0 auto;
+  }
   header nav .menu .menu_pagination li.li_login a {
     padding: 10px 25px;
+  }
+  header nav .menu .menu_pagination li.li_login.login_actions {
+    position: absolute;
+    top: 47.5px;
+    right: 0;
+    transform: translate(0, -50%);
+  }
+  header nav .menu .menu_pagination li.li_login.login_actions a.student_login {
+    margin: 0 5px 0 0;
+  }
+  header nav .menu .menu_pagination li.li_login.login_actions a.teacher_login {
+    margin: 0 0 0 5px;
   }
   header nav .menu .menu_pagination li::before {
     display: none;
@@ -842,8 +900,20 @@ header.open nav::after {
   }
 }
 @media screen and (min-width: 1400px) {
+  header .header_logo {
+    height: 70px;
+  }
+  header .header_logo img {
+    height: 70px;
+  }
+  header nav .menu {
+    padding: 100px 0 0;
+  }
   header nav .menu .menu_pagination li.li_login a {
     padding: 10px 40px;
+  }
+  header nav .menu .menu_pagination li.li_login.login_actions {
+    top: 55px;
   }
   header nav .menu .menu_pagination li a {
     padding: 20px 10px;
@@ -1855,6 +1925,34 @@ body .main .main_content .main_content_item.category_content .category_content_i
 }
 body .main .main_content .main_content_item.category_content .category_content_item_area .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_text_list_content .results_table .table tbody tr td:nth-child(3) {
   width: 25%;
+}
+body .main .main_content .main_content_item.category_content .category_content_item_area .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_text_list_content .results_table.awards_table .awards_table_grid {
+  min-width: 790px;
+  table-layout: fixed;
+}
+body .main .main_content .main_content_item.category_content .category_content_item_area .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_text_list_content .results_table.awards_table .awards_table_grid thead td,
+body .main .main_content .main_content_item.category_content .category_content_item_area .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_text_list_content .results_table.awards_table .awards_table_grid tbody td {
+  padding: 10px 12px;
+  vertical-align: middle;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: normal;
+}
+body .main .main_content .main_content_item.category_content .category_content_item_area .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_text_list_content .results_table.awards_table .awards_table_grid thead td:nth-child(1),
+body .main .main_content .main_content_item.category_content .category_content_item_area .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_text_list_content .results_table.awards_table .awards_table_grid tbody td:nth-child(1) {
+  width: 18%;
+}
+body .main .main_content .main_content_item.category_content .category_content_item_area .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_text_list_content .results_table.awards_table .awards_table_grid thead td :nth-child(2),
+body .main .main_content .main_content_item.category_content .category_content_item_area .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_text_list_content .results_table.awards_table .awards_table_grid tbody td :nth-child(2) {
+  width: 32%;
+}
+body .main .main_content .main_content_item.category_content .category_content_item_area .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_text_list_content .results_table.awards_table .awards_table_grid thead td :nth-child(3),
+body .main .main_content .main_content_item.category_content .category_content_item_area .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_text_list_content .results_table.awards_table .awards_table_grid tbody td :nth-child(3) {
+  width: 20%;
+}
+body .main .main_content .main_content_item.category_content .category_content_item_area .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_text_list_content .results_table.awards_table .awards_table_grid thead td :nth-child(4),
+body .main .main_content .main_content_item.category_content .category_content_item_area .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_text_list_content .results_table.awards_table .awards_table_grid tbody td :nth-child(4) {
+  width: 30%;
 }
 body .main .main_content .main_content_item.category_content .category_content_item_area .category_content_item .category_content_item_project_information .project_information_text .project_information_text_list .project_information_text_list_content .main_color {
   color: #00a7e5;

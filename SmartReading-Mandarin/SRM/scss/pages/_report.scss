@@ -18,11 +18,18 @@
             margin-bottom: 80px;
 
             .dacclogo-information {
+                flex-direction: column;
+                align-items: center;
+                box-shadow: 1px 1px 5px #4b4b4b45;
+                border-radius: 16px;
+                position: relative;
                 width: 65%;
                 justify-content: center;
                 padding: 0px;
                 overflow: hidden;
                 background-color: #6b6299;
+                display: flex;
+
 
                 .dacclogo-information-top {
                     display: flex;
@@ -56,6 +63,7 @@
                         font-size: 65px;
                         width: 283px;
                         word-wrap: break-word;
+                        margin-bottom: 0px;
                     }
 
                     .dacc-introduce-text {
@@ -63,6 +71,7 @@
 
                         h3 {
                             color: #fff;
+                            margin-bottom: 0;
                         }
 
                         p {
@@ -90,6 +99,11 @@
             }
 
             .dacctest {
+                display: flex;
+                flex-direction: column;
+                box-shadow: 1px 1px 5px #4b4b4b45;
+                border-radius: 16px;
+                position: relative;
                 width: 35%;
                 margin-left: 0px;
                 padding: 0px;
@@ -140,8 +154,15 @@
         }
 
         .daccPage-DACC__chart {
-            display: none;
-            background-color: c.$body_bg;
+            background-color: #F7F7F7;
+            width: 80%;
+
+            h3 {
+                width: 100%;
+                margin: 10px auto;
+                text-align: center;
+                font-size: 23px;
+            }
 
             .data-page-scroll {
                 overflow-x: scroll;
@@ -152,49 +173,36 @@
             }
 
             .table {
+                border-collapse: collapse;
+                border-color: white;
+
+                thead {
+                    vertical-align: middle;
+                }
+
+                thead,
+                tbody,
+                tfoot,
+                tr,
+                td,
+                th {
+                    vertical-align: middle !important;
+                    border-color: inherit !important;
+                    border-style: none !important;
+                }
+
+                p {
+                    margin-bottom: 0 !important;
+                }
+
                 &.table-bordered {
                     &.daccPage-DACC__table {
                         min-width: 1130px;
                         margin: 0 auto;
 
-                        tbody {
-                            tr {
-                                height: 60px;
-                                background-color: c.$white;
-
-                                td {
-                                    border-color: c.$body_bg;
-                                    padding: 0px 10px;
-
-                                    .dacc-icon-times {
-                                        display: inline-block;
-                                        background-color: #fffcfb;
-                                        border: 1px solid #c6c6c6;
-                                        width: 22px;
-                                        height: 22px;
-                                        line-height: 18px;
-                                        border-radius: 50%;
-                                      }
-
-                                    button {
-                                        color: c.$white;
-                                        border-radius: 10px;
-                                        padding: 5px 15px;
-                                        margin: 15px auto;
-                                        text-align: center;
-                                        background-color: c.$main_color;
-
-                                        p {
-                                            color: c.$white;
-                                        }
-                                    }
-                                }
-                            }
-                        }
-
                         thead {
                             tr {
-                                background-color: c.$body_bg;
+                                background-color: #F2F2F2;
 
                                 &:nth-child(1) {
                                     td {
@@ -228,6 +236,41 @@
                                             }
                                         }
 
+                                    }
+                                }
+                            }
+                        }
+
+                        tbody {
+                            tr {
+                                height: 60px;
+                                background-color: c.$white;
+
+                                td {
+                                    border-color: c.$body_bg;
+                                    padding: 0px 10px;
+
+                                    .dacc-icon-times {
+                                        display: inline-block;
+                                        background-color: #fffcfb;
+                                        border: 1px solid #c6c6c6;
+                                        width: 22px;
+                                        height: 22px;
+                                        line-height: 18px;
+                                        border-radius: 50%;
+                                    }
+
+                                    button {
+                                        color: c.$white;
+                                        border-radius: 10px;
+                                        padding: 5px 15px;
+                                        margin: 15px auto;
+                                        text-align: center;
+                                        background-color: c.$main_color;
+
+                                        p {
+                                            color: c.$white;
+                                        }
                                     }
                                 }
                             }
@@ -303,9 +346,9 @@
                         color: c.$grey;
                         width: 70px;
                         padding-left: 5px;
-                      }
-                      
-                      .chart-dimensions-y {
+                    }
+
+                    .chart-dimensions-y {
                         position: absolute;
                         z-index: 3;
                         top: -30px;
@@ -315,9 +358,9 @@
                         width: 70px;
                         text-align: right;
                         padding-right: 10px;
-                      }
+                    }
 
-                      .chart-dimensions-label {
+                    .chart-dimensions-label {
                         position: absolute;
                         z-index: 3;
                         top: -25px;
@@ -330,9 +373,9 @@
                             display: inline-block;
                             width: 20%;
                             text-align: center;
-                          }
-                      }
-                  }
+                        }
+                    }
+                }
             }
 
             .daccPage-DACC__chart-overall {
@@ -374,9 +417,9 @@
                             right: -5px;
                             font-size: 14px;
                             color: c.$grey;
-                          }
-                          
-                          .chart-overall-y {
+                        }
+
+                        .chart-overall-y {
                             position: absolute;
                             z-index: 3;
                             top: -30px;
@@ -386,10 +429,194 @@
                             width: 46px;
                             text-align: right;
                             padding-right: 10px;
-                          }
+                        }
                     }
                 }
             }
+        }
+    }
+}
+
+@media (max-width: 1024px) {
+    .main {
+        &.report {
+            margin: 0px auto;
+
+            .top-information {
+                flex-direction: column;
+                align-items: center;
+                margin-bottom: 80px;
+
+                .dacclogo-information {
+                    width: 100%;
+
+                    .dacclogo-information-top {
+                        padding: 25px;
+                    }
+
+                    .dacclogo-information-under {
+                        padding: 15px;
+
+                        h3 {
+                            font-size: 17px;
+                        }
+
+                        p {
+                            font-size: 50px;
+                            width: 220px;
+                        }
+
+                        .dacc-introduce-text {
+                            width: calc(95% - 220px);
+                        }
+                    }
+                }
+
+                .dot {
+                    position: relative;
+                    width: 90%;
+                    left: 10%;
+                    transform: translate(-10%, -50%);
+                    height: auto;
+                    height: 5px;
+                    background-image: linear-gradient(to right, #4B4B4B 0%, #4B4B4B 50%, transparent 50%);
+                    background-size: 20px 5px;
+                    background-repeat: repeat-x;
+                }
+
+                .dacctest {
+                    width: 100%;
+                    margin-top: -5px;
+
+                    .test-logo {
+                        padding: 25px;
+                    }
+
+                    .dacctest-text {
+                        padding: 15px;
+                    }
+                }
+
+            }
+
+            .daccPage-DACC__chart {
+
+            h3 {
+                font-size: 20px;
+            }
+        }
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .main {
+        &.report {
+            width: 90%;
+
+            .top-information {
+
+                .dacclogo-information {
+
+                    .dacclogo-information-top {
+                        img {
+                            height: 90px;
+                        }
+                    }
+
+                    .dacclogo-information-under {
+                        flex-direction: column;
+
+                        p {
+                            font-size: 35px;
+                            width: 100%;
+                            margin-bottom: 15px;
+                        }
+
+                        .dacc-introduce-text {
+                            width: 100%;
+                        }
+                    }
+                }
+
+                .dacctest {
+                    margin-top: -3px;
+
+                    img {
+                        height: 90px;
+                    }
+                }
+
+            }
+
+            .daccPage-DACC__chart {
+
+            .table{
+                &.table-bordered {
+                    &.daccPage-DACC__table{
+                        td {
+                            font-size: 15px;
+                        }
+                    }
+                }
+            }
+        }
+        }
+    }
+}
+
+@media (max-width: 499px) {
+    .main {
+        &.report {
+
+            .top-information {
+
+                .dacclogo-information {
+
+                    .dacclogo-information-top {
+                        img {
+                            height: 60px;
+                        }
+
+                        p {
+                        font-size: 20px;
+                    }
+                    }
+
+                    .dacclogo-information-under {
+
+                        p {
+                                    font-size: 25px;
+        margin-bottom: 5px;
+                        }
+                    }
+                }
+
+                .dacctest {
+
+                    img {
+                        height: 60px;
+                    }
+                }
+
+            }
+
+            .daccPage-DACC__chart {
+
+            h3 {
+                font-size: 17px;
+            }
+
+            .table{
+                &.table-bordered {
+                    &.daccPage-DACC__table{
+                        td {
+                            font-size: 13px;
+                        }
+                    }
+                }
+            }
+        }
         }
     }
 }

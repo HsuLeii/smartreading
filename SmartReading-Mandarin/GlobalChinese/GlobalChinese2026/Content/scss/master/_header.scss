@@ -71,36 +71,66 @@ header {
                     position: relative;
                     transition: background-size var(--transition-duration) var(--transition-timing-function);
 
-                    &.li_login{
+                    &.li_login {
                         margin: 40px auto;
-                            
-                            a{
-                                display: inline-flex;
-                                width: auto;
-                                padding: 10px 40px;
-                                background-color: c.$main_color;
-                                border-radius: 50px;
+                        a {
+                            display: inline-flex;
+                            width: auto;
+                            padding: 10px 40px;
+                            background-color: c.$main_color;
+                            border: 1px solid c.$main_color;
+                            border-radius: 50px;
 
-                                span{
-                                    color: c.$white;
-                                }
+                            span {
+                                color: c.$white;
                             }
+                        }
 
-                            &::before,
-                            &::after{
-                                display: none;
-                            }
+                        &::before,
+                        &::after {
+                            display: none;
+                        }
 
-                            &:hover{
-                                
-                                a{
-                                    background-color: c.$black;
+                        &.login_actions {
+                            display: flex;
+                            align-items: flex-start;
+                            flex-direction: column;
 
-                                    span{
+                            a {
+                                &.student_login{
+                                    margin: 0 0 10px 0;
+
+                                    span {
                                         color: c.$white;
+                                    }
+
+                                    &:hover {
+                                        border-color: c.$black;
+                                        background-color: c.$black;
+                                        
+                                        
+                                    }
+                                }
+
+                                &.teacher_login {
+                                    margin: 10px 0 0 0;
+                                    background-color: c.$white;
+
+                                        span {
+                                            color: c.$main_color;
+                                        }
+
+                                    &:hover {
+                                        border-color: c.$black;
+                                        background-color: c.$black;
+
+                                        span {
+                                            color: c.$white;
+                                        }
                                     }
                                 }
                             }
+                        }
                     }
 
                     &::before {
@@ -165,31 +195,31 @@ header {
                     &.li_dropdown {
                         &.open {
                             .li_dropdown_text {
-                                span{
+                                span {
                                     color: c.$main_color;
 
-                                    &.menu_icon{
+                                    &.menu_icon {
                                         transform: rotate(-90deg);
                                     }
                                 }
                             }
                         }
 
-                        &:hover{
-                            .dropdown_content{
-                                li{
-                                    a{
-                                        span{
+                        &:hover {
+                            .dropdown_content {
+                                li {
+                                    a {
+                                        span {
                                             color: c.$black;
                                         }
                                     }
 
-                                    &:hover{
-                                        a{
-                                        span{
-                                            color: c.$main_color;
+                                    &:hover {
+                                        a {
+                                            span {
+                                                color: c.$main_color;
+                                            }
                                         }
-                                    }
                                     }
                                 }
                             }
@@ -210,9 +240,9 @@ header {
                                     padding: 20px;
                                 }
 
-                                &.active{
-                                    a{
-                                        span{
+                                &.active {
+                                    a {
+                                        span {
                                             color: c.$main_color;
                                         }
                                     }
@@ -231,6 +261,7 @@ header {
 
     &.open {
         height: 100vh;
+
         .toggle {
             .menu_trigger {
                 span {
@@ -276,13 +307,39 @@ header {
     --transition-timing-function: cubic-bezier(.3, 1, .3, 1);
 }
 
+@media screen and (min-width: 500px) {
+    header {
+    nav {
+        .menu {
+            .menu_pagination {
+                li {
+                    &.li_login {
+                        &.login_actions {
+                            flex-direction: row;
+                            a {
+                                &.student_login{
+                                    margin: 0 10px 0 0;
+                                }
+
+                                &.teacher_login {
+                                    margin: 0 0 0 10px;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+}
+
 @media screen and (min-width: 768px) {
     header {
         nav {
             .menu {
                 .menu_pagination {
                     li {
-
                         a {
                             .menu_icon {
                                 font-size: 25px;
@@ -297,13 +354,22 @@ header {
 
 @media screen and (min-width: 992px) {
     header {
-        align-items: center;
+        justify-content: center;
         padding: 0 20px;
 
         .header_logo {
-            width: 20%;
-            max-width: 300px;
-            padding: 20px 0;
+            position: absolute;
+            height: 55px;
+            margin: 20px auto 0;
+            width: auto;
+            max-width: none;
+            padding: 0;
+
+            img{
+                width: auto;
+                height: 55px;
+            }
+            
         }
 
         .toggle {
@@ -331,14 +397,15 @@ header {
         }
 
         nav {
-            width: 80%;
+            width: 100%;
             display: block;
             transform: translate(0, 0);
 
             .menu {
                 display: flex;
-                justify-content: flex-end;
-                padding: 0;
+                justify-content: center;
+                margin: 0 auto 20px;
+                padding: 85px 0 0;
                 height: auto;
                 overflow: initial;
 
@@ -349,12 +416,29 @@ header {
 
                     li {
 
-                        &.li_login{
-                            
-                            a{
+                        &.li_login {
+                            margin: 0 auto;
+
+                            a {
                                 padding: 10px 25px;
                             }
-                    }
+
+                            &.login_actions {
+                            position: absolute;
+                            top: 47.5px;
+                            right: 0;
+                            transform: translate(0 , -50%);
+                            
+                            a{
+                                &.student_login{
+                                    margin: 0 5px 0 0;
+                                }
+                                &.teacher_login{
+                                    margin: 0 0 0 5px;
+                                }
+                            }
+                        }
+                        }
 
                         &::before {
                             display: none;
@@ -362,21 +446,21 @@ header {
 
                         a {
                             padding: 20px 5px;
-                            
+
                             .menu_icon {
                                 display: none;
                             }
 
-                            span{
+                            span {
                                 font-size: 15px;
                             }
                         }
 
-                        &.li_dropdown{
-                            .dropdown_content{
+                        &.li_dropdown {
+                            .dropdown_content {
                                 position: absolute;
                                 width: auto;
-                                transform: translate(-50% , -1px);
+                                transform: translate(-50%, -1px);
                                 padding: 15px 20px;
                                 border-radius: 0 0 10px 10px;
 
@@ -394,14 +478,14 @@ header {
 
         &.open {
             height: auto;
-            
+
             nav {
                 height: auto;
                 overflow-y: initial;
 
                 .menu {
-                display: flex;
-            }
+                    display: flex;
+                }
 
                 &::after {
                     display: none;
@@ -423,23 +507,23 @@ header {
 
                     li {
 
-                        &.li_login{
-                            
-                            a{
+                        &.li_login {
+
+                            a {
                                 padding: 10px 30px;
                             }
-                    }
+                        }
 
                         a {
                             padding: 20px 10px;
 
-                            span{
+                            span {
                                 font-size: 17px;
                             }
                         }
 
-                        &.li_dropdown{
-                            .dropdown_content{
+                        &.li_dropdown {
+                            .dropdown_content {
                                 li {
                                     a {
                                         padding: 20px 10px;
@@ -456,32 +540,44 @@ header {
 
 @media screen and (min-width: 1400px) {
     header {
+        .header_logo {
+            height: 70px;
+
+        img{
+            height: 70px;
+        }
+    }
 
         nav {
 
             .menu {
+                padding: 100px 0 0;
 
                 .menu_pagination {
 
                     li {
 
-                        &.li_login{
-                            
-                            a{
+                        &.li_login {
+
+                            a {
                                 padding: 10px 40px;
                             }
-                    }
+
+                            &.login_actions{
+                                top: 55px;
+                            }
+                        }
 
                         a {
                             padding: 20px 10px;
 
-                            span{
+                            span {
                                 font-size: 19px;
                             }
                         }
 
-                        &.li_dropdown{
-                            .dropdown_content{
+                        &.li_dropdown {
+                            .dropdown_content {
                                 li {
                                     a {
                                         padding: 20px 10px;
@@ -511,8 +607,8 @@ header {
                             padding: 20px;
                         }
 
-                        &.li_dropdown{
-                            .dropdown_content{
+                        &.li_dropdown {
+                            .dropdown_content {
                                 li {
                                     a {
                                         padding: 20px;
