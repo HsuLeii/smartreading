@@ -705,16 +705,14 @@
             使用者回饋
           </h3>
         </div>
-        <div class="introduce_text">
-          <p>
-            先翻一本看看，再依孩子喜歡的主題找更多繪本。
-          </p>
-        </div>
       </div>
 
       <div class="experience_content_area">
         <div class="swiper_experience_area">
-          <div class="swiper swiper_experience">
+          <h4>
+            教師回饋
+          </h4>
+          <div class="swiper swiper_experience swiper_experience_teacher">
             <div class="swiper-wrapper">
               <div class="swiper-slide">
                 <div class="swiper_slide_content">
@@ -811,9 +809,116 @@
                 </div>
               </div>
             </div>
-            <div class="swiper_btn_next swiper_experience_next"></div>
-            <div class="swiper_btn_prev swiper_experience_prev"></div>
-            <div class="swiper_pagination swiper_experience_pagination"></div>
+            <div class="swiper_btn_next swiper_experience_teacher_next"></div>
+            <div class="swiper_btn_prev swiper_experience_teacher_prev"></div>
+            <div class="swiper_pagination swiper_experience_teacher_pagination"></div>
+          </div>
+        </div>
+
+        <div class="swiper_experience_area">
+          <h4>
+            學生回饋
+          </h4>
+          <div class="swiper swiper_experience swiper_experience_student">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide">
+                <div class="swiper_slide_content">
+                  <div class="swiper_slide_content_img">
+                    <img src="image/plans/experience/experience_1.png" alt="">
+                  </div>
+                  <div class="swiper_slide_content_text">
+                    <h4>
+                      讀英文像玩遊戲
+                    </h4>
+                    <p>
+                      我覺得在 SRE 邊看書邊學英文，有點像玩遊戲。讀著讀著，就會投入故事裡。
+                      <br />
+                      <br />
+                      崇德國小 江同學
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="swiper-slide">
+                <div class="swiper_slide_content">
+                  <div class="swiper_slide_content_img">
+                    <img src="image/plans/experience/experience_2.png" alt="">
+                  </div>
+                  <div class="swiper_slide_content_text">
+                    <h4>
+                      找到適合自己的書
+                    </h4>
+                    <p>
+                      可以從簡單的讀本開始，也可以挑戰難度更高的書。
+                      <br />
+                      <br />
+                      大安國小 林同學
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="swiper-slide">
+                <div class="swiper_slide_content">
+                  <div class="swiper_slide_content_img">
+                    <img src="image/plans/experience/experience_3.png" alt="">
+                  </div>
+                  <div class="swiper_slide_content_text">
+                    <h4>
+                      聽故事，也學發音
+                    </h4>
+                    <p>
+                      聽故事遇到不會念的字，就用有聲書聽聽怎麼念。
+                      <br />
+                      <br />
+                      溪口國小 林同學
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="swiper-slide">
+                <div class="swiper_slide_content">
+                  <div class="swiper_slide_content_img">
+                    <img src="image/plans/experience/experience_4.png" alt="">
+                  </div>
+                  <div class="swiper_slide_content_text">
+                    <h4>
+                      從閱讀累積寫作素材
+                    </h4>
+                    <p>
+                      多讀書能接觸更多內容，也能為寫作累積素材。
+                      <br />
+                      <br />
+                      桃源國中 陳同學
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="swiper-slide">
+                <div class="swiper_slide_content">
+                  <div class="swiper_slide_content_img">
+                    <img src="image/plans/experience/experience_5.png" alt="">
+                  </div>
+                  <div class="swiper_slide_content_text">
+                    <h4>
+                      讀後測驗帶來成就感
+                    </h4>
+                    <p>
+                      讀完就能做小測驗看成果，還喜歡收集印章、看動畫。
+                      <br />
+                      <br />
+                      士東國小 陳同學
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="swiper_btn_next swiper_experience_student_next"></div>
+            <div class="swiper_btn_prev swiper_experience_student_prev"></div>
+            <div class="swiper_pagination swiper_experience_student_pagination"></div>
           </div>
         </div>
         
@@ -1581,9 +1686,8 @@
         },
 
       });
-    </script>
 
-    <script>
+      // 使用者回饋短影片
       var swiper_video = new Swiper(".swiper_video", {
         slidesPerView: 1,
         spaceBetween: 30,
@@ -1606,17 +1710,34 @@
         }
       });
 
-      var swiper_experience = new Swiper(".swiper_experience", {
+      // 使用者回饋教師
+      var swiper_experience_teacher = new Swiper(".swiper_experience_teacher", {
         slidesPerView: 1,
         spaceBetween: 30,
         loop: true,
         autoplay:true,
         navigation: {
-          nextEl: ".swiper_experience_next",
-          prevEl: ".swiper_experience_prev",
+          nextEl: ".swiper_experience_teacher_next",
+          prevEl: ".swiper_experience_teacher_prev",
         },
         pagination: {
-          el: ".swiper_experience_pagination",
+          el: ".swiper_experience_teacher_pagination",
+          dynamicBullets: true,
+        }
+      });
+
+      // 使用者回饋學生
+      var swiper_experience_student = new Swiper(".swiper_experience_student", {
+        slidesPerView: 1,
+        spaceBetween: 30,
+        loop: true,
+        autoplay:true,
+        navigation: {
+          nextEl: ".swiper_experience_student_next",
+          prevEl: ".swiper_experience_student_prev",
+        },
+        pagination: {
+          el: ".swiper_experience_student_pagination",
           dynamicBullets: true,
         }
       });
@@ -1657,7 +1778,7 @@
 
 
     <!-- 適性閱讀三角動態 -->
-    <!-- <script>
+    <script>
     (function () {
       const stage = document.getElementById('diagram-stage');
       const svg = document.getElementById('arrows-overlay');
@@ -1751,7 +1872,7 @@
     }
     alignArrowsToCards();
   })();
-</script> -->
+</script>
 
     <!-- 學習流程動態 -->
     <script>
