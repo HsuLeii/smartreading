@@ -19,6 +19,126 @@
   <!-- <link rel="stylesheet" href="css/swiper-bundle.min.css" /> -->
   <link rel="stylesheet" href="css/swiper-bundle.min.12.2.0.css" />
 
+  <style>
+    .sre-hero-banner {
+  position: relative;
+  width: 100%;
+  max-width: 1920px;
+  height: 700px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+  
+  /* 請將下方路徑替換為「左側已清空文字的乾淨底圖」檔名 */
+  background-color: #FDF5E6;
+  background-image: url('./images/hero-bg-clean.jpg');
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.sre-hero-container {
+  width: 100%;
+  max-width: 1640px;
+  margin: 0 auto;
+  padding: 0 48px;
+  box-sizing: border-box;
+}
+
+/* 限制文字區最大寬度在左半邊，避開右側插畫人物 */
+.sre-hero-content {
+  max-width: 52%;
+}
+
+/* 膠囊標籤：臺師大團隊研發 */
+.sre-hero-badge {
+  display: inline-block;
+  padding: 10px 28px;
+  margin-bottom: 24px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #F68B42 0%, #EB6853 100%);
+  color: #FFFFFF;
+  font-size: clamp(16px, 1.25vw, 24px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  box-shadow: 0 6px 16px rgba(235, 104, 83, 0.25);
+}
+
+/* 主標題：AI 時代，英文表達能力代表領導能力！ */
+.sre-hero-title {
+  margin: 0 0 24px 0;
+  color: #263E4D;
+  font-size: clamp(32px, 3.2vw, 62px);
+  font-weight: 900;
+  line-height: 1.32;
+  letter-spacing: 0.03em;
+  /* 加上微幅白色外光暈，確保字體與背景彩帶重疊時依然清晰 */
+  text-shadow: 0 2px 10px rgba(253, 245, 230, 0.9);
+}
+
+.sre-hero-title .text-coral {
+  color: #E86B48;
+}
+
+/* 仿手繪螢光筆底線強調 */
+.sre-hero-title .text-brush {
+  background: linear-gradient(transparent 60%, rgba(246, 139, 66, 0.3) 60%);
+  padding: 0 4px;
+  border-radius: 4px;
+}
+
+/* 小標題：告別啞巴英文！SRE全素養讓您學會英文聽說讀寫！ */
+.sre-hero-subtitle {
+  display: inline-block;
+  margin: 0;
+  padding-bottom: 16px;
+  color: #3A505E;
+  font-size: clamp(18px, 1.4vw, 27px);
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  border-bottom: 3px dotted rgba(232, 107, 72, 0.5);
+}
+
+/* 平板與筆電窄螢幕微調 */
+@media (max-width: 1199px) {
+  .sre-hero-banner {
+    height: 540px;
+  }
+  .sre-hero-content {
+    max-width: 55%;
+  }
+}
+
+/* 手機版上下排版：上方文字、下方完整顯示插畫 */
+@media (max-width: 767px) {
+  .sre-hero-banner {
+    height: auto;
+    padding: 56px 0 260px 0;
+    align-items: flex-start;
+    background-size: 165% auto;
+    background-position: right bottom;
+  }
+  .sre-hero-container {
+    padding: 0 24px;
+  }
+  .sre-hero-content {
+    max-width: 100%;
+  }
+  .sre-hero-badge {
+    margin-bottom: 16px;
+    padding: 8px 20px;
+  }
+  .sre-hero-title {
+    margin-bottom: 16px;
+  }
+}
+
+  </style>
   <!-- my core CSS -->
   <link rel="stylesheet" type="text/css" href="css/SREstyles.css">
 
@@ -32,6 +152,26 @@
       <div class="swiper-wrapper">
 
         <div class="swiper-slide">
+          <section class="sre-hero-banner">
+  <div class="sre-hero-container">
+    <div class="sre-hero-content">
+      <span class="sre-hero-badge">臺師大團隊研發</span>
+      
+      <h1 class="sre-hero-title">
+        <span class="text-coral">AI 時代</span>，<br>
+        英文<span class="text-brush">表達能力</span>代表<span class="text-coral">領導能力</span>！
+      </h1>
+      
+      <p class="sre-hero-subtitle">
+        告別啞巴英文！SRE全素養讓您學會英文聽說讀寫！
+      </p>
+    </div>
+  </div>
+</section>
+        </div>
+
+
+        <div class="swiper-slide">
           <div class="slide_index_actions">
             <img src="image/index/slide.png" alt="" srcset="">
 
@@ -41,6 +181,7 @@
             </div>
           </div>
         </div>
+
 
 
         <div class="swiper-slide">
