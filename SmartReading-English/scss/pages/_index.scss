@@ -3,48 +3,69 @@
 
 @use "../base/reset";
 
-.swiper-slide_banner{
+.swiper-slide_banner {
     position: relative;
 
-    .swiper-slide_banner_content{
+    .swiper-slide_banner_content {
         position: absolute;
         left: 10%;
         top: 50%;
-        transform: translate(0 , -50%);
+        transform: translate(0, -50%);
         width: 45%;
         z-index: 2;
 
-  /* 1. 膠囊標籤：AI時代 */
-.sre-hero-badge {
-    display: inline-block;
-  padding: 10px 30px;
-  margin: 0 0 10px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #F36F56 0%, #F99C3B 100%);
-  color: c.$white;
-  font-size: clamp(14px, 1.65vw, 32px);
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  line-height: 1.25;
-}
+        /* 1. 膠囊標籤：AI時代 */
+        .sre-hero-badge {
+            display: inline-block;
+            padding: 10px 30px;
+            margin: 0 0 10px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #F36F56 0%, #F99C3B 100%);
+            color: c.$white;
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+        }
 
-/* 2. 主標題：英語溝通力是國際領導力的起點！ */
-.sre-hero-title {
-  margin: 0;
-  color: #213D4E;
-  font-size: 60px;
-  font-weight: 900;
-  line-height: 1.28;
-  letter-spacing: 0.02em;
+        /* 2. 主標題：英語溝通力是國際領導力的起點！ */
+        .sre-hero-title {
+            margin: 0;
+            color: #213D4E;
+            font-size: 50px;
+            font-weight: 900;
+            line-height: 1;
 
-  .text-coral{
-    color: #E96345;
-  font-size: 60px;
-  }
-}
+            .text-coral {
+                color: #E96345;
+                font-size: 50px;
+            }
+        }
+
+        .sre-hero-subheading{
+            margin: 15px 0 0;
+            h4{
+            font-size: 30px;
+            color: #971f20;
+        }
+
+        p{
+            font-size: 25px;
+        }
+        }
+
+        
+    }
+
+    .slide_index_img{
+        position: absolute;
+        top: 11%;
+        left: 64%;
+        width: 18.6%;
+        /* 綁定飛行動畫：3秒一個循環、平滑加減速、無限循環 */
+      animation: flyHover 3s ease-in-out infinite;
+      will-change: transform; /* 啟用硬體加速讓動畫更流暢 */
     }
 }
-
 
 .section_introduce_tittle_area {
     display: flex;
@@ -56,6 +77,7 @@
         margin: 0 auto 15px;
 
         h3 {
+            font-size: 35px;
             color: c.$main_color;
         }
     }
@@ -108,7 +130,6 @@
                 background-image: radial-gradient(circle at 50% 50%, rgba(255, 100, 100, 0.09) 0%, transparent 58%), radial-gradient(rgba(91, 55, 22, 0.11) 1px, transparent 1px);
                 background-size: 100% 100%, 22px 22px;
 
-
                 .bg-brown-circles {
                     position: absolute;
                     top: 50%;
@@ -145,25 +166,6 @@
                     .brown-ring--3 {
                         stroke-width: 1.5;
                         opacity: 0.08;
-                    }
-                }
-
-                @keyframes brownOrbitSpin {
-                    from {
-                        transform: rotate(0deg);
-                    }
-
-                    to {
-                        transform: rotate(360deg);
-                    }
-                }
-
-                /* 手機版等比例縮小 */
-                @media (max-width: 768px) {
-                    .bg-brown-circles {
-                        width: 300px;
-                        height: 300px;
-                        margin: -25px auto 0;
                     }
                 }
 
@@ -224,21 +226,29 @@
                 .whole_literacy_card_area {
                     padding: 20px 0;
 
-
-
                     .whole_literacy_card {
                         position: relative;
+                        display: flex;
                         width: 45%;
                         padding: 20px;
                         border-radius: 20px;
                         background-color: c.$white;
                         transition: 0.3s;
 
-                        &:hover,
-                        &:active {
-                            transform: scale(1.045);
+                        &::before {
+                            display: none;
+                            content: '';
+                            position: absolute;
+                            inset: -8px;
+                            border-radius: 20px;
+                            animation: wholecenter 1.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 
-                            &::before {
+                        }
+
+                        &:has(.whole_literacy_card_tags_text:hover) {
+  transform: scale(1.045);
+
+  &::before {
                                 display: block;
                             }
 
@@ -258,33 +268,27 @@
                                     opacity: 0.15;
                                 }
                             }
+}
 
-
+                        .whole_literacy_icon_area{
+                            margin: 0 10px 0 0;
+                            i{
+                                font-size: 40px;
+                                line-height: 1.7;
+                            }
                         }
 
-                        &::before {
-                            display: none;
-                            content: '';
-                            position: absolute;
-                            inset: -8px;
-                            border-radius: 20px;
-                            animation: wholecenter 1.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-
-                        }
-
-                        .whole_literacy_card_top {
+                        .whole_literacy_text_area{
+                            position: relative;
+                            z-index: 1;
+                            .whole_literacy_card_top {
                             display: flex;
                             align-items: center;
                             margin: 0 auto 10px;
 
-                            .whole_literacy_card_top_icon {
-                                margin: 0 10px 0 0;
-                            }
-
-                            .whole_literacy_card_top_icon,
                             .whole_literacy_card_top_text {
                                 p {
-                                    font-size: 25px;
+                                    font-size: 40px;
                                     font-weight: bold;
                                 }
                             }
@@ -324,7 +328,7 @@
                         }
 
                         .whole_literacy_card_center {
-                            margin: 0 auto 10px;
+                            margin: 0 auto 15px;
                         }
 
                         .whole_literacy_card_bottom {
@@ -332,15 +336,15 @@
                             z-index: 1;
 
                             .whole_literacy_card_tags {
-
                                 display: flex;
 
                                 .whole_literacy_card_tags_text {
                                     position: relative;
-                                    padding: 5px 10px 5px 20px;
                                     border-radius: 10px;
 
                                     a {
+                                        display: block;
+                                        padding: 5px 10px 5px 25px;
                                         color: c.$brown;
 
                                         &:hover {
@@ -367,10 +371,19 @@
                                         border-radius: 50%;
                                     }
 
+                                    &:hover{
+                                            &::before {
+                                                background-color: c.$white !important;
+                                            }
+                                            
+                                            a{
+                                                color: c.$white;
+                                            }
+                                        }
                                 }
 
-
                             }
+                        }
                         }
 
                         .card-watermark-area {
@@ -397,13 +410,18 @@
                             }
                         }
 
-
                         &.whole_literacy_card_listen {
                             border: 1.5px solid #D97706;
 
-                            .whole_literacy_card_top {
+                            .whole_literacy_icon_area{
+                                i{
+                                    color: #D97706;
+                                }
+                            }
 
-                                .whole_literacy_card_top_icon,
+                            .whole_literacy_text_area{
+                                .whole_literacy_card_top {
+
                                 .whole_literacy_card_top_text {
                                     p {
                                         color: #D97706;
@@ -419,21 +437,33 @@
                                         &::before {
                                             background-color: #D97706;
                                         }
+
+                                        &:hover{
+                                            background-color: #D97706;
+                                        }
                                     }
                                 }
+                            }
                             }
 
                             &::before {
                                 border: 1.5px solid #D97706;
                             }
+
                         }
 
                         &.whole_literacy_card_speak {
                             border: 1.5px solid #7C3AED;
 
-                            .whole_literacy_card_top {
+                            .whole_literacy_icon_area{
+                                i{
+                                    color: #7C3AED;
+                                }
+                            }
 
-                                .whole_literacy_card_top_icon,
+                            .whole_literacy_text_area{
+                                .whole_literacy_card_top {
+
                                 .whole_literacy_card_top_text {
                                     p {
                                         color: #7C3AED;
@@ -449,8 +479,13 @@
                                         &::before {
                                             background-color: #7C3AED;
                                         }
+
+                                        &:hover {
+                                            background-color: #7C3AED;
+                                        }
                                     }
                                 }
+                            }
                             }
 
                             &::before {
@@ -461,9 +496,15 @@
                         &.whole_literacy_card_write {
                             border: 1.5px solid #2563EB;
 
-                            .whole_literacy_card_top {
+                            .whole_literacy_icon_area{
+                                i{
+                                    color: #2563EB;
+                                }
+                            }
 
-                                .whole_literacy_card_top_icon,
+                            .whole_literacy_text_area{
+                                .whole_literacy_card_top {
+
                                 .whole_literacy_card_top_text {
                                     p {
                                         color: #2563EB;
@@ -479,8 +520,13 @@
                                         &::before {
                                             background-color: #2563EB;
                                         }
+
+                                        &:hover {
+                                            background-color: #2563EB;
+                                        }
                                     }
                                 }
+                            }
                             }
 
                             &::before {
@@ -509,9 +555,7 @@
                             width: 250px;
                             height: 250px;
                             border-radius: 50%;
-
                             transition: 0.3s;
-
                             background: radial-gradient(circle at 50% 46%, #FFFDF9 0%, #FFF7F0 63%, #FF7878 64.5%, c.$main_color 100%);
                             border: 4px solid rgba(255, 255, 255, 0.75);
                             box-shadow: 0 18px 38px rgba(255, 100, 100, 0.3), inset 0 2px 10px rgba(255, 100, 100, 0.18);
@@ -581,7 +625,7 @@
 
     // 完整學習流程
     .section_process_area {
-        padding: 40px 10%;
+        padding: 40px 5%;
 
         .process_swiper_area {
             .process_swiper {
@@ -632,8 +676,10 @@
                             }
 
                             .process_swiper_item_text {
+                                display: flex;
+                                justify-content: center;
                                 p {
-                                    text-align: center;
+                                    text-align: left;
                                 }
                             }
                         }
@@ -859,8 +905,8 @@
                 width: 32%;
                 position: relative;
                 display: flex;
-                align-items: center;
-                padding: 10px 20px;
+                align-items: flex-start;
+                padding: 15px 20px;
                 transition: 0.3s;
                 border-radius: 20px;
 
@@ -918,19 +964,23 @@
                     }
                 }
 
-                .category-card-title {
+                .category-card-text{
+                    width: calc(100% - 110px);
+
+                    .category-card-title {
                     margin: 0 0 5px 0;
                 }
 
-                .category-card-book-name{
+                .category-card-book-name {
                     margin: 0 0 5px 0;
-                    p{
+
+                    p {
                         overflow: hidden;
-                            text-overflow: ellipsis;
-    display: -webkit-box;
-    -webkit-line-clamp: 1;
-    -webkit-box-orient: vertical;
-    white-space: normal;
+                        text-overflow: ellipsis;
+                        display: -webkit-box;
+                        -webkit-line-clamp: 1;
+                        -webkit-box-orient: vertical;
+                        white-space: normal;
                     }
                 }
 
@@ -953,6 +1003,7 @@
                         }
                     }
                 }
+                }
             }
         }
 
@@ -969,13 +1020,13 @@
             .swiper_experience_area {
                 position: relative;
                 margin: 40px auto 100px;
-                
-                .swiper_experience_area_text{
+
+                .swiper_experience_area_text {
                     margin: 0 0 20px;
                     display: flex;
                     justify-content: center;
 
-                    h4{
+                    h4 {
                         color: c.$brown;
                     }
                 }
@@ -1389,7 +1440,7 @@
 
             /* ================= 1. 學習功能主卡片 ================= */
             .feature-main-card {
-                background-color: #FFFFFF;
+                background-color: c.$white;
                 border: 1px solid #EAE2D9;
                 border-radius: 20px;
                 padding: 36px;
@@ -1410,66 +1461,66 @@
                         padding: 25px;
 
                         .feature-icon {
-                            i{
+                            i {
                                 font-size: 28px;
                                 line-height: 1.7;
                             }
                         }
 
-                        .feature-box-text{
+                        .feature-box-text {
                             margin: 0 0 0 10px;
 
-                            h4{
+                            h4 {
                                 margin: 0 0 5px 0;
                             }
                         }
 
-                        &:nth-child(1){
+                        &:nth-child(1) {
                             border: 1.5px solid #D97706;
                             background-color: #fdf1db;
 
-                            .feature-icon{
-                                i{
+                            .feature-icon {
+                                i {
                                     color: #D97706;
                                 }
                             }
 
-                            .feature-box-text{
-                                h4{
+                            .feature-box-text {
+                                h4 {
                                     color: #D97706;
                                 }
                             }
                         }
 
-                        &:nth-child(2){
+                        &:nth-child(2) {
                             border: 1.5px solid #7C3AED;
                             background-color: #eee7fe;
 
-                            .feature-icon{
-                                i{
+                            .feature-icon {
+                                i {
                                     color: #7C3AED;
                                 }
                             }
 
-                            .feature-box-text{
-                                h4{
+                            .feature-box-text {
+                                h4 {
                                     color: #7C3AED;
                                 }
                             }
                         }
 
-                        &:nth-child(3){
-                                border: 1.5px solid #2563eb;
-                                background-color: #e2ecfe;
+                        &:nth-child(3) {
+                            border: 1.5px solid #2563eb;
+                            background-color: #e2ecfe;
 
-                            .feature-icon{
-                                i{
+                            .feature-icon {
+                                i {
                                     color: #2563eb;
                                 }
                             }
 
-                            .feature-box-text{
-                                h4{
+                            .feature-box-text {
+                                h4 {
                                     color: #2563eb;
                                 }
                             }
@@ -1521,7 +1572,7 @@
 
                         .faq-card {
                             margin: 0 0 20px;
-                            background-color: #FFFFFF;
+                            background-color: c.$white;
                             border: 1px solid #EAE2D9;
                             border-radius: 15px;
                             padding: 25px;
@@ -1530,7 +1581,7 @@
 
                             .faq-content {
                                 h4 {
-                                    color: #4A3828;
+                                    color: c.$brown;
                                     margin: 0 0 10px 0;
                                 }
                             }
@@ -1559,6 +1610,7 @@
 
             .cta-text-group {
                 h4 {
+                    color: c.$brown;
                     margin: 0 0 5px 0;
                 }
             }
@@ -1568,39 +1620,38 @@
                 align-items: center;
 
                 a {
-            padding: 5px 15px;
-                display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50px;
-    white-space: nowrap;
+                    padding: 5px 15px;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    border-radius: 50px;
+                    white-space: nowrap;
 
-            &.cta-btn-group-one{
-                border: 1px solid #B8332A;
-                background-color: #B8332A;
-                color: c.$white;
-                margin: 0 10px 0 0;
+                    &.cta-btn-group-one {
+                        border: 1px solid #B8332A;
+                        background-color: #B8332A;
+                        color: c.$white;
+                        margin: 0 10px 0 0;
 
-                &:hover{
-                    background-color: #9E2921;
-                    border: 1px solid #9E2921;
+                        &:hover {
+                            background-color: #9E2921;
+                            border: 1px solid #9E2921;
+                        }
+                    }
+
+                    &.cta-btn-group-two {
+                        border: 1px solid c.$main_color;
+                        color: c.$main_color;
+
+                        &:hover {
+                            background-color: c.$main_color;
+                            color: c.$white;
+                        }
+                    }
                 }
-            }
-
-            &.cta-btn-group-two{
-                border: 1px solid c.$main_color;
-                color: c.$main_color;
-
-                &:hover{
-                    background-color: c.$main_color;
-                    color: c.$white;
-                }
-            }
-        }
             }
         }
     }
-
 
 }
 
@@ -1629,24 +1680,32 @@
             .whole_literacy_svg_modal_item {
                 display: flex;
                 width: 100%;
-                padding: 40px;
+                padding: 40px 12%;
                 border-radius: 20px;
                 margin: 0 auto;
 
+                .whole_literacy_svg_modal_item_icon{
+                    margin: 0 10px 0 0;
+                    i{
+                        font-size: 30px;
+                        line-height: 1.7;
+                    }
+                }
+
                 .whole_literacy_svg_modal_item_text {
-                    width: 85%;
 
                     .whole_literacy_svg_modal_item_top {
                         display: flex;
                         align-items: center;
                         margin-bottom: 12px;
 
-                        .whole_literacy_svg_modal_item_icon {
-                            margin: 0 10px 0 0;
-                        }
-
                         .whole_literacy_svg_modal_item_title {
                             display: flex;
+
+                            p{
+                                font-size: 25px;
+                                font-weight: bold;
+                            }
                         }
                     }
                 }
@@ -1669,26 +1728,37 @@
                     background-color: rgba(133, 237, 107, 0.15);
                     border: 1px solid #3a6f2d;
 
-                    .whole_literacy_svg_modal_item_top {
+                    .whole_literacy_svg_modal_item_icon{
+                        i{
+                            color: #3a6f2d;
+                        }
+                    }
 
-                        .whole_literacy_svg_modal_item_icon,
+                    .whole_literacy_svg_modal_item_text{
+                        .whole_literacy_svg_modal_item_top {
                         .whole_literacy_svg_modal_item_title {
                             p {
                                 color: #3a6f2d;
                             }
                         }
                     }
+                    }
+                    
                 }
 
                 &.whole_literacy_svg_modal_item_listen {
                     background-color: rgba(245, 158, 11, 0.15);
                     border: 1px solid #D97706;
 
+                    .whole_literacy_svg_modal_item_icon{
+                        i{
+                            color: #D97706;
+                        }
+                    }
+
+                    .whole_literacy_svg_modal_item_text{
+
                     .whole_literacy_svg_modal_item_top {
-
-
-
-                        .whole_literacy_svg_modal_item_icon,
                         .whole_literacy_svg_modal_item_title {
                             p {
                                 color: #D97706;
@@ -1696,16 +1766,22 @@
                         }
                     }
                 }
+                }
 
                 &.whole_literacy_svg_modal_item_speak {
                     background-color: rgba(139, 92, 246, 0.15);
                     border: 1px solid #7C3AED;
 
+                    .whole_literacy_svg_modal_item_icon{
+                        i{
+                            color: #7C3AED;
+                        }
+                    }
+
+                    .whole_literacy_svg_modal_item_text{
+
                     .whole_literacy_svg_modal_item_top {
 
-
-
-                        .whole_literacy_svg_modal_item_icon,
                         .whole_literacy_svg_modal_item_title {
                             p {
                                 color: #7C3AED;
@@ -1713,14 +1789,22 @@
                         }
                     }
                 }
+                }
 
                 &.whole_literacy_svg_modal_item_write {
                     background-color: rgba(59, 130, 246, 0.15);
                     border: 1px solid #2563EB;
 
+                    .whole_literacy_svg_modal_item_icon{
+                        i{
+                            color: #2563EB;
+                        }
+                    }
+
+                    .whole_literacy_svg_modal_item_text{
+
                     .whole_literacy_svg_modal_item_top {
 
-                        .whole_literacy_svg_modal_item_icon,
                         .whole_literacy_svg_modal_item_title {
                             p {
                                 color: #2563EB;
@@ -1728,158 +1812,170 @@
                         }
                     }
                 }
+                }
             }
         }
 
     }
 
     &.process_modal {
-      width: 80%;
-      max-width: 1024px;
-      margin: 24px auto;
-      padding: 32px 28px;
-      background-color: c.$white;
-      border-radius: 25px;
-      box-sizing: border-box;
+        width: 80%;
+        max-width: 1024px;
+        margin: 24px auto;
+        padding: 32px 28px;
+        background-color: c.$white;
+        border-radius: 25px;
+        box-sizing: border-box;
 
-      .process_modal_item_area{
-        .process_modal_item {
-      background-color: #FFFFFF;
-      margin: 25px auto;
-      padding: 22px 24px;
-      border-radius: 20px;
+        .process_modal_item_area {
+            .process_modal_item {
+                background-color: #FFFFFF;
+                margin: 25px auto;
+                padding: 22px 24px;
+                border-radius: 20px;
 
-      .process_modal_item_top {
-      display: flex;
-      align-items: center;
-      margin-bottom: 12px;
+                .process_modal_item_top {
+                    display: flex;
+                    align-items: center;
+                    margin-bottom: 12px;
 
-      .process_modal_item_icon {
-      width: 52px;
-      height: 52px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 5px 0 0;
+                    .process_modal_item_icon {
+                        width: 52px;
+                        height: 52px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        margin: 0 5px 0 0;
 
-      img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-    }
-    
-    .process_modal_item_title {
-      display: flex;
-      align-items: center;
-      .step-badge {
-      margin: 0 5px 0 0;
-    }
+                        img {
+                            width: 100%;
+                            height: 100%;
+                            object-fit: contain;
+                        }
+                    }
 
-    }
-    }
+                    .process_modal_item_title {
+                        display: flex;
+                        align-items: center;
 
-    .process_modal_item_desc {
-        p {
-      color: c.$brown;
-    }
-    }
+                        p,span{
+                            font-size: 25px;
+                            font-weight: bold;
+                        }
 
-    &.item-orange {
-      background-color: rgba(245, 158, 11, 0.14);
-      border: 1.5px solid #D97706;
+                        .step-badge {
+                            margin: 0 5px 0 0;
+                        }
 
-      .process_modal_item_top{
-        .process_modal_item_title{
-            .step-badge,
-            p{
-                color: #D97706;
+                    }
+                }
+
+                .process_modal_item_desc {
+                    p {
+                        color: c.$brown;
+                    }
+                }
+
+                &.item-orange {
+                    background-color: rgba(245, 158, 11, 0.14);
+                    border: 1.5px solid #D97706;
+
+                    .process_modal_item_top {
+                        .process_modal_item_title {
+
+                            .step-badge,
+                            p {
+                                color: #D97706;
+                            }
+                        }
+                    }
+                }
+
+                &.item-green {
+                    background-color: rgba(133, 237, 107, 0.16);
+                    border: 1.5px solid #3A6F2D;
+
+                    .process_modal_item_top {
+                        .process_modal_item_title {
+
+                            .step-badge,
+                            p {
+                                color: #3A6F2D;
+                            }
+                        }
+                    }
+                }
+
+                &.item-purple {
+                    background-color: rgba(139, 92, 246, 0.12);
+                    border: 1.5px solid #7C3AED;
+
+                    .process_modal_item_top {
+                        .process_modal_item_title {
+
+                            .step-badge,
+                            p {
+                                color: #7C3AED;
+                            }
+                        }
+                    }
+                }
+
+                &.item-blue {
+                    background-color: rgba(59, 130, 246, 0.12);
+                    border: 1.5px solid #2563EB;
+
+                    .process_modal_item_top {
+                        .process_modal_item_title {
+
+                            .step-badge,
+                            p {
+                                color: #2563EB;
+                            }
+                        }
+                    }
+                }
+
+                &.item-teal {
+                    background-color: rgba(20, 184, 166, 0.12);
+                    border: 1.5px solid #0D9488;
+
+                    .process_modal_item_top {
+                        .process_modal_item_title {
+
+                            .step-badge,
+                            p {
+                                color: #0D9488;
+                            }
+                        }
+                    }
+                }
+
+
+
+
+            }
+
+            .process_modal_item_arrow {
+                display: flex;
+                justify-content: center;
+                margin: 5px auto;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                margin: 5px auto;
+                width: 40px;
+                height: 40px;
+                background-color: c.$main_color;
+                border-radius: 50%;
+
+                i {
+                    color: c.$white;
+                    font-size: 25px;
+
+                }
             }
         }
-      }
-    }
-
-    &.item-green {
-      background-color: rgba(133, 237, 107, 0.16);
-      border: 1.5px solid #3A6F2D;
-
-      .process_modal_item_top{
-        .process_modal_item_title{
-            .step-badge,
-            p{
-                color: #3A6F2D;
-            }
-        }
-      }
-    }
-
-    &.item-purple {
-      background-color: rgba(139, 92, 246, 0.12);
-      border: 1.5px solid #7C3AED;
-
-      .process_modal_item_top{
-        .process_modal_item_title{
-            .step-badge,
-            p{
-                color: #7C3AED;
-            }
-        }
-      }
-    }
-
-    &.item-blue {
-      background-color: rgba(59, 130, 246, 0.12);
-      border: 1.5px solid #2563EB;
-
-      .process_modal_item_top{
-        .process_modal_item_title{
-            .step-badge,
-            p{
-                color: #2563EB;
-            }
-        }
-      }
-    }
-
-    &.item-teal {
-      background-color: rgba(20, 184, 166, 0.12);
-      border: 1.5px solid #0D9488;
-
-      .process_modal_item_top{
-        .process_modal_item_title{
-            .step-badge,
-            p{
-                color: #0D9488;
-            }
-        }
-      }
-    }
-
-    
-
-
-    }
-
-    .process_modal_item_arrow {
-      display: flex;
-      justify-content: center;
-      margin: 5px auto;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      margin: 5px auto;
-      width: 40px;
-      height: 40px;
-      background-color: c.$main_color;
-      border-radius: 50%;
-
-      i {
-        color: c.$white;
-        font-size: 25px;
-
-      }
-    }
-      }
     }
 }
 
@@ -2456,6 +2552,18 @@
     z-index: 11;
 }
 
+/* 適性閱讀咖啡色圓 */
+@keyframes brownOrbitSpin {
+                    from {
+                        transform: rotate(0deg);
+                    }
+
+                    to {
+                        transform: rotate(360deg);
+                    }
+                }
+
+/* 適性閱讀箭頭 */
 @keyframes growWhiteProgress {
     0% {
         stroke-dashoffset: 100;
@@ -2482,6 +2590,7 @@
     }
 }
 
+/* 適性閱讀箭頭 */
 @keyframes lightWhiteArrowhead {
 
     0%,
@@ -2499,6 +2608,7 @@
     }
 }
 
+/* 外框動態 */
 @keyframes wholecenter {
     0% {
         transform: scale(0.96);
@@ -2511,8 +2621,8 @@
     }
 }
 
+/* 適性閱讀小書人 */
 @keyframes mascotFloat {
-
     0%,
     100% {
         transform: translateY(-16px) rotate(-1.5deg);
@@ -2523,6 +2633,7 @@
     }
 }
 
+/* 完整學習流程 */
 @keyframes flowLeft {
     from {
         stroke-dashoffset: 12;
@@ -2533,7 +2644,221 @@
     }
 }
 
+/* slide小書人：上下懸浮 + 微幅飛行傾斜感 */
+    @keyframes flyHover {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        /* 向上飛 22px，並順著角色朝左的姿勢微微傾斜 -3 度 */
+        transform: translateY(-8%) rotate(-3deg);
+      }
+    }
+
+@media screen and (max-width: 1600px) {
+    .main {
+        &.index {
+            // 完整學習流程
+
+            .section_process_area{
+                .process_swiper_area {
+            .process_swiper {
+                .process_swiper_wrapper{
+                    .process_swiper_slide{
+                        .process_swiper_item{
+                            .process_swiper_item_text{
+                                p{
+                                    font-size: 16px;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+            }
+        }
+    }
+
+}
+
+@media screen and (max-width: 1400px) {
+    .swiper-slide_banner {
+
+    .swiper-slide_banner_content {
+
+        /* 1. 膠囊標籤：AI時代 */
+        .sre-hero-badge {
+            padding: 5px 30px;
+            margin: 0 0 10px;
+            font-size: 25px;
+        }
+
+        /* 2. 主標題：英語溝通力是國際領導力的起點！ */
+        .sre-hero-title {
+            font-size: 40px;
+
+            .text-coral {
+                font-size: 40px;
+            }
+        }
+
+        .sre-hero-subheading{
+            margin: 10px 0 0;
+            h4{
+            font-size: 25px;
+        }
+
+        p{
+            font-size: 20px;
+        }
+        }
+
+        
+    }
+}
+
+.section_introduce_tittle_area {
+    .introduce_tittle {
+        h3 {
+            font-size: 30px;
+        }
+    }
+
+    .introduce_text {
+        p {
+            font-size: 20px;
+        }
+    }
+}
+
+.main {
+
+    // 適性閱讀
+    .section_description_area {
+        padding: 40px 10%;
+
+        .section_description_content {
+            .whole_literacy_svg_area {
+                .whole_literacy_card_area {
+
+                    .whole_literacy_card {
+
+                        .whole_literacy_icon_area{
+                            i{
+                                font-size: 30px;
+                            }
+                        }
+
+                        .whole_literacy_text_area{
+                            .whole_literacy_card_top {
+
+                            .whole_literacy_card_top_text {
+                                p {
+                                    font-size: 26px;
+                                }
+                            }
+                        }
+                        }
+                    }
+                }
+            
+        }
+    }
+    }
+
+            // 完整學習流程
+            .section_process_area{
+                .process_swiper_area {
+            .process_swiper {
+                .process_swiper_wrapper{
+                    .process_swiper_slide{
+                        .process_swiper_item{
+                            .process_swiper_item_text{
+                                p{
+                                    font-size: 16px;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+            }
+        
+
+        //先看讀本試閱
+    .section_preview_area {
+        padding: 40px 10%;
+        background-color: #fff6ef;
+
+        .preview_category_grid_area {
+
+            .category-card {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 20px;
+
+                .category-card-icon {
+                    margin: 0 0 15px 0;
+                }
+
+                .category-card-text{
+                    width: 100%;
+                }
+            }
+        }
+
+
+    }
+
+    //訂閱方案的學習功能
+    .section_subscribe_area {
+
+        .section_subscribe_content {
+
+            .subscribe_faq_area {
+                flex-direction: column;
+                margin: 0 auto;
+
+                .subscribe_faq_area_tittle {
+                    display: flex;
+                    justify-content: center;
+                    width: 100%;
+                    margin: 0 auto 35px;
+
+                    h3 {
+                        justify-content: center;
+                    }
+                }
+
+                .faq-section {
+                    width: 100%;
+
+                    .faq-grid {
+                        display: flex;
+                        flex-direction: row;
+                        justify-content: space-between;
+
+                        .faq-card {
+                            width: 47.5%;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+}
+
 @media screen and (max-width: 1200px) {
+    .swiper-slide_banner {
+
+    .swiper-slide_banner_content {
+        left: 5%;
+    }
+}
+
     .slide_index {
         .swiper-slide {
             .slide_index_text {
@@ -2619,6 +2944,159 @@
                 }
             }
         }
+
+        // 適性閱讀
+    .section_description_area {
+        .section_description_content{
+            .whole_literacy_svg_area{
+                .whole_literacy_card_area{
+                    .whole_literacy_card{
+                        .whole_literacy_text_area{
+                            .whole_literacy_card_bottom{
+                                
+                                .whole_literacy_card_tags{
+                                    display: flex;
+                                flex-direction: column;
+
+                                .whole_literacy_card_tags_text{
+                                    &:nth-child(1) {
+                                        margin: 0 0 5px 0;
+                                    }
+
+                                    &:nth-child(2) {
+                                        margin: 5px 0 0 0;
+                                    }
+                                }
+
+                                
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+        //先看讀本試閱
+    .section_preview_area {
+
+        .preview_featured_book_card_area {
+            flex-direction: column;
+            align-items: flex-start;
+
+            .book-thumbs {
+                margin: 0 0 20px;
+
+                .thumb-item {
+                    width: 47.5%;
+                    margin: 0 1.5% 20px 0;
+
+                    .thumb-img-box {
+                        width: 100%;
+                    }
+                }
+            }
+
+            .book-info {
+
+                .book-action {
+                    margin: 0 0 20px;
+                }
+            }
+        }
+
+        .preview_category_grid_area {
+
+            .category-card {
+                .category-card-icon {
+                    width: 100%;
+                }
+
+                .category-card-text{
+
+                    .category-card-title {
+                }
+
+                .category-card-book-name {
+                }
+
+                .category-card-link {
+                }
+                }
+            }
+        }
+
+
+    }
+
+        //訂閱方案
+        .section_price_area{
+            .plans_item_area{
+                .plans_item_content{
+                    .plans_item_content_item{
+                        width: 47.5%;
+                        margin: 0 0 30px;
+                    }
+                }
+            }
+        }
+
+        //訂閱方案的學習功能
+    .section_subscribe_area {
+
+        .section_subscribe_content {
+
+            /* ================= 1. 學習功能主卡片 ================= */
+            .feature-main-card {
+
+                /* 三欄功能子卡片 */
+                .features-grid {
+                    flex-direction: column;
+
+                    .feature-box {
+                        width: 100%;
+                        margin: 0 0 20px;
+
+                        .feature-icon {
+                            i {
+                                font-size: 25px;
+                            }
+                        }
+                    }
+                }
+
+                /* 底部 DCEC 測驗提示條 */
+                .dcec-banner {
+                    margin: 10px auto 0;
+                }
+            }
+
+            .subscribe_faq_area {
+
+                .faq-section {
+
+                    .faq-grid {
+                        flex-direction: column;
+
+                        .faq-card {
+                            width: 100%;
+                            margin: 0 0 20px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    //準備好開始孩子的閱讀旅程了嗎？
+    .section_bottom_banner_area {
+
+        .section_bottom_banner_content {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
     }
 
     .slide_index {
@@ -2684,130 +3162,6 @@
     }
 }
 
-@media screen and (max-width: 992px) {
-    .lans_experience_areap {
-        .plans_experience_content {
-            .swiper_experience {
-
-                .swiper-wrapper {
-                    .swiper-slide {
-                        .swiper_slide_content {
-
-                            .swiper_slide_content_img {
-                                width: 20%;
-                            }
-
-                            .swiper_slide_content_text {
-                                width: calc(80% - 30px);
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    .main {
-
-        .subscribe_faq_area {
-            flex-direction: column;
-
-            .plans_introduce_tittle {
-                width: 100%;
-                margin: 0 auto 30px;
-
-                h3 {
-                    justify-content: center;
-                }
-            }
-
-            .faq-section {
-                width: 100%;
-
-                .faq-grid {
-
-                    .faq-card {
-                        margin: 0 0 20px;
-                    }
-                }
-            }
-        }
-
-        .preview_featured_book_card_area {
-            flex-wrap: wrap;
-
-            .book-thumbs {
-                justify-content: space-between;
-                width: 100%;
-
-                .thumb-item {
-                    width: 45%;
-
-                    .thumb-img-box {
-                        width: 100%;
-                    }
-                }
-            }
-
-            .book-info {
-                width: 100%;
-            }
-
-        }
-
-        .preview_category_grid_area {
-            flex-wrap: wrap;
-
-            .category-card {
-                width: 100%;
-                margin: 10px auto;
-            }
-        }
-
-        .whole_literacy_svg_area {
-            .whole_literacy_card_area {
-                .whole_literacy_card {
-                    width: 45%;
-
-                    .whole_literacy_card_bottom {
-
-                        .whole_literacy_card_tags {
-                            flex-direction: column;
-
-                            .whole_literacy_card_tags_text {
-
-                                &:nth-child(1) {
-                                    margin: 0 0 10px;
-                                }
-
-                                &:nth-child(2) {
-                                    margin: 10px 0 0;
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-
-            .whole_literacy_svg_center_area {
-                margin: 60px auto 60px;
-            }
-
-            .whole_literacy_svg_bottom_area {}
-        }
-    }
-
-    .modal {
-        &.whole_literacy_svg_modal {
-            .whole_literacy_svg_modal_item_area {
-                .whole_literacy_svg_modal_item {
-                    width: 100%;
-                }
-            }
-        }
-    }
-}
-
 @media screen and (max-width: 768px) {
 
     .main {
@@ -2818,40 +3172,102 @@
                 }
             }
         }
+
+        // 適性閱讀
+    .section_description_area {
+        padding: 40px 5%;
+
+        .section_description_content {
+            .whole_literacy_svg_area {
+
+                .bg-brown-circles {
+                        width: 400px;
+                        height: 400px;
+                        margin: -25px auto 0;
+                    }
+
+                    .whole_literacy_card_area{
+                        padding: 50px 0;
+
+                        .whole_literacy_card{
+                            .whole_literacy_icon_area{
+                                display: none;
+                            }
+                        }
+                    }
+
+                .whole_literacy_svg_center_area{
+                    margin: 0 auto;
+                    .whole_literacy_svg_center {
+                        .whole_literacy_svg_center_text {
+                            width: 200px;
+                            height: 200px;
+
+                            p{
+                                font-size: 20px;
+                            }
+                        }
+                    }
+                }
+            
+        }
+    }
+        }
+
+        //先看讀本試閱
+        .section_preview_area {
+        .preview_category_grid_area {
+            flex-direction: column;
+
+            .category-card{
+                width: 100%;
+                flex-direction: row;
+                margin: 0 0 20px;
+
+                .category-card-icon{
+                    width: 100px;
+                    margin: 0 15px 0 0;
+                }
+
+                .category-card-text{
+                    width: calc(100% - 110px);
+                }
+            }
+        }
     }
 
-    .plans_experience_area {
-        .plans_experience_content {
-            .swiper_experience {
+    //使用者回饋
+    .section_experience_area {
 
-                .swiper-wrapper {
-                    .swiper-slide {
-                        .swiper_slide_content {
-                            flex-direction: column;
+        .experience_content_area {
 
-                            .swiper_slide_content_img {
-                                width: 40%;
-                                max-width: 100px;
-                            }
+            .swiper_experience_area {
 
-                            .swiper_slide_content_text {
-                                margin: 15px auto 0;
-                                width: 100%;
+                .swiper_experience {
 
-                                &::before {
-                                    content: "";
-                                    width: 0;
-                                    height: 0;
-                                    border-right: 12px solid transparent;
-                                    border-left: 12px solid transparent;
-                                    border-top: 0px solid;
-                                    border-bottom: 10px solid c.$brown;
-                                    ;
-                                    position: absolute;
-                                    z-index: -1;
-                                    top: -5px;
-                                    left: 50%;
-                                    transform: translate(-50%, -50%);
+                    .swiper-wrapper {
+                        .swiper-slide {
+                            .swiper_slide_content {
+                                flex-direction: column;
+                                align-items: center;
+
+                                .swiper_slide_content_img {
+                                    width: 25%;
+                                }
+
+                                .swiper_slide_content_text {
+                                    width: 100%;
+                                    margin: 20px auto 0;
+
+                                    &::before {
+                                        border-right: 12px solid transparent;
+                                        border-left: 12px solid transparent;
+                                        border-top: 0px solid;
+                                        border-bottom: 10px solid c.$brown;
+                                        top: 0%;
+                                        left: 50%;
+                                        transform: translate(-50%, -12px);
+                                    }
                                 }
                             }
                         }
@@ -2861,62 +3277,73 @@
         }
     }
 
-    .main {
-
-        .whole_literacy_svg_area {
-            .whole_literacy_card_area {
-                .whole_literacy_card {
-                    width: 45%;
-
-                    .whole_literacy_card_bottom {
-
-                        .whole_literacy_card_tags {
-                            flex-direction: column;
-
-                            .whole_literacy_card_tags_text {
-
-                                &:nth-child(1) {
-                                    margin: 0 0 10px;
-                                }
-
-                                &:nth-child(2) {
-                                    margin: 10px 0 0;
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-
-            .whole_literacy_svg_center_area {
-                margin: 25px;
-
-                .whole_literacy_svg_center {
-                    .whole_literacy_svg_center_text {
-                        width: 180px;
-                        height: 180px;
-
-                        p {
-                            font-size: 17px;
-                        }
-                    }
-                }
-            }
-
-            .whole_literacy_svg_bottom_area {}
-        }
-
-        .plans_price_area {
-            .plans_item_area {
-                .plans_item_content {
-                    .plans_item_content_item {
+    //訂閱方案
+        .section_price_area{
+            .plans_item_area{
+                .plans_item_content{
+                    .plans_item_content_item{
                         width: 100%;
                     }
                 }
-
             }
         }
 
+        //準備好開始孩子的閱讀旅程了嗎？
+    .section_bottom_banner_area {
+
+        .section_bottom_banner_content {
+            .cta-btn-group{
+                width: 100%;
+                flex-direction: column;
+                align-items: flex-start;
+
+                a{
+                    display: block;
+                    width: 100%;
+
+                    &.cta-btn-group-one,
+                    &.cta-btn-group-two{
+                    margin: 0 auto 10px;
+                    }
+                }
+            }
+        }
+    }
+    }
+
+    .modal {
+        &.whole_literacy_svg_modal {
+        width: 80%;
+
+        .whole_literacy_svg_modal_item_area {
+            .whole_literacy_svg_modal_item {
+
+                .whole_literacy_svg_modal_item_icon{
+                    i{
+                        font-size: 25px;
+                    }
+                }
+
+                .whole_literacy_svg_modal_item_text {
+
+                    .whole_literacy_svg_modal_item_top {
+
+                        .whole_literacy_svg_modal_item_title {
+
+                            p{
+                                font-size: 20px;
+                            }
+                        }
+                    }
+                }
+
+                .whole_literacy_svg_modal_img{
+                    width: 20%;
+                }
+            }
+        }
+
+    }
     }
 
     .slide_index {
