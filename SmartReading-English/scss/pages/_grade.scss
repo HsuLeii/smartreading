@@ -1,12 +1,124 @@
 @use "sass:color";
 @use "../base/color"as c;
 
+// ==========================================
+// 變數設定 (Variables)
+// ==========================================
+$bg-page: #efe8e0;
+$title-color: #d96b6b;
+$header-bg: #ddd1c5;
+$row-odd-bg: #ffffff;
+$row-even-bg: #f7f4ed;
+$row-hover-bg: #fbf2ee;
+$border-color: #d2c5b8;
+$text-color: #5b3716;
+
+// ==========================================
+// 表格區塊樣式 (Reading Level Table)
+// ==========================================
+.level-section {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  background-color: $bg-page;
+  box-sizing: border-box;
+
+  &__title {
+    margin: 0 0 28px;
+    text-align: center;
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: $title-color;
+  }
+
+  &__table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+.level-table {
+  width: 100%;
+  min-width: 600px; // 手機版維持欄位寬度，觸發橫向捲動
+  border-collapse: collapse;
+  table-layout: fixed; // 四欄等寬
+  border: 1px solid $border-color;
+  background-color: $row-odd-bg;
+
+  th,
+  td {
+    padding: 16px 12px;
+    text-align: center;
+    vertical-align: middle;
+    border: 1px solid $border-color;
+  }
+
+  thead {
+    th {
+      background-color: $header-bg;
+      color: $text-color;
+    }
+  }
+
+  tbody {
+    tr {
+      transition: background-color 0.2s ease;
+
+      &:nth-child(odd) {
+        background-color: $row-odd-bg;
+      }
+
+      &:nth-child(even) {
+        background-color: $row-even-bg;
+      }
+
+      &:hover {
+        background-color: $row-hover-bg;
+      }
+    }
+  }
+}
+
 .main{
     &.grade {
-        width: 80%;
-        max-width: 1200px;
+        width: 100%;
+        margin: 0 auto;
 
-        .btn-outline {
+        .grade_section{
+            width: 100%;
+            padding: 40px 20%;
+
+            &.grade_section_raefl {
+                background-color: #edf9ff;
+            }
+
+            &.grade_section_compare {
+                background-color: #EFE8E0;
+            }
+
+            &.grade_section_levels {
+                background-color: #fff5db;
+                padding: 60px 10%;
+            }
+
+            &.grade_section_cta {
+                background-color: #eef8fd;
+            }
+
+            .level_correspondence_area{
+                
+            }
+        }
+
+        .grade_section_action{
+            display: flex;
+            justify-content: center;
+            margin: 20px auto 0;
+
+            .btn-outline {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -18,6 +130,7 @@
         color: #ff6464;
 
         margin: 15px 0;
+        transition: 0.3s;
 
         i{
             margin: 0 0 0 10px;
@@ -28,6 +141,9 @@
             color: white;
         }
 }
+        }
+
+        
     
         .chart_area {
             .chart {
@@ -384,20 +500,19 @@
 }
 
 .level_description_area{
-    margin: 40px auto;
+    margin: 0px auto;
     h3 {
         color: c.$main_color;
-        margin: 40px 0 20px;
+        margin: 0 0 20px;
     }
 }
 
 .level_correspondence_area {
-    margin: 60px auto;
 
     h3 {
         color: c.$main_color;
         text-align: center;
-        margin: 60px auto;
+        margin: 0px auto 60px;
     }
 
     .level_correspondence_item {
@@ -440,7 +555,6 @@
                         border-top: 12px solid c.$transparent;
                         border-bottom: 12px solid c.$transparent;
                         position: absolute;
-                        z-index: -1;
                         top: 50%;
                         transform: translate(0%, -50%);
                     }
@@ -1204,10 +1318,9 @@
 
 @media screen and (max-width: 1200px){
     .level_correspondence_area {
-        margin: 40px auto;
 
         h3 {
-            margin: 40px auto;
+            margin: 0px auto 40px;
             text-align: left;
         }
 
@@ -1825,7 +1938,6 @@
 @media screen and (max-width: 768px){
     .main{
         &.grade {
-            width: 80%;
     
             .chart_content {
                 margin: 20px auto;

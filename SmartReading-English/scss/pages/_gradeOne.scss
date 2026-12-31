@@ -1,6 +1,87 @@
 @use "sass:color";
 @use "../base/color"as c;
 
+// ==========================================
+// 變數設定 (Variables)
+// ==========================================
+$bg-page: #efe8e0;
+$title-color: #d96b6b;
+$header-bg: #ddd1c5;
+$row-odd-bg: #ffffff;
+$row-even-bg: #f7f4ed;
+$row-hover-bg: #fbf2ee;
+$border-color: #d2c5b8;
+$text-color: #5b3716;
+
+// ==========================================
+// 表格區塊樣式 (Reading Level Table)
+// ==========================================
+.level-section {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  background-color: $bg-page;
+  box-sizing: border-box;
+
+  &__title {
+    margin: 0 0 28px;
+    text-align: center;
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: $title-color;
+  }
+
+  &__table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+.level-table {
+  width: 100%;
+  min-width: 600px; // 手機版維持欄位寬度，觸發橫向捲動
+  border-collapse: collapse;
+  table-layout: fixed; // 四欄等寬
+  border: 1px solid $border-color;
+  background-color: $row-odd-bg;
+
+  th,
+  td {
+    padding: 16px 12px;
+    text-align: center;
+    vertical-align: middle;
+    border: 1px solid $border-color;
+  }
+
+  thead {
+    th {
+      background-color: $header-bg;
+      color: $text-color;
+    }
+  }
+
+  tbody {
+    tr {
+      transition: background-color 0.2s ease;
+
+      &:nth-child(odd) {
+        background-color: $row-odd-bg;
+      }
+
+      &:nth-child(even) {
+        background-color: $row-even-bg;
+      }
+
+      &:hover {
+        background-color: $row-hover-bg;
+      }
+    }
+  }
+}
+
 .main{
     &.grade {
         width: 100%;
@@ -9,22 +90,18 @@
 
         .grade_section {
             width: 100%;
-            padding: 60px 0;
+            padding: 60px 10%;
 
-            &.grade_section_sre {
+            &.grade_section_raefl {
                 background-color: #edf9ff;
             }
 
-            &.grade_section_raefl {
-                background-color: #fff6ef;
-            }
-
             &.grade_section_compare {
-                background-color: #fff5db;
+                background-color: #EFE8E0;
             }
 
             &.grade_section_levels {
-                background-color: #EFE8E0;
+                background-color: #fff5db;
             }
 
             &.grade_section_cta {
