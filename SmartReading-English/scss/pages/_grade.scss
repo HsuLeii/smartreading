@@ -11,38 +11,20 @@ $row-odd-bg: #ffffff;
 $row-even-bg: #f7f4ed;
 $row-hover-bg: #fbf2ee;
 $border-color: #d2c5b8;
-$text-color: #5b3716;
 
 // ==========================================
 // 表格區塊樣式 (Reading Level Table)
 // ==========================================
-.level-section {
+.modal{
+    &.SRE_grade_modal{
+        max-width: 80%;
+        .SRE_grade_modal_table_responsive{
+            max-height: 80vh;
+            overflow: scroll;
+
+            .SRE_grade_modal_table {
   width: 100%;
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 40px 20px;
-  background-color: $bg-page;
-  box-sizing: border-box;
-
-  &__title {
-    margin: 0 0 28px;
-    text-align: center;
-    font-size: 28px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    color: $title-color;
-  }
-
-  &__table-wrap {
-    width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-}
-
-.level-table {
-  width: 100%;
-  min-width: 600px; // 手機版維持欄位寬度，觸發橫向捲動
+  min-width: 760px;
   border-collapse: collapse;
   table-layout: fixed; // 四欄等寬
   border: 1px solid $border-color;
@@ -59,7 +41,6 @@ $text-color: #5b3716;
   thead {
     th {
       background-color: $header-bg;
-      color: $text-color;
     }
   }
 
@@ -81,6 +62,10 @@ $text-color: #5b3716;
     }
   }
 }
+        }
+    }
+}
+
 
 .main{
     &.grade {
@@ -503,7 +488,6 @@ $text-color: #5b3716;
     margin: 0px auto;
     h3 {
         color: c.$main_color;
-        margin: 0 0 20px;
     }
 }
 
@@ -959,12 +943,12 @@ $text-color: #5b3716;
         line-height: 0;
         position: relative;
 
-        width: 20px !important;
-        height: 20px !important;
+        // width: 20px !important;
+        // height: 20px !important;
 
-        img{
-            display: none !important;
-        }
+        // img{
+        //     display: none !important;
+        // }
 
         &::after {
             content: "";
@@ -1170,7 +1154,6 @@ $text-color: #5b3716;
 .grade_text{
     display: flex;
     justify-content: center;
-    margin: 80px 0;
     p{
         span{
             color: c.$main_color;
@@ -1861,6 +1844,9 @@ $text-color: #5b3716;
 @media screen and (max-width: 1024px){
     .main{
         &.grade {
+            .grade_section{
+            padding: 40px 10%;
+            }
             .chart_area {
                 .chart {
                     flex-direction: column;
@@ -2082,7 +2068,6 @@ $text-color: #5b3716;
 @media screen and (max-width: 499px){
     .main{
         &.grade {
-            width: 80%;
     
             .chart_content {
                 margin: 20px auto;
